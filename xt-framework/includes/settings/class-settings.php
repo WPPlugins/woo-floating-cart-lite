@@ -676,7 +676,9 @@ if(!class_exists('XT_Framework_Settings')) {
         public function ajax_process_action() {
 
             // Handle admin actions
-            $current_action = (empty($_REQUEST['action_id'])) ? null : sanitize_text_field(urldecode($_REQUEST['action_id']));
+            
+            $current_action = !empty(filter_input(INPUT_POST, 'action_id')) ? filter_input(INPUT_POST, 'action_id') : filter_input(INPUT_GET, 'action_id');
+
             $success = false;
 
             if(!empty($current_action)) {
@@ -772,8 +774,8 @@ if(!class_exists('XT_Framework_Settings')) {
             }
             ?>
             <form class="<?php echo esc_attr($form_classes);?>" method="post" action="<?php echo esc_attr($form_action); ?>" enctype="multipart/form-data">
-                <input type="hidden" name="action" value="<?php echo $this->core->ajax()->get_ajax_action('save_settings');?>" />
-                <input type="hidden" name="tab" value="<?php echo $tab_id;?>" />
+                <input type="hidden" name="action" value="<?php echo esc_attr($this->core->ajax()->get_ajax_action('save_settings'));?>" />
+                <input type="hidden" name="tab" value="<?php echo esc_attr($tab_id);?>" />
                 <?php
                     wp_nonce_field( $this->core->plugin_prefix('settings_save_verify') );
                     $this->render_settings($settings, $has_sections);
@@ -846,30 +848,6 @@ if(!class_exists('XT_Framework_Settings')) {
                     continue;
                 }
 
-                // Custom attribute handling.
-                $custom_attributes = array();
-
-                // if type range, add oninput attribute to output the amount
-                if($value['type'] == 'range') {
-                    $value['custom_attributes']['oninput'] = esc_attr( $value['id'] ).'_amount.value="'.esc_attr( $value['prefix'] ).'" + '.esc_attr( $value['id'] ).'.value + "'.esc_attr( $value['suffix'] ).'"';
-                }
-
-                // If preview needs refresh
-                if(!empty($value['preview'])) {
-                    $value['custom_attributes']['data-preview'] = $value['preview'];
-                }
-
-                if ( ! empty( $value['custom_attributes'] ) && is_array( $value['custom_attributes'] ) ) {
-
-                    foreach ( $value['custom_attributes'] as $attribute => $attribute_value ) {
-                        $custom_attributes[] = esc_attr( $attribute ) . '="' . esc_attr( $attribute_value ) . '"';
-                    }
-                }
-
-                // Description handling.
-        
-                $description       = $this->get_field_description( $value );
-
                 // Switch based on type.
                 switch ( $value['type'] ) {
 
@@ -900,7 +878,7 @@ if(!class_exists('XT_Framework_Settings')) {
                         <div class="xtfw-settings-preview-section">
                             <div class="xtfw-settings-preview-sidebar">
                                 <?php if(!empty($preview['title'])):?>
-                                <span class="xtfw-settings-preview-title"><?php echo $preview['title'];?></span>
+                                <span class="xtfw-settings-preview-title"><?php echo sanitize_text_field($preview['title']);?></span>
                                 <?php endif; ?>
                                 <div class="xtfw-settings-preview <?php echo esc_attr( sanitize_title( $preview['id'] ) ); ?>" style="<?php echo esc_attr( $preview['css'] ); ?>" id="<?php echo esc_attr( sanitize_title( $preview['id'] ) ); ?>">
                                     <?php call_user_func_array($preview['callback'], $args); ?>
@@ -1003,7 +981,7 @@ if(!class_exists('XT_Framework_Settings')) {
                                     value="<?php echo esc_attr( $option_value ); ?>"
                                     class="<?php echo esc_attr( $value['class'] ); ?>"
                                     placeholder="<?php echo esc_attr( $value['placeholder'] ); ?>"
-                                    <?php echo implode( ' ', $custom_attributes ); // WPCS: XSS ok. ?>
+                                    <?php $this->render_input_attributes($value); ?>
                                 />
                                 <?php if($value['type'] == 'range'): ?>
                                 <output
@@ -1012,7 +990,7 @@ if(!class_exists('XT_Framework_Settings')) {
                                     for="<?php echo esc_attr( $value['id'] ); ?>"
                                 ><?php echo esc_html( $value['prefix'] ); ?><?php echo esc_attr( $option_value ); ?><?php echo esc_html( $value['suffix'] ); ?> </output>
                                 <?php endif; ?>
-                                <?php echo $description; // WPCS: XSS ok. ?>
+                                <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?>
                             </td>
                         </tr>
                         <?php
@@ -1067,9 +1045,9 @@ if(!class_exists('XT_Framework_Settings')) {
                                     placeholder="<?php echo esc_attr( $value['placeholder'] ); ?>"
                                     data-alpha-enabled="true"
                                     data-default-color="<?php echo esc_attr($default_value);?>"
-                                    <?php echo implode( ' ', $custom_attributes ); // WPCS: XSS ok. ?>
+                                    <?php $this->render_input_attributes($value); ?>
                                 />
-                                <?php echo $description; // WPCS: XSS ok. ?>
+                                <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?>
                             </td>
                         </tr>
                         <?php
@@ -1092,9 +1070,9 @@ if(!class_exists('XT_Framework_Settings')) {
                                     style="<?php echo esc_attr( $value['css'] ); ?>"
                                     class="<?php echo esc_attr( $value['class'] ); ?>"
                                     placeholder="<?php echo esc_attr( $value['placeholder'] ); ?>"
-                                    <?php echo implode( ' ', $custom_attributes ); // WPCS: XSS ok. ?>
-                                ><?php echo esc_textarea( $option_value ); // WPCS: XSS ok. ?></textarea>
-                                <?php echo $description; // WPCS: XSS ok. ?>
+                                    <?php $this->render_input_attributes($value); ?>
+                                ><?php echo esc_textarea( $option_value ); ?></textarea>
+                                <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?>
                             </td>
                         </tr>
                         <?php
@@ -1116,7 +1094,7 @@ if(!class_exists('XT_Framework_Settings')) {
                                     id="<?php echo esc_attr( $value['id'] ); ?>"
                                     style="<?php echo esc_attr( $value['css'] ); ?>"
                                     class="xtfw-select <?php echo esc_attr( $value['class'] ); ?>"
-                                    <?php echo implode( ' ', $custom_attributes ); // WPCS: XSS ok. ?>
+                                    <?php $this->render_input_attributes($value); ?>
                                     <?php echo 'multiselect' === $value['type'] ? 'multiple="multiple"' : ''; ?>
                                     >
                                     <?php
@@ -1137,7 +1115,7 @@ if(!class_exists('XT_Framework_Settings')) {
                                     }
                                     ?>
                                 </select>
-                                <?php echo $description; // WPCS: XSS ok. ?>
+                                <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?>
                             </td>
                         </tr>
                         <?php
@@ -1164,14 +1142,14 @@ if(!class_exists('XT_Framework_Settings')) {
                                     <?php
                                     foreach ( $value['options'] as $key => $val ) {
                                         ?>
-                                        <li data-col="<?php echo $cols; ?>">
+                                        <li data-col="<?php echo esc_attr($cols); ?>">
                                             <input
                                                 name="<?php echo esc_attr( $value['name'] ); ?>"
                                                 value="<?php echo esc_attr( $key ); ?>"
                                                 type="radio"
                                                 style="<?php echo esc_attr( $value['css'] ); ?>"
                                                 class="<?php echo esc_attr( $value['class'] ); ?>"
-                                                <?php echo implode( ' ', $custom_attributes ); // WPCS: XSS ok. ?>
+                                                <?php $this->render_input_attributes($value); ?>
                                                 <?php checked( $key, $option_value ); ?>
                                             />
                                             <label><?php echo esc_html( $val ); ?></label>
@@ -1180,7 +1158,7 @@ if(!class_exists('XT_Framework_Settings')) {
                                     }
                                     ?>
                                     </ul>
-                                    <?php echo $description; // WPCS: XSS ok. ?>
+                                    <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?>
                                 </fieldset>
                             </td>
                         </tr>
@@ -1236,10 +1214,10 @@ if(!class_exists('XT_Framework_Settings')) {
                             class="xtfw-switch <?php echo esc_attr( isset( $value['class'] ) ? $value['class'] : '' ); ?>"
                             value="1"
                             <?php checked( $option_value, 'yes' ); ?>
-                            <?php echo implode( ' ', $custom_attributes ); // WPCS: XSS ok. ?>
+                            <?php $this->render_input_attributes($value); ?>
                         />
                         <label class="xtfw-switch-label" for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html__('Toggle', 'xt-framework'); ?></label>
-                        <?php echo $description; // WPCS: XSS ok.  ?>
+                        <?php echo $this->get_field_description( $value ); // WPCS: XSS ok.  ?>
                         <?php
 
                         if ( ! isset( $value['checkboxgroup'] ) || 'end' === $value['checkboxgroup'] ) {
@@ -1283,14 +1261,14 @@ if(!class_exists('XT_Framework_Settings')) {
                                         <a data-confirm="<?php echo esc_attr($confirm_text); ?>"
                                            href="<?php echo esc_url(add_query_arg(array('action' => $value['id']))); ?>"
                                            class="button <?php echo esc_attr($classes); ?>"
-                                           id="<?php echo $value['id']; ?>"
+                                           id="<?php echo esc_attr($value['id']); ?>"
                                        >
                                            <?php echo esc_html($value['button_text']); ?>
                                            <?php $this->render_spinner(); ?>
                                        </a>
                                     </fieldset>
 
-                                    <?php echo $description; // WPCS: XSS ok. ?>
+                                    <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?>
 
                                     <?php
                                     if(!empty($value['after'])) {
@@ -1329,7 +1307,7 @@ if(!class_exists('XT_Framework_Settings')) {
                             </th>
                             <td class="forminp">
                                 <?php echo str_replace( ' id=', " data-placeholder='" . esc_attr__( 'Select a page&hellip;', 'xt-framework' ) . "' style='" . $value['css'] . "' class='" . $value['class'] . "' id=", wp_dropdown_pages( $args ) ); // WPCS: XSS ok. ?>
-                                <?php echo $description; // WPCS: XSS ok. ?>
+                                <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?>
                             </td>
                         </tr>
                         <?php
@@ -1356,7 +1334,7 @@ if(!class_exists('XT_Framework_Settings')) {
                                 <select name="<?php echo esc_attr( $value['name'] ); ?>" style="<?php echo esc_attr( $value['css'] ); ?>" data-placeholder="<?php esc_attr_e( 'Choose a country&hellip;', 'xt-framework' ); ?>" aria-label="<?php esc_attr_e( 'Country', 'xt-framework' ); ?>" class="wc-enhanced-select">
                                     <?php WC()->countries->country_dropdown_options( $country, $state ); ?>
                                 </select>
-                                <?php echo $description; // WPCS: XSS ok. ?>
+                                <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?>
                             </td>
                         </tr>
                         <?php
@@ -1388,7 +1366,7 @@ if(!class_exists('XT_Framework_Settings')) {
                                     }
                                     ?>
                                 </select>
-                                <?php echo ( $description ) ? $description : ''; // WPCS: XSS ok. ?> <br /><a class="select_all button" href="#"><?php esc_html_e( 'Select all', 'xt-framework' ); ?></a> <a class="select_none button" href="#"><?php esc_html_e( 'Select none', 'xt-framework' ); ?></a>
+                                <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?> <br /><a class="select_all button" href="#"><?php esc_html_e( 'Select all', 'xt-framework' ); ?></a> <a class="select_none button" href="#"><?php esc_html_e( 'Select none', 'xt-framework' ); ?></a>
                             </td>
                         </tr>
                         <?php
@@ -1419,7 +1397,7 @@ if(!class_exists('XT_Framework_Settings')) {
                                     placeholder="<?php echo esc_attr( $value['placeholder'] ); ?>"
                                     step="1"
                                     min="1"
-                                    <?php echo implode( ' ', $custom_attributes ); // WPCS: XSS ok. ?>
+                                    <?php $this->render_input_attributes($value); ?>
                                 />&nbsp;
                                 <select name="<?php echo esc_attr( $value['name'] ); ?>[unit]" style="width: auto;">
                                     <?php
@@ -1428,7 +1406,7 @@ if(!class_exists('XT_Framework_Settings')) {
                                     }
                                     ?>
                                 </select>
-                                <?php echo ( $description ) ? $description : ''; // WPCS: XSS ok. ?>
+                                <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?>
                             </td>
                         </tr>
                         <?php
@@ -1488,17 +1466,15 @@ if(!class_exists('XT_Framework_Settings')) {
                 $description = '<span class="description">' . wp_kses_post( $description ) . '</span>';
             }
 
-            return $description;
+            return $description; // WPCS: XSS ok.
         }
 
         /**
-         * Helper function to get the formatted tip HTML for a
+         * Helper function to render the formatted tip HTML for a
          * given form field. Plugins can call this when implementing their own custom
          * settings types.
          *
          * @param  array $value The form field value array.
-         *
-         * @return array The tip html
          */
         public function render_field_tooltip( $value ) {
 
@@ -1511,6 +1487,31 @@ if(!class_exists('XT_Framework_Settings')) {
             }
 
             xtfw_help_tip( $tooltip_html );
+        }
+
+        /**
+         * Helper function to render input attributes
+         *
+         * @param  array $value The form field value array.
+         */
+        public function render_input_attributes( $value ) {
+
+            // if type range, add oninput attribute to output the amount
+            if($value['type'] == 'range') {
+                $value['custom_attributes']['oninput'] =  $value['id'].'_amount.value="'.$value['prefix'].'" + '.$value['id'].'.value + "'.$value['suffix'].'"';
+            }
+
+            // If preview needs refresh
+            if(!empty($value['preview'])) {
+                $value['custom_attributes']['data-preview'] = $value['preview'];
+            }
+
+            if ( ! empty( $value['custom_attributes'] ) && is_array( $value['custom_attributes'] ) ) {
+
+                foreach ( $value['custom_attributes'] as $attribute => $attribute_value ) {
+                    echo ' '.esc_attr( $attribute ) . '="' . esc_attr( $attribute_value ) . '"';
+                }
+            }
         }
 
         /**
@@ -1594,7 +1595,7 @@ if(!class_exists('XT_Framework_Settings')) {
          */
         public function prepare_before_save_fields( $fields) {
 
-            $data = $_POST; // WPCS: input var okay, CSRF ok.
+            $data = filter_input_array(INPUT_POST);
 
             if ( empty( $data ) ) {
                 return false;
@@ -1877,7 +1878,7 @@ if(!class_exists('XT_Framework_Settings')) {
          */
         public function get_settings_section_id() {
 
-            return $this->core->plugin_tabs()->get_tab_id() !== '' && isset($_GET['sub_id']) ? $_GET['sub_id'] : null;
+            return $this->core->plugin_tabs()->get_tab_id() !== '' && isset($_GET['sub_id']) ? $this->get_current_setting_tab_subid() : null;
         }
 
         /**

@@ -559,7 +559,7 @@ function xtfw_print_queued_js()
          *
          * @since 21.0.0
          */
-        echo apply_filters('xtfw_queued_js', $js); // WPCS: XSS ok.
+        echo apply_filters('xtfw_queued_js', $js);
     }
 }
 

@@ -487,8 +487,6 @@ if(!class_exists('XT_Framework_Customizer')) {
 
             if(!$this->is_module && $this->core->has_modules(true)) {
 
-                $total_modules = $this->core->modules()->count(true);
-
 	            foreach($this->core->modules()->all(true) as $module) {
 
                     if(empty($module->customizer())) {
@@ -514,7 +512,8 @@ if(!class_exists('XT_Framework_Customizer')) {
 	        $has_no_panels = empty($customizer->panels);
 
 	        if(!$has_one_panel) {
-		        array_shift($customizer->panels);
+		        $default_panel = array_shift($customizer->panels);
+                $this->render_customizer_tab_sections( $customizer, $default_panel );
 	        }
 
 	        if($has_no_panels) {
@@ -547,14 +546,32 @@ if(!class_exists('XT_Framework_Customizer')) {
 
 		    $has_one_panel = count($customizer->panels) === 1;
 		    $has_no_panels = empty($customizer->panels);
+            $is_default_panel = empty($panel['id']);
+            $default_class = $is_default_panel ? 'is-default' : '';
 
             if(!$has_one_panel) {
-	            echo '<ul>';
+	            echo '<ul class="'.esc_attr($default_class).'">';
             }
 
 		    foreach($customizer->sections as $section) {
 
-			    if(!$has_no_panels && !$has_one_panel && (empty($section['panel']) || (!empty($panel) && $section['panel'] !== $panel['id']))) {
+                if(!isset($panel['id'])) {
+                    $panel['id'] = '';
+                }
+                if(!isset($section['panel'])) {
+                    $section['panel'] = '';
+                }
+
+                $is_default_section = empty($section['panel']) && $is_default_panel;
+
+                if(
+                    !$is_default_section &&
+                    !$has_no_panels &&
+                    !$has_one_panel &&
+                    (
+                        empty($section['panel']) ||
+                        (!empty($panel) && $section['panel'] !== $panel['id']))
+                    ) {
 				    continue;
 			    }
 

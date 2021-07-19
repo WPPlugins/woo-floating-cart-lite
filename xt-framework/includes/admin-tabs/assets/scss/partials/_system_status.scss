@@ -62,6 +62,13 @@
           text-align: right;
         }
 
+        &.success > *{
+          color: #389438;
+        }
+        &.error > *{
+          color: #c74f4f;
+        }
+
         @media screen and (max-width: 782px) {
 
           code{

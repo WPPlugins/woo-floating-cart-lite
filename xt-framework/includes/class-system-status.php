@@ -468,7 +468,7 @@ if ( ! class_exists( 'XT_Framework_System_Status' ) ) {
             ?>
             <div id="xt-framework-sysinfo" class="wrap xt-framework-system-info">
 
-                <?php if ( ! isset( $_GET['xtfw-phpinfo'] ) || $_GET['xtfw-phpinfo'] != 'true' ): ?>
+                <?php if ( ! isset( $_GET['xtfw-phpinfo'] ) || $_GET['xtfw-phpinfo'] !== 'true' ): ?>
 
                     <h3><?php echo esc_html__( 'General Info', 'xt-framework' ); ?></h3>
                     <table class="widefat striped general-info-table">
@@ -486,7 +486,7 @@ if ( ! class_exists( 'XT_Framework_System_Status' ) ) {
                                 <?php esc_html_e( 'Output IP Address', 'xt-framework' ); ?>
                             </th>
                             <td class="requirement-value">
-                                <?php echo $output_ip ?>
+                                <?php echo sanitize_text_field($output_ip); ?>
                             </td>
                         </tr>
                         <tr>
@@ -502,8 +502,8 @@ if ( ! class_exists( 'XT_Framework_System_Status' ) ) {
                             <th>
                                 <?php esc_html_e( 'XT Framework Active Version', 'xt-framework' ); ?>
                             </th>
-                            <td class="requirement-value">
-                                <strong><?php echo XTFW_VERSION; ?></strong>
+                            <td class="requirement-value success">
+                                <strong><?php echo $this->core->framework_version(); ?></strong>
                             </td>
                         </tr>
                     </table>
@@ -520,6 +520,9 @@ if ( ! class_exists( 'XT_Framework_System_Status' ) ) {
                                     <?php echo esc_html('Version', 'xt-framework');?>
                                 </th>
                                 <th>
+                                    <?php echo esc_html('FW Version', 'xt-framework');?>
+                                </th>
+                                <th>
                                     <?php echo esc_html('Path', 'xt-framework');?>
                                 </th>
                                 <th>
@@ -532,6 +535,10 @@ if ( ! class_exists( 'XT_Framework_System_Status' ) ) {
                             <?php
 
                             foreach ( $this->core->instances() as $instance ) : ?>
+
+                                <?php
+                                $version_class = !$instance->plugin_is_latest_framework_version() ? 'error' : 'success';
+                                ?>
                                 <tr>
                                     <th class="requirement-name">
                                         <a href="<?php echo $instance->plugin_self_admin_url(); ?>">
@@ -540,6 +547,9 @@ if ( ! class_exists( 'XT_Framework_System_Status' ) ) {
                                     </th>
                                     <td class="requirement-value">
                                         <strong>v.<?php echo $instance->plugin_version(); ?></strong>
+                                    </td>
+                                    <td class="requirement-value <?php echo esc_attr($version_class);?>">
+                                        <strong>v.<?php echo $instance->plugin_framework_version(); ?></strong>
                                     </td>
                                     <td class="requirement-value">
                                         <?php echo '/' . basename( WP_PLUGIN_DIR ) . '/' . basename( $instance->plugin_path() ); ?>
@@ -568,13 +578,13 @@ if ( ! class_exists( 'XT_Framework_System_Status' ) ) {
                             <thead>
                             <tr>
                                 <th>
-                                    <?php echo esc_html('Module Name', 'xt-framework');?>
+                                    <?php echo esc_html__('Module Name', 'xt-framework');?>
                                 </th>
                                 <th>
-                                    <?php echo esc_html('Loaded From', 'xt-framework');?>
+                                    <?php echo esc_html__('Loaded From', 'xt-framework');?>
                                 </th>
                                 <th>
-                                    <?php echo esc_html('Shared By', 'xt-framework');?>
+                                    <?php echo esc_html__('Shared By', 'xt-framework');?>
                                 </th>
                             </tr>
                             </thead>
@@ -583,7 +593,7 @@ if ( ! class_exists( 'XT_Framework_System_Status' ) ) {
                                 <tr>
                                     <th class="requirement-name">
                                         <?php if(!is_network_admin()):?>
-                                            <a href="<?php echo $module->admin_url(); ?>">
+                                            <a href="<?php echo esc_url($module->admin_url()); ?>">
                                                 <?php echo $module->name(); ?>
                                             </a>
                                         <?php else: ?>
@@ -600,7 +610,7 @@ if ( ! class_exists( 'XT_Framework_System_Status' ) ) {
                                                     <li><?php echo $plugin;?></li>
                                                 <?php endforeach; ?>
                                             <?php else: ?>
-                                                <li><?php echo esc_html('None', 'xt-framework');?></li>
+                                                <li><?php echo esc_html__('None', 'xt-framework');?></li>
                                             <?php endif; ?>
                                         </ul>
                                     </td>
@@ -794,7 +804,6 @@ if ( ! class_exists( 'XT_Framework_System_Status' ) ) {
                             if(empty($labels[ $key ])) {
                                 continue;
                             }
-
                             ?>
                             <tr>
                                 <th class="requirement-name">
@@ -812,7 +821,7 @@ if ( ! class_exists( 'XT_Framework_System_Status' ) ) {
                                         if ( $item['value'] == 'n/a' ) {
                                             echo esc_html__( 'N/A', 'xt-framework' );
                                         } else {
-                                            echo $item['value'];
+                                            echo esc_html($item['value']);
                                         }
 
                                     } ?>
@@ -914,7 +923,6 @@ if ( ! class_exists( 'XT_Framework_System_Status' ) ) {
                     $pinfo = str_replace( '<table>', '<table class="widefat striped xtfw-phpinfo">', $pinfo );
                     $pinfo = str_replace( '<td class="e">', '<th class="e">', $pinfo );
                     echo $pinfo;
-
                     ?>
 
                     <a href="#xt-framework-sysinfo"><?php esc_html_e( 'Back to top', 'xt-framework' ) ?></a>

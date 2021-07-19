@@ -119,14 +119,18 @@ if ( ! class_exists( 'XT_Framework_Notices' ) ) {
 		public function load_messages() {
 
 			if ( isset( $_GET[ self::MESSAGE_ID_GET_NAME ] ) && $this->get_message_id() == $_GET[ self::MESSAGE_ID_GET_NAME ] ) {
+				
+				$message_id_get_name = filter_input(INPUT_GET, self::MESSAGE_ID_GET_NAME );
 
-				$memo = get_transient( self::MESSAGE_TRANSIENT_PREFIX . $_GET[ self::MESSAGE_ID_GET_NAME ] );
+				$transient_key = self::MESSAGE_TRANSIENT_PREFIX . $message_id_get_name;
+				
+				$memo = get_transient( $transient_key );
 
 				if ( isset( $memo['messages'] ) ) {
 					$this->messages = $memo['messages'];
 				}
 
-				$this->clear_messages( $_GET[ self::MESSAGE_ID_GET_NAME ] );
+				$this->clear_messages( $message_id_get_name );
 			}
 		}
 

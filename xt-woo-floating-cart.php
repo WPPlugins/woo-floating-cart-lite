@@ -12,9 +12,9 @@
  * Plugin URI:  https://xplodedthemes.com/products/woo-floating-cart/
  * Description: An Interactive Side Cart / Floating Cart for WooCommerce that slides in when the user decides to buy an item. Fully customizable right from WordPress Customizer with Live Preview. Products, quantities and prices are updated instantly via Ajax.
  * Tags: woocommerce cart, floating cart, site cart, mini cart, interactive cart, cart
- * Version:     2.4.0
+ * Version:     2.4.1
  * WC requires at least: 3.0.0
- * WC tested up to: 5.4
+ * WC tested up to: 5.5
  * Author:      XplodedThemes
  * Author URI:  https://xplodedthemes.com
  * Text Domain: woo-floating-cart
@@ -63,8 +63,9 @@ $xt_woofc_plugin = array(
 	'dependencies' => array(
 		array(
 			'name'  => 'WooCommerce',
-			'class' => 'WooCommerce'
-		)
+			'class' => 'WooCommerce',
+            'slug'  => 'woocommerce'
+        )
 	),
     'conflicts' => array(
         array(

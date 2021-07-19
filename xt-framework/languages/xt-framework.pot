@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "Project-Id-Version: XT Framework\n"
-"POT-Creation-Date: 2021-04-01 12:28-0400\n"
+"POT-Creation-Date: 2021-07-07 18:20-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: XplodedThemes\n"
@@ -64,25 +64,30 @@ msgstr ""
 
 #: includes/admin-tabs/class-plugin-tabs.php:220
 #: includes/admin-tabs/class-plugin-tabs.php:234
-#: includes/class-framework.php:658
+#: includes/class-framework.php:659
 msgid "Support"
 msgstr ""
 
-#: includes/admin-tabs/class-plugin-tabs.php:521
+#: includes/admin-tabs/class-plugin-tabs.php:523
 msgid "Active License"
 msgstr ""
 
-#: includes/admin-tabs/class-plugin-tabs.php:523
+#: includes/admin-tabs/class-plugin-tabs.php:525
 msgid "Inactive License"
 msgstr ""
 
-#: includes/admin-tabs/class-plugin-tabs.php:526
+#: includes/admin-tabs/class-plugin-tabs.php:528
 #: includes/class-admin-messages.php:103
 msgid "Premium Version"
 msgstr ""
 
-#: includes/admin-tabs/class-plugin-tabs.php:530
+#: includes/admin-tabs/class-plugin-tabs.php:532
 msgid "Free Version"
+msgstr ""
+
+#: includes/admin-tabs/class-plugin-tabs.php:536
+#: includes/admin-tabs/class-plugin-tabs.php:541
+msgid "Free"
 msgstr ""
 
 #: includes/class-admin-messages.php:42 includes/class-admin-messages.php:72
@@ -109,7 +114,7 @@ msgstr ""
 msgid "Upgrade License"
 msgstr ""
 
-#: includes/class-admin-messages.php:114 includes/class-framework.php:2101
+#: includes/class-admin-messages.php:114 includes/class-framework.php:2117
 #: includes/license/includes/class-license.php:109
 msgid "Activate License"
 msgstr ""
@@ -119,12 +124,12 @@ msgstr ""
 msgid "%1$s has been disabled since it cannot be active while using %2$s!"
 msgstr ""
 
-#: includes/class-dependencies-check.php:91
+#: includes/class-dependencies-check.php:104
 #, php-format
 msgid "%1$s%2$s%3$s plugin requires %4$s to be installed and active."
 msgstr ""
 
-#: includes/class-framework.php:2384 includes/class-framework.php:2394
+#: includes/class-framework.php:2400 includes/class-framework.php:2410
 msgid "Cheatin&#8217; huh?"
 msgstr ""
 
@@ -184,105 +189,121 @@ msgstr ""
 msgid "URL FOpen"
 msgstr ""
 
-#: includes/class-system-status.php:132
+#: includes/class-system-status.php:136
 msgid ""
 "The system check has detected some compatibility issues on your installation."
 msgstr ""
 
-#: includes/class-system-status.php:141
+#: includes/class-system-status.php:145
 msgid "The system check has detected some outdated plugin templates"
 msgstr ""
 
-#: includes/class-system-status.php:158
+#: includes/class-system-status.php:162
 msgid "System Status"
 msgstr ""
 
-#: includes/class-system-status.php:469
+#: includes/class-system-status.php:473
 msgid "General Info"
 msgstr ""
 
-#: includes/class-system-status.php:473
+#: includes/class-system-status.php:477
 msgid "Site URL"
 msgstr ""
 
-#: includes/class-system-status.php:482
+#: includes/class-system-status.php:486
 msgid "Output IP Address"
 msgstr ""
 
-#: includes/class-system-status.php:490
+#: includes/class-system-status.php:494
 msgid "XT Framework Active PATH"
 msgstr ""
 
-#: includes/class-system-status.php:499
+#: includes/class-system-status.php:503
 msgid "XT Framework Active Version"
 msgstr ""
 
-#: includes/class-system-status.php:507
+#: includes/class-system-status.php:511
 msgid "Active XT Plugins"
 msgstr ""
 
-#: includes/class-system-status.php:507
+#: includes/class-system-status.php:511
 msgid "Network Activated"
 msgstr ""
 
-#: includes/class-system-status.php:556
+#: includes/class-system-status.php:570
 msgid "No Active XT Plugins Found"
 msgstr ""
 
-#: includes/class-system-status.php:556
+#: includes/class-system-status.php:570
 msgid "at the Network Level"
 msgstr ""
 
-#: includes/class-system-status.php:561
+#: includes/class-system-status.php:575
 msgid "Active XT Shared Modules"
 msgstr ""
 
-#: includes/class-system-status.php:610
-msgid "No shared modules found"
+#: includes/class-system-status.php:581
+msgid "Module Name"
 msgstr ""
 
-#: includes/class-system-status.php:615
-msgid "Active Theme"
+#: includes/class-system-status.php:584
+msgid "Loaded From"
 msgstr ""
 
-#: includes/class-system-status.php:619
-msgid "Name"
+#: includes/class-system-status.php:587
+msgid "Shared By"
 msgstr ""
 
-#: includes/class-system-status.php:620
-msgid "The name of the current active theme."
+#: includes/class-system-status.php:613
+msgid "None"
 msgstr ""
 
 #: includes/class-system-status.php:624
+msgid "No shared modules found"
+msgstr ""
+
+#: includes/class-system-status.php:629
+msgid "Active Theme"
+msgstr ""
+
+#: includes/class-system-status.php:633
+msgid "Name"
+msgstr ""
+
+#: includes/class-system-status.php:634
+msgid "The name of the current active theme."
+msgstr ""
+
+#: includes/class-system-status.php:638
 msgid "Version"
 msgstr ""
 
-#: includes/class-system-status.php:625
+#: includes/class-system-status.php:639
 msgid "The installed version of the current active theme."
 msgstr ""
 
-#: includes/class-system-status.php:630
+#: includes/class-system-status.php:644
 #, php-format
 msgid "%1$s (update to version %2$s is available)"
 msgstr ""
 
-#: includes/class-system-status.php:638
+#: includes/class-system-status.php:652
 msgid "Author URL"
 msgstr ""
 
-#: includes/class-system-status.php:639
+#: includes/class-system-status.php:653
 msgid "The theme developers URL."
 msgstr ""
 
-#: includes/class-system-status.php:643
+#: includes/class-system-status.php:657
 msgid "Child theme"
 msgstr ""
 
-#: includes/class-system-status.php:644
+#: includes/class-system-status.php:658
 msgid "Displays whether or not the current theme is a child theme."
 msgstr ""
 
-#: includes/class-system-status.php:651
+#: includes/class-system-status.php:665
 #, php-format
 msgid ""
 "If you are modifying WooCommerce on a parent theme that you did not build "
@@ -290,176 +311,176 @@ msgid ""
 "\"_blank\">How to create a child theme</a>"
 msgstr ""
 
-#: includes/class-system-status.php:658
+#: includes/class-system-status.php:672
 msgid "Parent theme name"
 msgstr ""
 
-#: includes/class-system-status.php:659
+#: includes/class-system-status.php:673
 msgid "The name of the parent theme."
 msgstr ""
 
-#: includes/class-system-status.php:663
+#: includes/class-system-status.php:677
 msgid "Parent theme version"
 msgstr ""
 
-#: includes/class-system-status.php:664
+#: includes/class-system-status.php:678
 msgid "The installed version of the parent theme."
 msgstr ""
 
-#: includes/class-system-status.php:670
+#: includes/class-system-status.php:684
 #, php-format
 msgid "%s is available"
 msgstr ""
 
-#: includes/class-system-status.php:676
+#: includes/class-system-status.php:690
 msgid "Parent theme author URL"
 msgstr ""
 
-#: includes/class-system-status.php:677
+#: includes/class-system-status.php:691
 msgid "The parent theme developers URL."
 msgstr ""
 
-#: includes/class-system-status.php:682
+#: includes/class-system-status.php:696
 msgid "WooCommerce support"
 msgstr ""
 
-#: includes/class-system-status.php:683
+#: includes/class-system-status.php:697
 msgid ""
 "Displays whether or not the current active theme declares WooCommerce "
 "support."
 msgstr ""
 
-#: includes/class-system-status.php:687
+#: includes/class-system-status.php:701
 msgid "Not declared"
 msgstr ""
 
-#: includes/class-system-status.php:698
+#: includes/class-system-status.php:712
 msgid "Template Overrides"
 msgstr ""
 
-#: includes/class-system-status.php:701
+#: includes/class-system-status.php:715
 msgid "Click here to learn how to override plugin templates within your theme"
 msgstr ""
 
-#: includes/class-system-status.php:710
+#: includes/class-system-status.php:724
 msgid "Learn how to update outdated templates"
 msgstr ""
 
-#: includes/class-system-status.php:725
+#: includes/class-system-status.php:739
 #, php-format
 msgid "%s outdated template"
 msgid_plural "%s outdated templates"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-system-status.php:742
+#: includes/class-system-status.php:756
 #, php-format
 msgid "%1$s version %2$s is out of date. The core version is %3$s"
 msgstr ""
 
-#: includes/class-system-status.php:764
+#: includes/class-system-status.php:778
 msgid "No template overrides found"
 msgstr ""
 
-#: includes/class-system-status.php:770
+#: includes/class-system-status.php:784
 msgid "System Info"
 msgstr ""
 
-#: includes/class-system-status.php:772
+#: includes/class-system-status.php:786
 msgid "Refresh System Info"
 msgstr ""
 
-#: includes/class-system-status.php:803
-#: includes/license/includes/class-license.php:509
+#: includes/class-system-status.php:816
+#: includes/license/includes/class-license.php:519
 msgid "Enabled"
 msgstr ""
 
-#: includes/class-system-status.php:803
+#: includes/class-system-status.php:816
 msgid "Disabled"
 msgstr ""
 
-#: includes/class-system-status.php:809
+#: includes/class-system-status.php:822
 msgid "N/A"
 msgstr ""
 
-#: includes/class-system-status.php:824
+#: includes/class-system-status.php:837
 #, php-format
 msgid "%s needs %s enabled"
 msgstr ""
 
-#: includes/class-system-status.php:826
+#: includes/class-system-status.php:839
 #, php-format
 msgid "%s needs at least %s of available memory"
 msgstr ""
 
-#: includes/class-system-status.php:829 includes/class-system-status.php:874
+#: includes/class-system-status.php:842 includes/class-system-status.php:887
 #, php-format
 msgid ""
 "For optimal functioning of our plugins, we suggest setting at least %s of "
 "available memory"
 msgstr ""
 
-#: includes/class-system-status.php:832
+#: includes/class-system-status.php:845
 #, php-format
 msgid "%s needs at least %s version"
 msgstr ""
 
-#: includes/class-system-status.php:842
+#: includes/class-system-status.php:855
 msgid ""
 "Update it to the latest version in order to benefit of all new features and "
 "security updates."
 msgstr ""
 
-#: includes/class-system-status.php:847
+#: includes/class-system-status.php:860
 msgid "Contact your hosting company in order to update it."
 msgstr ""
 
-#: includes/class-system-status.php:851
+#: includes/class-system-status.php:864
 #, php-format
 msgid "Remove %s from %s file"
 msgstr ""
 
-#: includes/class-system-status.php:859
+#: includes/class-system-status.php:872
 msgid "Contact your hosting company in order to enable it."
 msgstr ""
 
-#: includes/class-system-status.php:862 includes/class-system-status.php:876
+#: includes/class-system-status.php:875 includes/class-system-status.php:889
 #, php-format
 msgid ""
 "Read more %s here%s or contact your hosting company in order to increase it."
 msgstr ""
 
-#: includes/class-system-status.php:882
+#: includes/class-system-status.php:895
 #, php-format
 msgid ""
 "We cannot determine which %1$sTLS%2$s version is installed because %1$scURL"
 "%2$s module is disabled. Ask your hosting company to enable it."
 msgstr ""
 
-#: includes/class-system-status.php:895
+#: includes/class-system-status.php:908
 msgid "Show Full PHP Info"
 msgstr ""
 
-#: includes/class-system-status.php:899
+#: includes/class-system-status.php:912
 msgid "Back to System Status"
 msgstr ""
 
-#: includes/class-system-status.php:916
+#: includes/class-system-status.php:928
 msgid "Back to top"
 msgstr ""
 
-#: includes/class-system-status.php:947
+#: includes/class-system-status.php:959
 msgid "WooCommerce"
 msgstr ""
 
-#: includes/class-system-status.php:1043
+#: includes/class-system-status.php:1055
 #, php-format
 msgid ""
 "{title:}: The system check has detected some compatibility issues on your "
 "installation. %sClick here%s to know more"
 msgstr ""
 
-#: includes/class-system-status.php:1050
+#: includes/class-system-status.php:1062
 #, php-format
 msgid ""
 "{title:}: The system check has detected %s%s outdated plugin template%s "
@@ -468,51 +489,65 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/customizer/class-customizer.php:477
+#: includes/customizer/class-customizer.php:469
 msgid "Customize"
 msgstr ""
 
-#: includes/customizer/class-customizer.php:500
+#: includes/customizer/class-customizer.php:501
 msgid "Shared Module"
-msgid_plural "Shared Modules"
-msgstr[0] ""
-msgstr[1] ""
+msgstr ""
 
-#: includes/customizer/class-customizer.php:533
+#: includes/customizer/class-customizer.php:532
 #: includes/customizer/class-customizer.php:561
 msgid "Open in Customizer"
 msgstr ""
 
-#: includes/customizer/class-customizer.php:892
+#: includes/customizer/class-customizer.php:896
 msgid "Enter desktop preview mode"
 msgstr ""
 
-#: includes/customizer/class-customizer.php:895
+#: includes/customizer/class-customizer.php:899
 msgid "Enter tablet preview mode"
 msgstr ""
 
-#: includes/customizer/class-customizer.php:898
+#: includes/customizer/class-customizer.php:902
 msgid "Enter mobile preview mode"
 msgstr ""
 
 #: includes/functions-formatting.php:44
-#: includes/settings/class-settings.php:1402
+#: includes/settings/class-settings.php:1376
 msgid "Day(s)"
 msgstr ""
 
 #: includes/functions-formatting.php:45
-#: includes/settings/class-settings.php:1403
+#: includes/settings/class-settings.php:1377
 msgid "Week(s)"
 msgstr ""
 
 #: includes/functions-formatting.php:46
-#: includes/settings/class-settings.php:1404
+#: includes/settings/class-settings.php:1378
 msgid "Month(s)"
 msgstr ""
 
 #: includes/functions-formatting.php:47
-#: includes/settings/class-settings.php:1405
+#: includes/settings/class-settings.php:1379
 msgid "Year(s)"
+msgstr ""
+
+#: includes/license/includes/class-access-manager.php:63
+msgid ""
+"{title} plugin has retired from CodeCanyon and will now be sold exclusively "
+"on XplodedThemes.com.<br><span style=\"color:green;\"><strong>To continue "
+"receiving new updates and security patches, please migrate your CodeCanyon "
+"license.</strong></span>"
+msgstr ""
+
+#: includes/license/includes/class-access-manager.php:64
+#, php-format
+msgid ""
+"<a target=\"_blank\" class=\"button button-secondary\" href=\"https://"
+"xplodedthemes.com/codecanyon-license-migration/?id=%d\"><strong>Migrate "
+"License</strong></a>"
 msgstr ""
 
 #: includes/license/includes/class-license.php:112
@@ -523,80 +558,112 @@ msgstr ""
 msgid "License"
 msgstr ""
 
-#: includes/license/includes/class-license.php:390
-#: includes/license/includes/class-license.php:496
+#: includes/license/includes/class-license.php:398
+#: includes/license/includes/class-license.php:506
 #, php-format
 msgid "Your Support License is %1$s."
 msgstr ""
 
-#: includes/license/includes/class-license.php:391
+#: includes/license/includes/class-license.php:399
 msgid "Not Activated"
 msgstr ""
 
-#: includes/license/includes/class-license.php:421
-#: includes/license/includes/class-license.php:442
-#: includes/license/includes/class-license.php:566
+#: includes/license/includes/class-license.php:425
+#: includes/license/includes/class-license.php:452
+#: includes/license/includes/class-license.php:584
 msgid "Buy License"
 msgstr ""
 
-#: includes/license/includes/class-license.php:423
+#: includes/license/includes/class-license.php:426
 msgid "Validate"
 msgstr ""
 
-#: includes/license/includes/class-license.php:429
+#: includes/license/includes/class-license.php:432
 #, php-format
 msgid "This %1$s is activated somewhere else."
 msgstr ""
 
-#: includes/license/includes/class-license.php:439
+#: includes/license/includes/class-license.php:440
 msgid "Cancel"
 msgstr ""
 
-#: includes/license/includes/class-license.php:444
-msgid "Revoke"
+#: includes/license/includes/class-license.php:445
+#: includes/license/includes/class-license.php:577
+#, php-format
+msgid "%s is the last available version on CodeCanyon."
+msgstr ""
+
+#: includes/license/includes/class-license.php:447
+#: includes/license/includes/class-license.php:579
+#, php-format
+msgid ""
+"%s plugin has retired from CodeCanyon and will now be sold exclusively on "
+"XplodedThemes.com.<br><span style=\"color:green;\"><strong>To continue "
+"receiving new updates and security patches, please migrate your CodeCanyon "
+"license.</strong></span>"
+msgstr ""
+
+#: includes/license/includes/class-license.php:450
+#: includes/license/includes/class-license.php:582
+#, php-format
+msgid ""
+"<a target=\"_blank\" class=\"button button-primary\" href=\"https://"
+"xplodedthemes.com/codecanyon-license-migration/?id=%d\"><strong>Migrate "
+"License</strong></a>"
 msgstr ""
 
 #: includes/license/includes/class-license.php:454
+#: includes/license/includes/class-license.php:586
+msgid "Revoke License"
+msgstr ""
+
+#: includes/license/includes/class-license.php:464
 #, php-format
 msgid "This %1$s is %2$s."
 msgstr ""
 
-#: includes/license/includes/class-license.php:456
+#: includes/license/includes/class-license.php:466
 msgid "Invalid"
 msgstr ""
 
-#: includes/license/includes/class-license.php:473
+#: includes/license/includes/class-license.php:483
 #, php-format
 msgid "%1$sOops!%2$s %3$sCannot reach license server!%4$s"
 msgstr ""
 
-#: includes/license/includes/class-license.php:497
+#: includes/license/includes/class-license.php:507
 msgid "Valid"
 msgstr ""
 
-#: includes/license/includes/class-license.php:508
+#: includes/license/includes/class-license.php:518
 #, php-format
-msgid "Support & automated updates are now %1$s"
+msgid "Premium features are now %1$s"
 msgstr ""
 
-#: includes/license/includes/class-license.php:522
+#: includes/license/includes/class-license.php:518
+#, php-format
+msgid "Premium features, support & automated updates are now %1$s"
+msgstr ""
+
+#: includes/license/includes/class-license.php:532
 #, php-format
 msgid "Your Support License has %1$s."
 msgstr ""
 
-#: includes/license/includes/class-license.php:523
+#: includes/license/includes/class-license.php:533
 msgid "Expired"
 msgstr ""
 
-#: includes/license/includes/class-license.php:534
+#: includes/license/includes/class-license.php:544
+#, php-format
+msgid "Support & updates are now %1$sDisabled%2$s!%3$s"
+msgstr ""
+
+#: includes/license/includes/class-license.php:544
 #, php-format
 msgid ""
 "Support & automated updates are now %1$sDisabled%2$s!%3$sYou can still use "
-"the plugin%4$s and update it manually from Envato"
-msgstr ""
-
-#: includes/license/includes/class-license.php:568
-msgid "Revoke License"
+"the plugin%4$s and update it manually from CodeCanyon"
 msgstr ""
 
 #: includes/license/includes/plugin-update-checker/Puc/v4p8/Plugin/Ui.php:55
@@ -640,134 +707,134 @@ msgid "There is no changelog available."
 msgstr ""
 
 #: includes/modules/add-to-cart/customizer/fields.php:6
-msgid "Shop / Archive Page"
-msgstr ""
-
-#: includes/modules/add-to-cart/customizer/fields.php:13
 msgid "Force showing add to cart button on shop page"
 msgstr ""
 
-#: includes/modules/add-to-cart/customizer/fields.php:14
+#: includes/modules/add-to-cart/customizer/fields.php:7
 msgid ""
 "Some themes do not show the add to cart button on the catalog. This will "
 "force it to show. Disable it if you see a duplicated button."
 msgstr ""
 
-#: includes/modules/add-to-cart/customizer/fields.php:17
-#: includes/modules/add-to-cart/customizer/fields.php:31
-#: includes/modules/add-to-cart/customizer/fields.php:44
+#: includes/modules/add-to-cart/customizer/fields.php:10
+#: includes/modules/add-to-cart/customizer/fields.php:24
+#: includes/modules/add-to-cart/customizer/fields.php:37
+#: includes/modules/add-to-cart/customizer/fields.php:60
 #: includes/modules/add-to-cart/customizer/fields.php:74
-#: includes/modules/add-to-cart/customizer/fields.php:88
-#: includes/modules/add-to-cart/customizer/fields.php:109
-#: includes/modules/add-to-cart/customizer/fields.php:137
-#: includes/modules/add-to-cart/customizer/fields.php:243
+#: includes/modules/add-to-cart/customizer/fields.php:95
+#: includes/modules/add-to-cart/customizer/fields.php:116
+#: includes/modules/add-to-cart/customizer/fields.php:206
 msgid "No"
 msgstr ""
 
-#: includes/modules/add-to-cart/customizer/fields.php:18
-#: includes/modules/add-to-cart/customizer/fields.php:32
-#: includes/modules/add-to-cart/customizer/fields.php:45
+#: includes/modules/add-to-cart/customizer/fields.php:11
+#: includes/modules/add-to-cart/customizer/fields.php:25
+#: includes/modules/add-to-cart/customizer/fields.php:38
+#: includes/modules/add-to-cart/customizer/fields.php:61
 #: includes/modules/add-to-cart/customizer/fields.php:75
-#: includes/modules/add-to-cart/customizer/fields.php:89
-#: includes/modules/add-to-cart/customizer/fields.php:110
-#: includes/modules/add-to-cart/customizer/fields.php:138
-#: includes/modules/add-to-cart/customizer/fields.php:244
+#: includes/modules/add-to-cart/customizer/fields.php:96
+#: includes/modules/add-to-cart/customizer/fields.php:117
+#: includes/modules/add-to-cart/customizer/fields.php:207
 msgid "Yes"
 msgstr ""
 
-#: includes/modules/add-to-cart/customizer/fields.php:27
-#: includes/modules/add-to-cart/customizer/fields.php:70
+#: includes/modules/add-to-cart/customizer/fields.php:20
+#: includes/modules/add-to-cart/customizer/fields.php:56
 msgid "Enable Ajax Add To Cart"
 msgstr ""
 
-#: includes/modules/add-to-cart/customizer/fields.php:28
+#: includes/modules/add-to-cart/customizer/fields.php:21
 msgid "Enable Ajax Add To Cart on Shop / Archive Pages"
 msgstr ""
 
-#: includes/modules/add-to-cart/customizer/fields.php:41
+#: includes/modules/add-to-cart/customizer/fields.php:34
 msgid "Hide \"View Cart\" Link after add to cart"
 msgstr ""
 
-#: includes/modules/add-to-cart/customizer/fields.php:63
-msgid "Single Product Page"
-msgstr ""
-
-#: includes/modules/add-to-cart/customizer/fields.php:71
+#: includes/modules/add-to-cart/customizer/fields.php:57
 msgid "Enable Ajax Add To Cart on Single Product Pages"
 msgstr ""
 
-#: includes/modules/add-to-cart/customizer/fields.php:84
+#: includes/modules/add-to-cart/customizer/fields.php:70
 msgid "Force Refresh Fragments After Adding"
 msgstr ""
 
-#: includes/modules/add-to-cart/customizer/fields.php:85
+#: includes/modules/add-to-cart/customizer/fields.php:71
 msgid ""
 "Enable this only if you notice that after adding a product to the cart, the "
 "totals are not correct due to conflicts with your theme or other plugins. "
 msgstr ""
 
-#: includes/modules/add-to-cart/customizer/fields.php:105
+#: includes/modules/add-to-cart/customizer/fields.php:91
 msgid "Scroll up to success notice"
 msgstr ""
 
-#: includes/modules/add-to-cart/customizer/fields.php:106
+#: includes/modules/add-to-cart/customizer/fields.php:92
 msgid ""
 "Scroll up to \"Added to cart\" notice after successfully adding to cart."
 msgstr ""
 
-#: includes/modules/add-to-cart/customizer/fields.php:126
-msgid "Spinner Settings"
-msgstr ""
-
-#: includes/modules/add-to-cart/customizer/fields.php:133
-#: includes/modules/add-to-cart/customizer/fields.php:155
+#: includes/modules/add-to-cart/customizer/fields.php:112
+#: includes/modules/add-to-cart/customizer/fields.php:125
 msgid "Add To Cart Button Loading Spinner"
 msgstr ""
 
-#: includes/modules/add-to-cart/customizer/fields.php:134
+#: includes/modules/add-to-cart/customizer/fields.php:113
 msgid ""
 "If your theme does not show a loading spinner on the add to cart button when "
 "adding a product, this option will try and add one"
 msgstr ""
 
-#: includes/modules/add-to-cart/customizer/fields.php:179
+#: includes/modules/add-to-cart/customizer/fields.php:149
 msgid "Add To Cart Button Added Checkmark"
 msgstr ""
 
-#: includes/modules/add-to-cart/customizer/fields.php:203
+#: includes/modules/add-to-cart/customizer/fields.php:173
 msgid "Spinner Size"
 msgstr ""
 
-#: includes/modules/add-to-cart/customizer/fields.php:233
-msgid "Redirection Settings"
-msgstr ""
-
-#: includes/modules/add-to-cart/customizer/fields.php:240
+#: includes/modules/add-to-cart/customizer/fields.php:203
 msgid "Enable Add To Cart Redirection"
 msgstr ""
 
-#: includes/modules/add-to-cart/customizer/fields.php:252
+#: includes/modules/add-to-cart/customizer/fields.php:215
 msgid "Redirect To"
 msgstr ""
 
-#: includes/modules/add-to-cart/customizer/fields.php:255
+#: includes/modules/add-to-cart/customizer/fields.php:218
 msgid "Cart"
 msgstr ""
 
-#: includes/modules/add-to-cart/customizer/fields.php:256
+#: includes/modules/add-to-cart/customizer/fields.php:219
 msgid "Checkout"
 msgstr ""
 
-#: includes/modules/add-to-cart/customizer/fields.php:257
+#: includes/modules/add-to-cart/customizer/fields.php:220
 msgid "Custom Page"
 msgstr ""
 
-#: includes/modules/add-to-cart/customizer/fields.php:272
+#: includes/modules/add-to-cart/customizer/fields.php:235
 msgid "Redirect To Custom Page"
 msgstr ""
 
-#: includes/modules/add-to-cart/customizer/fields.php:274
+#: includes/modules/add-to-cart/customizer/fields.php:237
 msgid "Select a redirect page."
+msgstr ""
+
+#: includes/modules/add-to-cart/module-add-to-cart.php:223
+msgid "Shop / Archive Pages"
+msgstr ""
+
+#: includes/modules/add-to-cart/module-add-to-cart.php:229
+msgid "Single Product Page"
+msgstr ""
+
+#: includes/modules/add-to-cart/module-add-to-cart.php:235
+msgid "Loading Spinners"
+msgstr ""
+
+#: includes/modules/add-to-cart/module-add-to-cart.php:241
+msgid "Redirection Settings"
 msgstr ""
 
 #: includes/settings/class-settings.php:783
@@ -784,57 +851,57 @@ msgstr ""
 msgid "Reset All"
 msgstr ""
 
-#: includes/settings/class-settings.php:813
+#: includes/settings/class-settings.php:811
 msgid "Reset this setting to it's default value!"
 msgstr ""
 
-#: includes/settings/class-settings.php:821
+#: includes/settings/class-settings.php:819
 msgid ""
 "Attention!!! This will reset all settings within this section to their "
 "default values! Are you sure you want to proceed?"
 msgstr ""
 
-#: includes/settings/class-settings.php:822
+#: includes/settings/class-settings.php:820
 msgid "Reset Values"
 msgstr ""
 
-#: includes/settings/class-settings.php:1243
+#: includes/settings/class-settings.php:1217
 msgid "Toggle"
 msgstr ""
 
-#: includes/settings/class-settings.php:1264
+#: includes/settings/class-settings.php:1238
 msgid "Are you sure you want to proceed?"
 msgstr ""
 
-#: includes/settings/class-settings.php:1333
+#: includes/settings/class-settings.php:1307
 msgid "Select a page&hellip;"
 msgstr ""
 
-#: includes/settings/class-settings.php:1358
+#: includes/settings/class-settings.php:1332
 msgid "Choose a country&hellip;"
 msgstr ""
 
+#: includes/settings/class-settings.php:1332
 #: includes/settings/class-settings.php:1358
-#: includes/settings/class-settings.php:1384
 msgid "Country"
 msgstr ""
 
-#: includes/settings/class-settings.php:1384
+#: includes/settings/class-settings.php:1358
 msgid "Choose countries&hellip;"
 msgstr ""
 
-#: includes/settings/class-settings.php:1393
+#: includes/settings/class-settings.php:1367
 msgid "Select all"
 msgstr ""
 
-#: includes/settings/class-settings.php:1393
+#: includes/settings/class-settings.php:1367
 msgid "Select none"
 msgstr ""
 
-#: includes/settings/class-settings.php:1540
+#: includes/settings/class-settings.php:1542
 msgid "Settings saved successfully!"
 msgstr ""
 
-#: includes/settings/class-settings.php:1552
+#: includes/settings/class-settings.php:1554
 msgid "Failed saving settings!"
 msgstr ""

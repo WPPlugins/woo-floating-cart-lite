@@ -65,7 +65,7 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
 
             $screen = get_current_screen();
 
-            $tab = isset($_REQUEST['tab']) ? $_REQUEST['tab'] : '';
+			$tab = !empty(filter_input(INPUT_POST, 'tab')) ? filter_input(INPUT_POST, 'tab') : filter_input(INPUT_GET, 'tab');
 
             return (!empty($screen) && ($screen->id === 'plugin-install' || $screen->id === 'plugin-install-network') && $tab !== 'xt_plugins');
         }
@@ -180,7 +180,7 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
          */
         public function get_pagenum() {
 
-            $pagenum = isset( $_REQUEST['paged'] ) ? absint( $_REQUEST['paged'] ) : 0;
+	        $pagenum = isset( $_REQUEST['paged'] ) ? absint( $_REQUEST['paged'] ) : 0;
 
             return max( 1, $pagenum );
         }

@@ -1223,6 +1223,39 @@ abstract class XT_Framework
     }
     
     /**
+     * Retrieve the version number of the current plugin framework.
+     *
+     * @return    string    The version number of the framework.
+     * @since     1.0.0
+     */
+    public function plugin_framework_version()
+    {
+        $readme_file = $this->plugin_framework_path( '/', 'start.php' );
+        $data = file_get_contents(
+            $readme_file,
+            false,
+            null,
+            0,
+            450
+        );
+        preg_match( '/\\$this_fw_version.=.\'(.+?)\'\\;/', $data, $match );
+        return ( !empty($match[1]) ? trim( $match[1] ) : '1.0.0' );
+    }
+    
+    /**
+     * Check if current plugin framework version is the latest compared to the active framework version.
+     *
+     * @return    string    The version number of the framework.
+     * @since     1.0.0
+     */
+    public function plugin_is_latest_framework_version()
+    {
+        $fw_version = $this->framework_version();
+        $plugin_fw_version = $this->plugin_framework_version();
+        return version_compare( $plugin_fw_version, $fw_version, '>=' );
+    }
+    
+    /**
      * The plugin file
      *
      * @return    string    The plugin file.

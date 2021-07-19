@@ -88,16 +88,26 @@ if ( ! class_exists( 'XT_Framework_Dependencies_Check' ) ) {
 
 				if ( ! empty( $item->failed ) ) {
 
+					$class = '';
+
 				    if(!empty($item->url)) {
+
 				        $target = "_blank";
                         $url = $item->url;
+
                     }else{
-                        $target = "_self";
-                        if(is_multisite()) {
-                            $url = network_admin_url('plugin-install.php?s=' . $item->name . '&tab=search&type=term');
-                        }else{
-                            $url = admin_url('plugin-install.php?s=' . $item->name . '&tab=search&type=term');
-                        }
+
+					    $target = "_self";
+
+				    	if(!empty($item->slug)) {
+						    $url = 'plugin-install.php?tab=plugin-information&plugin=' . esc_attr($item->slug) . '&TB_iframe=true&width=640&height=500';
+					        $class = 'thickbox open-plugin-details-modal';
+				    	}else{
+				    		$url = 'plugin-install.php?s=' . $item->name . '&tab=search&type=term';
+					    }
+
+					    $url = is_multisite() ? network_admin_url($url) : admin_url($url);
+
                     }
 
 					$this->core->plugin_notices()->add_warning_message( sprintf(
@@ -105,7 +115,7 @@ if ( ! class_exists( 'XT_Framework_Dependencies_Check' ) ) {
 						'<strong>',
 						$this->core->plugin_name(),
 						'</strong>',
-						'<a target="'.esc_attr($target).'" href="' . esc_url($url) . '"><strong>' . $item->name . '</strong></a>'
+						'<a class="'.esc_attr($class).'" target="'.esc_attr($target).'" href="' . esc_url($url) . '"><strong>' . $item->name . '</strong></a>'
 					) );
 
 				}

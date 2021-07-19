@@ -65,7 +65,7 @@ if ( ! class_exists( 'XT_Framework_Conflicts_Check' ) ) {
 
 			if ( ! empty( $failed ) ) {
 
-				deactivate_plugins( $failed, true );
+				deactivate_plugins( $failed );
 
 				$this->render_conflicts_notices();
 

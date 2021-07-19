@@ -458,23 +458,22 @@ if ( !class_exists( 'XT_Framework_Plugin_Tabs' ) ) {
                             <div class="xtfw-admin-tabs-logo">
                                 <img alt="<?php 
                     echo  esc_attr( $this->core->plugin_name() ) ;
-                    ?>"
-                                     src="<?php 
+                    ?>" src="<?php 
                     echo  esc_url( $this->logo ) ;
                     ?>" class="image-50"/>
                             </div>
                         <?php 
                 } else {
                     ?>
-                            <h1><img alt="<?php 
+                            <h1>
+	                            <img alt="<?php 
                     echo  esc_attr( $this->core->plugin_name() ) ;
-                    ?>"
-                                     src="<?php 
+                    ?>" src="<?php 
                     echo  esc_url( $this->core->framework_logo() ) ;
-                    ?>"
-                                     class="xtfw-logo image-50"/><?php 
+                    ?>" class="xtfw-logo image-50"/><?php 
                     echo  $this->core->plugin_name() ;
-                    ?></h1>
+                    ?>
+	                        </h1>
                         <?php 
                 }
                 

@@ -33,7 +33,7 @@ if ( !class_exists( 'XT_Framework_Admin_Messages' ) ) {
             $classes = implode( $classes, " " );
             ?>
             <<?php 
-            echo  $tag ;
+            echo  esc_attr( $tag ) ;
             ?> class="<?php 
             echo  esc_attr( $classes ) ;
             ?>">
@@ -41,7 +41,7 @@ if ( !class_exists( 'XT_Framework_Admin_Messages' ) ) {
             echo  sprintf( wp_kses_post( __( 'You can <a href="%s">Upgrade</a> your license to unlock access to %s.', 'xt-framework' ) ), esc_url( $this->core->access_manager()->get_upgrade_url() ), $scope ) ;
             ?>
             </<?php 
-            echo  $tag ;
+            echo  esc_attr( $tag ) ;
             ?>>
 			<?php 
         }
@@ -71,7 +71,7 @@ if ( !class_exists( 'XT_Framework_Admin_Messages' ) ) {
             $classes = implode( $classes, " " );
             ?>
             <<?php 
-            echo  $tag ;
+            echo  esc_attr( $tag ) ;
             ?> class="<?php 
             echo  esc_attr( $classes ) ;
             ?>">
@@ -92,7 +92,7 @@ if ( !class_exists( 'XT_Framework_Admin_Messages' ) ) {
             ?>
                 </p>
             </<?php 
-            echo  $tag ;
+            echo  esc_attr( $tag ) ;
             ?>>
 			<?php 
         }
