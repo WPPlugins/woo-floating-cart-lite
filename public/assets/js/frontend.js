@@ -1052,6 +1052,7 @@
 						initPaymentButtonsObserver();
 					}
 
+					hideCartNotice();
 
 				} else {
 					if(modalMode) {

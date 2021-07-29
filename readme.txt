@@ -7,7 +7,7 @@ Author URI: https://www.xplodedthemes.com
 Tags: woocommerce cart, side cart, fly to cart, fly cart, woocommerce side cart, mini cart, floating cart, cart, ajax cart, ajax add to cart, related products, upsell, cross-sell
 Requires at least: 4.6
 Tested up to: 5.8
-Stable tag: 2.4.1
+Stable tag: 2.4.2
 Requires PHP: 5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -105,6 +105,11 @@ Installing "XT Woo Floating Cart" can be done by following these steps:
 3. Activate the plugin through the 'Plugins' menu in WordPress
 
 == Changelog ==
+
+#### V.2.4.2 - 29.07.2021
+- **fix**: Fix issue with the "Have a coupon ?" toggle taking time to appear after adding an item to the cart
+- **fix**: Fix outdated "shipping.php" template warning in woocommerce status report
+- **fix**: Minor CSS Fixes
 
 #### V.2.4.1 - 28.06.2021
 - **support**: CodeCanyon version has been retired, and will no longer be maintained or updated. License migration required. More Info: **https://xplodedthemes.com/codecanyon-license-migration/**
