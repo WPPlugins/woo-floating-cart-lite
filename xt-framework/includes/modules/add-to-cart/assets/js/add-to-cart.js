@@ -144,7 +144,7 @@
             if (!skipSingleAddToCart(trigger)) {
 
                 evt.preventDefault();
-                evt.stopPropagation();
+                //evt.stopPropagation(); // had to be removed to make sure analytics plugins work
 
                 if(!isButtonLoading(trigger) && !isButtonDisabled(trigger) && validSingleAddToCart(form, trigger)) {
                     singleAddToCart(form, trigger);

@@ -541,7 +541,7 @@ function xt_woofc_item_qty( &$cart_item, $cart_item_key )
  * @return string
  */
 function xt_woofc_quantity_input(
-    $args = array(),
+    $args,
     $product,
     $cart_item_key,
     $cart_item

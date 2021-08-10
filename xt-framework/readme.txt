@@ -16,6 +16,12 @@ It takes care of basic plugin hooks, admin tabs, customizer fields, plugin setti
 
 == Changelog ==
 
+#### V.1.9.1 - 10.08.2021
+- **fix**: Fixed issue with single product ajax add to cart event not being tracked by some analytics plugins
+
+#### V.1.9.0 - 04.08.2021
+- **fix**: Minor customizer fixes
+
 #### V.1.8.9 - 08.07.2021
 - **fix**: Minor customizer fixes
 
