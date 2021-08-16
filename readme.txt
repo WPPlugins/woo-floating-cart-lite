@@ -106,8 +106,9 @@ Installing "XT Woo Floating Cart" can be done by following these steps:
 
 == Changelog ==
 
-#### V.2.4.3 - 10.08.2021
+#### V.2.4.4 - 10.08.2021
 - **fix**: Fixed issue with single product ajax add to cart event not being tracked by some analytics plugins
+- **support**: Support event tracking by analytics plugins. (add to cart / remove product from within the floating cart)
 - **support**: Support PHP v8.x. Removed deprecated warnings.
 - **update**: XT Framework update
 

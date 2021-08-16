@@ -301,6 +301,19 @@
 			$$(cartBody).on(clickSelector, '.xt_woofc-delete-item', function(evt){
 				evt.preventDefault();
 
+				// Simulate native cart remove to keep analytics / tracking plugins working as they should
+				var $quantityInput = $(this).closest('li').find('.xt_woofc-quantity-row input');
+				var quantity = $quantityInput.length ? $quantityInput.val() : 0;
+
+				var $clone = $(this).clone().addClass('remove').removeClass('xt_woofc-delete-item').hide();
+				$(this).parent().append($clone);
+
+				var $wrap = $clone.wrap('<span class="mini_cart_item"></span>').parent();
+				$wrap.hide().append('<span class="quantity">'+quantity+'></span>');
+
+				$clone.trigger('click');
+				// -----------
+
 				var key = $(evt.target).parents('.xt_woofc-product').data('key');
 				removeProduct(key);
 			});

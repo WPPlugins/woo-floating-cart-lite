@@ -24,8 +24,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 
 <div class="xt_woofc-actions">
-    <a href="#" class="xt_woofc-delete-item">
-        <i class="<?php echo xt_woofc_product_delete_icon_class(); ?>"></i>
-        <span><?php echo esc_html__( 'Remove', 'woo-floating-cart' ); ?></span>
-    </a>
+    <?php
+    echo apply_filters(
+        'woocommerce_cart_item_remove_link', '
+        <a href="#" class="xt_woofc-delete-item">
+            <i class="'.xt_woofc_product_delete_icon_class().'"></i>
+            <span>'.esc_html__( 'Remove', 'woo-floating-cart' ).'</span>
+        </a>',
+        $cart_item_key
+    );
+    ?>
 </div>
