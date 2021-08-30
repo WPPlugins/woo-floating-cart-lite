@@ -75,6 +75,7 @@ class XT_Woo_Floating_Cart_Public
         add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_styles' ) );
         add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
         add_filter( 'rocket_cache_wc_empty_cart', '__return_false' );
+        add_action( 'xt_woofc_before_cart_list', array( $this, 'before_cart_list' ), 15 );
         add_filter(
             'woocommerce_cart_item_price',
             array( $this, 'change_cart_price_display' ),
@@ -417,6 +418,13 @@ class XT_Woo_Floating_Cart_Public
             'title'             => esc_html__( 'Cart', 'woo-floating-cart' ),
         ),
         );
+    }
+    
+    public function before_cart_list()
+    {
+        if ( $this->checkout_form_enabled() ) {
+            echo  '<div class="woocommerce-cart xt_woofc-hide"></div>' ;
+        }
     }
     
     public function do_woocommerce_after_cart_item_name( $cart_item, $cart_item_key )
