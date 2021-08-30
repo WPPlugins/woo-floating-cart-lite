@@ -106,7 +106,9 @@ $classes = implode( ' ', $classes );
 $vars = array(
 	'product'       => $product,
 	'cart_item'     => $cart_item,
-	'cart_item_key' => $cart_item_key
+	'cart_item_key' => $cart_item_key,
+    'is_bundle_item'     => $bundled_product,
+    'is_composite_item'  => $composite_product
 );
 ?>
 

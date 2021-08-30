@@ -14,6 +14,9 @@
     + .xt_woofc-product:not(.xt_woofc-bundled-item){
       margin-top:20px;
     }
+    .bundled_table_item_subtotal:before {
+      display: none;
+    }
   }
   &.xt_woofc-composite-item .xt_woofc-product-wrap,
   &.xt_woofc-bundled-item .xt_woofc-product-wrap{

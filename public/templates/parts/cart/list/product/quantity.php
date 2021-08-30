@@ -9,6 +9,8 @@
  * @var $product WC_Product
  * @var $cart_item
  * @var $cart_item_key
+ * @var $is_bundle_item
+ * @var $is_composite_item
  *
  * HOWEVER, on occasion we will need to update template files and you (the theme developer).
  * will need to copy the new files to your theme to maintain compatibility. We try to do this.
@@ -28,7 +30,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $quantityFormEnabled = xt_woofc_option_bool( 'cart_product_qty_enabled', true );
 $quantityFormTemplate = xt_woofc_option( 'cart_product_qty_template', ['input', 'minus', 'plus'] );
 
-if($quantityFormEnabled && !empty($quantityFormTemplate)) {
+if($quantityFormEnabled && !empty($quantityFormTemplate) && !$is_bundle_item) {
 
     $args = array(
         'input_name'   => "cart[{$cart_item_key}][qty]",

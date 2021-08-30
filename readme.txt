@@ -7,7 +7,7 @@ Author URI: https://www.xplodedthemes.com
 Tags: woocommerce cart, side cart, fly to cart, fly cart, woocommerce side cart, mini cart, floating cart, cart, ajax cart, ajax add to cart, related products, upsell, cross-sell
 Requires at least: 4.6
 Tested up to: 5.8
-Stable tag: 2.4.5
+Stable tag: 2.4.6
 Requires PHP: 5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -106,8 +106,9 @@ Installing "XT Woo Floating Cart" can be done by following these steps:
 
 == Changelog ==
 
-#### V.2.4.5 - 30.08.2021
+#### V.2.4.6 - 30.08.2021
 - **fix**: Fixed conflict with Stripe For WooCommerce plugin when Express Checkout Form is enabled.
+- **fix**: Disable quantity input for bundled items.
 
 #### V.2.4.4 - 10.08.2021
 - **fix**: Fixed issue with single product ajax add to cart event not being tracked by some analytics plugins
