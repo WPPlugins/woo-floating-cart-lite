@@ -171,12 +171,15 @@ class XT_Woo_Floating_Cart_Public
     
     public function should_not_load()
     {
-        $do_not_load = false;
-        // skip if divi or elementor builder
+        // skip if Divi or Elementor builder
         if ( !empty($_GET['et_fb']) || !empty($_GET['elementor-preview']) ) {
-            $do_not_load = true;
+            return true;
         }
-        return $do_not_load;
+        // skip if within and admin iframe
+        if ( defined( 'IFRAME_REQUEST' ) ) {
+            return true;
+        }
+        return false;
     }
     
     public function define_woocommerce_constants()

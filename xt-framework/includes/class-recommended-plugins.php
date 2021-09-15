@@ -1,21 +1,21 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) {
-	exit;
+    exit;
 }
 
 if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
 
-	/**
-	 * Class that takes care of adding XplodedThemes plugins within wordpress popular plugins sections.
-	 *
-	 * @package    XT_Framework
-	 * @subpackage XT_Framework/includes
-	 * @author     XplodedThemes
-	 */
+    /**
+     * Class that takes care of adding XplodedThemes plugins within wordpress popular plugins sections.
+     *
+     * @package    XT_Framework
+     * @subpackage XT_Framework/includes
+     * @author     XplodedThemes
+     */
 
-	class XT_Framework_Recommended_Plugins {
+    class XT_Framework_Recommended_Plugins {
 
-		public static $_instance;
+        public static $_instance;
 
         /**
          * Core class reference.
@@ -59,18 +59,18 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
             add_action('network_install_plugins_xt_plugins',  array( $this, 'browse_plugins') );
             add_filter('plugins_api_result', array( $this, 'plugin_results' ), 1, 3 );
 
-		}
+        }
 
-		public function is_plugin_install_page() {
+        public function is_plugin_install_page() {
 
             $screen = get_current_screen();
 
-			$tab = !empty(filter_input(INPUT_POST, 'tab')) ? filter_input(INPUT_POST, 'tab') : filter_input(INPUT_GET, 'tab');
+            $tab = !empty(filter_input(INPUT_POST, 'tab')) ? filter_input(INPUT_POST, 'tab') : filter_input(INPUT_GET, 'tab');
 
             return (!empty($screen) && ($screen->id === 'plugin-install' || $screen->id === 'plugin-install-network') && $tab !== 'xt_plugins');
         }
 
-		public function enqueue_assets() {
+        public function enqueue_assets() {
 
             $is_xt_plugins_page = $this->core->framework_tabs()->is_tab($this->slug);
 
@@ -162,7 +162,8 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
 
         public function get_badges() {
 
-            $items = $this->get_plugins_table()->items;
+            $table = $this->get_plugins_table();
+            $items = !empty($table) ? $table->items : array();
             $total = !empty($items) && is_array($items) ? count($items) : 0;
 
             return array(
@@ -180,7 +181,7 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
          */
         public function get_pagenum() {
 
-	        $pagenum = isset( $_REQUEST['paged'] ) ? absint( $_REQUEST['paged'] ) : 0;
+            $pagenum = isset( $_REQUEST['paged'] ) ? absint( $_REQUEST['paged'] ) : 0;
 
             return max( 1, $pagenum );
         }
@@ -229,9 +230,14 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
 
         public function browse_plugins() {
 
-            echo '<form id="plugin-filter" method="post">';
-            $this->get_plugins_table()->display();
-            echo '</form>';
+            $table = $this->get_plugins_table();
+
+            if(!empty($table)) {
+
+                echo '<form id="plugin-filter" method="post">';
+                $table->display();
+                echo '</form>';
+            }
         }
 
         public function browse_plugins_assets() {
@@ -244,7 +250,7 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
 
         public function plugin_results( $res, $action, $args ) {
 
-			if ( $action === 'query_plugins' ) {
+            if ( $action === 'query_plugins' ) {
 
                 $new_result = $this->alter_query_plugins($res, $action, $args);
 
@@ -279,7 +285,7 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
 
                     return (object) $this->alter_plugin_info($res);
                 }
-			}
+            }
 
             return $res;
         }
@@ -294,16 +300,16 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
 
         public function alter_query_plugins( $res, $action, $args ) {
 
-			$args = (array) $args;
+            $args = (array) $args;
 
-			if (
-			    !empty( $args['xt_plugins_query'] ) ||
+            if (
+                !empty( $args['xt_plugins_query'] ) ||
                 !empty( $args['author'] ) ||
                 (!empty( $args['search'] ) && !$this->search_contains($this->search_terms(), $args['search'])) ||
                 (!empty( $args['tag'] ) && !$this->search_contains($this->search_terms(), $args['tag']))
             ) {
-				return $res;
-			}
+                return $res;
+            }
 
             return $this->get_plugins();
         }
@@ -405,24 +411,24 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
             return $plugin;
         }
 
-		/**
-		 * Main XT_Framework_Recommended_Plugins Instance
-		 *
-		 * Ensures only one instance of XT_Framework_Recommended_Plugins is loaded or can be loaded.
-		 *
+        /**
+         * Main XT_Framework_Recommended_Plugins Instance
+         *
+         * Ensures only one instance of XT_Framework_Recommended_Plugins is loaded or can be loaded.
+         *
          * @var XT_Framework   $core    Core Class
          *
-		 * @return XT_Framework_Recommended_Plugins instance
-		 * @since 1.0.0
-		 * @static
-		 */
-		public static function instance($core) {
-			if ( empty( self::$_instance ) ) {
-				self::$_instance = new self($core);
-			}
+         * @return XT_Framework_Recommended_Plugins instance
+         * @since 1.0.0
+         * @static
+         */
+        public static function instance($core) {
+            if ( empty( self::$_instance ) ) {
+                self::$_instance = new self($core);
+            }
 
-			return self::$_instance;
-		} // End instance()
+            return self::$_instance;
+        } // End instance()
 
-	}
+    }
 }

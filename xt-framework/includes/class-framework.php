@@ -565,7 +565,7 @@ abstract class XT_Framework
                             });
                         });
                     })( jQuery );
-            ' );
+                ' );
             }
         
         }
