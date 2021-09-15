@@ -164,10 +164,14 @@ class XT_Woo_Floating_Cart_Ajax
                     $cart_item,
                     $cart_item_key
                 ) ) {
+                    $bundled_product = function_exists( 'wc_pb_is_bundled_cart_item' ) && wc_pb_is_bundled_cart_item( $cart_item );
+                    $composite_product = !empty($cart_item['composite_parent']);
                     $vars = array(
-                        'cart_item_key' => $cart_item_key,
-                        'cart_item'     => $cart_item,
-                        'product'       => $product,
+                        'product'           => $product,
+                        'cart_item'         => $cart_item,
+                        'cart_item_key'     => $cart_item_key,
+                        'is_bundle_item'    => $bundled_product,
+                        'is_composite_item' => $composite_product,
                     );
                     $fragments['li[data-key="' . $cart_item_key . '"] .xt_woofc-price'] = xt_woo_floating_cart()->get_template( 'parts/cart/list/product/price', $vars, true );
                     $fragments['li[data-key="' . $cart_item_key . '"] .xt_woofc-quantity'] = xt_woo_floating_cart()->get_template( 'parts/cart/list/product/quantity', $vars, true );
@@ -195,8 +199,24 @@ class XT_Woo_Floating_Cart_Ajax
         $cart_item_key = ( !empty($_POST['cart_item_key']) ? filter_var( $_POST['cart_item_key'], FILTER_SANITIZE_STRING ) : null );
         
         if ( !empty($cart_item_key) ) {
+            $cart_item = xt_woofc_get_cart_item( $cart_item_key );
+            $_product = xt_woofc_item_product( $cart_item, $cart_item_key );
             $cart_item_qty = intval( $_POST['cart_item_qty'] );
-            WC()->cart->set_quantity( $cart_item_key, $cart_item_qty );
+            // Update cart validation
+            $passed_validation = apply_filters(
+                'woocommerce_update_cart_validation',
+                true,
+                $cart_item_key,
+                $cart_item,
+                $cart_item_qty
+            );
+            // is_sold_individually
+            if ( $_product->is_sold_individually() && $cart_item_qty > 1 ) {
+                $passed_validation = false;
+            }
+            if ( $passed_validation ) {
+                WC()->cart->set_quantity( $cart_item_key, $cart_item_qty, false );
+            }
         }
         
         WC_Ajax::get_refreshed_fragments();

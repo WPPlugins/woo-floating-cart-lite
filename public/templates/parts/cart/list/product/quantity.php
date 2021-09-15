@@ -20,7 +20,7 @@
  * @see         https://docs.xplodedthemes.com/article/127-template-structure
  * @author 		XplodedThemes
  * @package     XT_Woo_Floating_Cart/Templates
- * @version     2.0.7
+ * @version     2.4.7
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

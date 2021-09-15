@@ -55,7 +55,7 @@ function xt_woofc_class()
     if ( !empty($visibility) ) {
         $classes[] = 'xt_woofc-' . $visibility;
     }
-    if ( WC()->cart->is_empty() ) {
+    if ( WC()->cart && WC()->cart->is_empty() ) {
         $classes[] = 'xt_woofc-empty';
     }
     $classes = apply_filters( 'xt_woofc_container_class', $classes );

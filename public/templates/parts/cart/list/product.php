@@ -1,5 +1,4 @@
 <?php
-
 /**
  * This file is used to markup the cart list product item.
  *
@@ -20,7 +19,7 @@
  * @see         https://docs.xplodedthemes.com/article/127-template-structure
  * @author 		XplodedThemes
  * @package     XT_Woo_Floating_Cart/Templates
- * @version     2.0.6
+ * @version     2.4.7
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -44,10 +43,11 @@ if ( ! empty( $is_variable ) ) {
 
 $hide_product = false;
 
-$bundled_product = false;
-if ( function_exists( 'wc_pb_is_bundled_cart_item' ) && wc_pb_is_bundled_cart_item( $cart_item ) ) {
+$bundled_product = function_exists( 'wc_pb_is_bundled_cart_item' ) && wc_pb_is_bundled_cart_item( $cart_item );
+
+if ( $bundled_product ) {
+
 	$classes[]       = 'xt_woofc-bundled-item';
-	$bundled_product = true;
 
 	$show_bundled_products = xt_woofc_option_bool( 'cart_product_show_bundled_products', true );
 
@@ -83,10 +83,9 @@ if ( function_exists( 'wc_pb_is_bundled_cart_item' ) && wc_pb_is_bundled_cart_it
 
 }
 
-$composite_product = false;
-if ( ! empty( $cart_item['composite_parent'] ) ) {
+$composite_product = !empty( $cart_item['composite_parent'] );
+if ( $composite_product ) {
 	$classes[]         = 'xt_woofc-composite-item';
-	$composite_product = true;
 	$attributes       .= 'data-group="' . $cart_item['composite_parent'] . '"';
 
 	$show_composite_product = xt_woofc_option_bool( 'cart_product_show_composite_products', true );
