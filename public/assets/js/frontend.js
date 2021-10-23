@@ -80,7 +80,7 @@
 			paymentButtonsEnabled = $$(cartContainer).hasClass('xt_woofc-custom-payments'),
 			paymentButtonsObserver,
 			modalMode = $$(cartContainer).hasClass('xt_woofc-modal'),
-			ajaxInit = $$(cartContainer).attr('data-ajax-init') === '1',
+			ajaxInit = $$(cartContainer).attr('data-ajax-init') === '1' || !!XT_WOOFC.is_customize_preview,
 			animationType = $$(cartContainer).attr('data-animation'),
 			expressCheckout = $$(cartContainer).attr('data-express-checkout') === '1',
 			triggerEvent = $$(cartContainer).attr('data-trigger-event'),
@@ -869,7 +869,7 @@
 				}
 
 				setTimeout(function() {
-					refreshCartVisibility(true);
+					refreshCartVisibility();
 				}, 10)
 			}
 		}
@@ -1465,7 +1465,6 @@
 				setCartHeight();
 			}, 100);
 
-
 			if(XT_WOOFC.can_use_premium_code === "1" ) {
 
 				if (XT_WOOFC.sp_slider_enabled === "1") {
@@ -1733,9 +1732,7 @@
 			}
 		}
 
-		function refreshCartVisibility(noAnimations) {
-
-			noAnimations = typeof(noAnimations) !== 'undefined' ? noAnimations : false;
+		function refreshCartVisibility() {
 
 			if( $$(cartList).find('li:not(.xt_woofc-deleted):not(.xt_woofc-no-product)').length === 0) {
 				$$(cartContainer).addClass('xt_woofc-empty');
@@ -1918,6 +1915,7 @@
 			resetTriggerDefaultText();
 			resetCheckoutButtonLabel();
 
+			$$(cartContainer).addClass('xt_woofc-cart-closed');
 			$('body').addClass('xt_woofc-ready');
 
 			$(window).trigger('resize');
@@ -2297,6 +2295,7 @@
 			return cartIsEmpty;
 		};
 		window.xt_woofc_refresh_visibility = refreshCartVisibility;
+
 	});
 
 })( jQuery, window );

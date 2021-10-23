@@ -7,7 +7,7 @@ Author URI: https://www.xplodedthemes.com
 Tags: woocommerce cart, side cart, fly to cart, fly cart, woocommerce side cart, mini cart, floating cart, cart, ajax cart, ajax add to cart, related products, upsell, cross-sell
 Requires at least: 4.6
 Tested up to: 5.8
-Stable tag: 2.4.8
+Stable tag: 2.4.9
 Requires PHP: 5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -55,6 +55,7 @@ Fully customizable right from WordPress Customizer with Live Preview.
 - Enable Cart Menu Item
 - Enable Auto Height
 - Enable Suggested Products (Related / Cross-Sell / Upsell)
+- Enable Free Shipping Bar
 - Select Between Morph  Slide Animation
 - Support variations, bundles & composites
 - Display product attributes within the cart
@@ -105,6 +106,12 @@ Installing "XT Woo Floating Cart" can be done by following these steps:
 3. Activate the plugin through the 'Plugins' menu in WordPress
 
 == Changelog ==
+
+#### V.2.4.9 - 16.09.2021
+- **new**: **Pro** Added new option to hide Add To Cart buttons within Suggested Products
+- **fix**: **Pro** Fixed layout issue with the Shipping Table within the native checkout page when "Cart Totals" is enabled.
+- **fix**: Minor other fixes
+- **fix**: Updated Xirki Customizer Library
 
 #### V.2.4.8 - 15.09.2021
 - **fix**: Disable within new Widget Block Editor to avoid conflicts
@@ -459,7 +466,7 @@ Installing "XT Woo Floating Cart" can be done by following these steps:
 - **enhance**: Smoother close / open icon transition
 - **fix**: Minor fixes
 
-#### V.1.5.2.2 - 18.02.2020
+#### V.1.5.3 - 18.02.2020
 - **update**: XT Framework update / bug fixes
 
 #### V.1.5.2 - 05.02.2020

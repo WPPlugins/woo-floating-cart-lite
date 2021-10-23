@@ -31,7 +31,7 @@ class XT_Woo_Floating_Cart_Ajax
      * @access   private
      * @var      XT_Woo_Floating_Cart    $core    Core Class
      */
-    public function __construct( &$core )
+    public function __construct( $core )
     {
         $this->core = $core;
         // Add WC Ajax Events
@@ -91,7 +91,7 @@ class XT_Woo_Floating_Cart_Ajax
      */
     public function ajax_remove_events( $ajax_events )
     {
-        if ( xt_woo_floating_cart()->access_manager()->can_use_premium_code__premium_only() && !xt_woo_floating_cart()->frontend()->is_checkout_page() ) {
+        if ( $this->core->access_manager()->can_use_premium_code__premium_only() && !$this->core->frontend()->is_checkout_page() ) {
             $ajax_events[] = array(
                 'function' => 'update_order_review',
                 'callback' => array( WC_AJAX::class, 'update_order_review' ),
@@ -127,6 +127,11 @@ class XT_Woo_Floating_Cart_Ajax
         $add_to_cart = !empty($_GET['wc-ajax']) && $_GET['wc-ajax'] === 'add_to_cart';
         $single_add_to_cart = !empty($_GET['wc-ajax']) && $_GET['wc-ajax'] === 'xt_atc_single';
         $update_order_review = !empty($_GET['wc-ajax']) && $_GET['wc-ajax'] === 'update_order_review';
+        $get_refreshed_fragments = !empty($_GET['wc-ajax']) && $_GET['wc-ajax'] === 'get_refreshed_fragments';
+        $customized = !empty($_POST['customized']);
+        if ( !empty($customized) && $get_refreshed_fragments ) {
+            return $fragments;
+        }
         $add_to_cart_module = $this->core->modules()->get( 'add-to-cart' );
         if ( $single_add_to_cart && $add_to_cart_module->customizer()->get_option_bool( 'single_refresh_fragments', true ) ) {
             return $fragments;
@@ -173,8 +178,8 @@ class XT_Woo_Floating_Cart_Ajax
                         'is_bundle_item'    => $bundled_product,
                         'is_composite_item' => $composite_product,
                     );
-                    $fragments['li[data-key="' . $cart_item_key . '"] .xt_woofc-price'] = xt_woo_floating_cart()->get_template( 'parts/cart/list/product/price', $vars, true );
-                    $fragments['li[data-key="' . $cart_item_key . '"] .xt_woofc-quantity'] = xt_woo_floating_cart()->get_template( 'parts/cart/list/product/quantity', $vars, true );
+                    $fragments['li[data-key="' . $cart_item_key . '"] .xt_woofc-price'] = $this->core->get_template( 'parts/cart/list/product/price', $vars, true );
+                    $fragments['li[data-key="' . $cart_item_key . '"] .xt_woofc-quantity'] = $this->core->get_template( 'parts/cart/list/product/quantity', $vars, true );
                 }
             
             }

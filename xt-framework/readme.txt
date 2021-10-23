@@ -16,6 +16,9 @@ It takes care of basic plugin hooks, admin tabs, customizer fields, plugin setti
 
 == Changelog ==
 
+#### V.1.9.3 - 16.09.2021
+- **fix**: Updated Xirki Customizer Library
+
 #### V.1.9.2 - 15.09.2021
 - **fix**: Fixed fixes
 

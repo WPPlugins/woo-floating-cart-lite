@@ -63,7 +63,7 @@ class XT_Woo_Floating_Cart_Public
      *
      * @since    1.0.0
      */
-    public function __construct( &$core )
+    public function __construct( $core )
     {
         $this->core = $core;
         $this->init_ajax();
@@ -397,7 +397,7 @@ class XT_Woo_Floating_Cart_Public
     public function get_script_vars()
     {
         return array(
-            'customizerConfigId'          => $this->core->customizer()->config_id(),
+            'is_customize_preview'        => is_customize_preview(),
             'wc_ajax_url'                 => $this->core->wc_ajax()->get_ajax_url(),
             'layouts'                     => $this->core->customizer()->breakpointsJson(),
             'can_use_premium_code'        => $this->core->access_manager()->can_use_premium_code__premium_only(),
