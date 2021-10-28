@@ -1040,14 +1040,15 @@
 				return false;
 			}
 
-			var action;
+			let action;
+
 			if( typeof (flag) !== 'undefined' ) {
 				action = flag ? 'open' : 'close';
 			}else{
 				action = cartActive ? 'close' : 'open';
 			}
 
-			var $transitionElement = animationType === 'morph' ? $$(cartContainer) : $$(cartWrapper);
+			var $transitionElement = animationType === 'morph' ? $$(cartWrapper) : $$(cartWrapper);
 
 			transitionEnd($transitionElement, true, function () {
 

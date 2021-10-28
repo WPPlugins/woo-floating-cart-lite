@@ -7,7 +7,7 @@ Author URI: https://www.xplodedthemes.com
 Tags: woocommerce cart, side cart, fly to cart, fly cart, woocommerce side cart, mini cart, floating cart, cart, ajax cart, ajax add to cart, related products, upsell, cross-sell
 Requires at least: 4.6
 Tested up to: 5.8
-Stable tag: 2.4.9
+Stable tag: 2.5.0
 Requires PHP: 5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -106,6 +106,10 @@ Installing "XT Woo Floating Cart" can be done by following these steps:
 3. Activate the plugin through the 'Plugins' menu in WordPress
 
 == Changelog ==
+
+#### V.2.5.0 - 28.10.2021
+- **fix**: When deleting all products from the cart, the close button disappears even if the cart is still open.
+- **fix**: Minor css fixes
 
 #### V.2.4.9 - 16.09.2021
 - **new**: **Pro** Added new option to hide Add To Cart buttons within Suggested Products
