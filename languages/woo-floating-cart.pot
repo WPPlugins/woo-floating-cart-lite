@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "Project-Id-Version: XT WooCommerce Floating Cart\n"
-"POT-Creation-Date: 2021-06-16 14:55-0400\n"
+"POT-Creation-Date: 2021-11-09 09:29-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -282,9 +282,9 @@ msgstr ""
 #: admin/customizer/fields/shortcode.php:40
 #: admin/customizer/fields/shortcode.php:70
 #: admin/customizer/fields/shortcode.php:100
-#: admin/customizer/fields/shortcode.php:331
+#: admin/customizer/fields/shortcode.php:331 admin/customizer/fields/sp.php:252
 #: admin/customizer/fields/trigger.php:34
-#: admin/customizer/fields/visibility.php:103
+#: admin/customizer/fields/visibility.php:92 public/class-public.php:534
 msgid "No"
 msgstr ""
 
@@ -309,9 +309,9 @@ msgstr ""
 #: admin/customizer/fields/shortcode.php:41
 #: admin/customizer/fields/shortcode.php:71
 #: admin/customizer/fields/shortcode.php:101
-#: admin/customizer/fields/shortcode.php:332
+#: admin/customizer/fields/shortcode.php:332 admin/customizer/fields/sp.php:253
 #: admin/customizer/fields/trigger.php:35
-#: admin/customizer/fields/visibility.php:104
+#: admin/customizer/fields/visibility.php:93 public/class-public.php:534
 msgid "Yes"
 msgstr ""
 
@@ -370,15 +370,17 @@ msgid ""
 msgstr ""
 
 #: admin/customizer/fields/extras.php:18 admin/customizer/fields/extras.php:177
-#: admin/customizer/fields/header.php:21 admin/customizer/fields/header.php:207
-#: admin/customizer/fields/header.php:299 admin/customizer/fields/sp.php:10
+#: admin/customizer/fields/header.php:21 admin/customizer/fields/header.php:90
+#: admin/customizer/fields/header.php:182
+#: admin/customizer/fields/header.php:368 admin/customizer/fields/sp.php:10
 #: admin/customizer/fields/sp.php:22
 msgid "Enable"
 msgstr ""
 
 #: admin/customizer/fields/extras.php:19 admin/customizer/fields/extras.php:176
-#: admin/customizer/fields/header.php:22 admin/customizer/fields/header.php:208
-#: admin/customizer/fields/header.php:300 admin/customizer/fields/sp.php:11
+#: admin/customizer/fields/header.php:22 admin/customizer/fields/header.php:91
+#: admin/customizer/fields/header.php:183
+#: admin/customizer/fields/header.php:369 admin/customizer/fields/sp.php:11
 #: admin/customizer/fields/sp.php:23
 msgid "Disable"
 msgstr ""
@@ -422,7 +424,16 @@ msgid "Paypal Express Checkout"
 msgstr ""
 
 #: admin/customizer/fields/extras.php:173
-msgid "Download paypal plugin"
+msgid "Install and configure paypal plugin."
+msgstr ""
+
+#: admin/customizer/fields/extras.php:173
+msgid "Make sure to enable the Mini Cart button."
+msgstr ""
+
+#: admin/customizer/fields/extras.php:192
+msgid ""
+"This option is disabled while the \"Checkout Form\" option above is enabled"
 msgstr ""
 
 #: admin/customizer/fields/footer.php:6
@@ -575,128 +586,153 @@ msgid "No Shake"
 msgstr ""
 
 #: admin/customizer/fields/header.php:10
-msgid "Shipping Bar"
+msgid "Header Close Button"
 msgstr ""
 
 #: admin/customizer/fields/header.php:17
-msgid "Shipping Bar Enabled"
+msgid "Enable cart close icon in the header"
+msgstr ""
+
+#: admin/customizer/fields/header.php:18
+msgid ""
+"This is useful when the cart animation is set to \"Slide\". The \"Morph\" "
+"Animation already has a close button in the footer"
 msgstr ""
 
 #: admin/customizer/fields/header.php:30
-msgid "Free Shipping Text"
-msgstr ""
-
-#: admin/customizer/fields/header.php:48 public/class-public.php:607
-msgid "Congrats! You get free shipping."
+msgid "Cart Header Close Icon"
 msgstr ""
 
 #: admin/customizer/fields/header.php:54
+msgid "Cart Header Close Icon Color"
+msgstr ""
+
+#: admin/customizer/fields/header.php:79
+msgid "Header Clear All Button"
+msgstr ""
+
+#: admin/customizer/fields/header.php:86
+msgid "Enable clear cart icon in the header"
+msgstr ""
+
+#: admin/customizer/fields/header.php:87
+msgid ""
+"This could be useful to let customers clear all items in the cart in 1 click."
+msgstr ""
+
+#: admin/customizer/fields/header.php:99
+msgid "Cart Header Clear Icon"
+msgstr ""
+
+#: admin/customizer/fields/header.php:123
+msgid "Cart Header Clear Icon Color"
+msgstr ""
+
+#: admin/customizer/fields/header.php:146
+msgid "Cart Header Clear Icon Hover Color"
+msgstr ""
+
+#: admin/customizer/fields/header.php:171
+msgid "Shipping Bar"
+msgstr ""
+
+#: admin/customizer/fields/header.php:178
+msgid "Shipping Bar Enabled"
+msgstr ""
+
+#: admin/customizer/fields/header.php:191
+msgid "Free Shipping Text"
+msgstr ""
+
+#: admin/customizer/fields/header.php:209 public/class-public.php:659
+msgid "Congrats! You get free shipping."
+msgstr ""
+
+#: admin/customizer/fields/header.php:215
 msgid "Amount Left for Free Shipping Text"
 msgstr ""
 
-#: admin/customizer/fields/header.php:55
+#: admin/customizer/fields/header.php:216
 #, php-format
 msgid ""
 "Make sure sure to keep the \"%s\" variable within the text. It will be "
 "replaced by the remaining amount."
 msgstr ""
 
-#: admin/customizer/fields/header.php:73 public/class-public.php:609
+#: admin/customizer/fields/header.php:234 public/class-public.php:661
 #, php-format
 msgid "You're %s away from free shipping."
 msgstr ""
 
-#: admin/customizer/fields/header.php:79
+#: admin/customizer/fields/header.php:240
 msgid "Shipping Bar Bg Color"
 msgstr ""
 
-#: admin/customizer/fields/header.php:102
+#: admin/customizer/fields/header.php:263
 msgid "Shipping Bar Text Color"
 msgstr ""
 
-#: admin/customizer/fields/header.php:125
+#: admin/customizer/fields/header.php:286
 msgid "Shipping Bar Progress Inactive Color"
 msgstr ""
 
-#: admin/customizer/fields/header.php:148
+#: admin/customizer/fields/header.php:309
 msgid "Shipping Bar Progress Active Color"
 msgstr ""
 
-#: admin/customizer/fields/header.php:171
+#: admin/customizer/fields/header.php:332
 msgid "Shipping Bar Progress Completed Color"
 msgstr ""
 
-#: admin/customizer/fields/header.php:197
+#: admin/customizer/fields/header.php:358
 msgid "Header Message"
 msgstr ""
 
-#: admin/customizer/fields/header.php:204
+#: admin/customizer/fields/header.php:365
 msgid "Cart Header Message Enabled"
 msgstr ""
 
-#: admin/customizer/fields/header.php:216
+#: admin/customizer/fields/header.php:377
 msgid "Cart Header Message"
 msgstr ""
 
-#: admin/customizer/fields/header.php:240
+#: admin/customizer/fields/header.php:401
 msgid "Cart Header Message Bg Color"
 msgstr ""
 
-#: admin/customizer/fields/header.php:263
+#: admin/customizer/fields/header.php:424
 msgid "Cart Header Message Text Color"
 msgstr ""
 
-#: admin/customizer/fields/header.php:288
-msgid "Header Close Button"
-msgstr ""
-
-#: admin/customizer/fields/header.php:295
-msgid "Enable cart close icon in the header"
-msgstr ""
-
-#: admin/customizer/fields/header.php:296
-msgid ""
-"This is useful when the cart animation is set to \"Slide\". The \"Morph\" "
-"Animation already has a close button in the footer"
-msgstr ""
-
-#: admin/customizer/fields/header.php:308
-msgid "Cart Header Close Icon"
-msgstr ""
-
-#: admin/customizer/fields/header.php:332
-msgid "Cart Header Close Icon Color"
-msgstr ""
-
-#: admin/customizer/fields/header.php:357
+#: admin/customizer/fields/header.php:449
 msgid "Header Colors"
 msgstr ""
 
-#: admin/customizer/fields/header.php:364
+#: admin/customizer/fields/header.php:456
 msgid "Cart Header Bg Color"
 msgstr ""
 
-#: admin/customizer/fields/header.php:380
+#: admin/customizer/fields/header.php:472
 msgid "Cart Header Bottom Border Color"
 msgstr ""
 
-#: admin/customizer/fields/header.php:396
+#: admin/customizer/fields/header.php:488
 msgid "Cart Header Title Color"
 msgstr ""
 
-#: admin/customizer/fields/header.php:412
+#: admin/customizer/fields/header.php:504
 msgid "Cart Header Text Color"
 msgstr ""
 
-#: admin/customizer/fields/header.php:428
+#: admin/customizer/fields/header.php:520
 msgid "Cart Header Link Color"
 msgstr ""
 
-#: admin/customizer/fields/header.php:443
+#: admin/customizer/fields/header.php:535
 msgid "Cart Header Link Hover Color"
 msgstr ""
 
-#: admin/customizer/fields/header.php:459
+#: admin/customizer/fields/header.php:551
 msgid "Cart Header Error Message Color"
 msgstr ""
 
@@ -728,7 +764,7 @@ msgstr ""
 msgid "Always display cart menu item, even if it's empty"
 msgstr ""
 
-#: admin/customizer/fields/menu-item.php:133
+#: admin/customizer/fields/menu-item.php:133 admin/customizer/fields/sp.php:110
 msgid "Position"
 msgstr ""
 
@@ -1019,7 +1055,7 @@ msgstr ""
 msgid "Thumbnail Border Color"
 msgstr ""
 
-#: admin/customizer/fields/product.php:371
+#: admin/customizer/fields/product.php:371 admin/customizer/fields/sp.php:139
 msgid "Title"
 msgstr ""
 
@@ -1185,11 +1221,11 @@ msgid "Enable Suggested Products"
 msgstr ""
 
 #: admin/customizer/fields/sp.php:19
-msgid "Enable Suggested Products on Mobile"
+msgid "Enable on Mobile"
 msgstr ""
 
 #: admin/customizer/fields/sp.php:47
-msgid "Suggested Products Query Type"
+msgid "Query Type"
 msgstr ""
 
 #: admin/customizer/fields/sp.php:53
@@ -1204,20 +1240,12 @@ msgstr ""
 msgid "Related"
 msgstr ""
 
-#: admin/customizer/fields/sp.php:56
+#: admin/customizer/fields/sp.php:56 admin/customizer/fields/sp.php:80
 msgid "Selection"
-msgstr ""
-
-#: admin/customizer/fields/sp.php:80
-msgid "Suggested Products Selection"
 msgstr ""
 
 #: admin/customizer/fields/sp.php:81
 msgid "Enter product ids separated by a comma"
-msgstr ""
-
-#: admin/customizer/fields/sp.php:110
-msgid "Suggested Products Position"
 msgstr ""
 
 #: admin/customizer/fields/sp.php:113
@@ -1232,24 +1260,20 @@ msgstr ""
 msgid "Below Cart Totals"
 msgstr ""
 
-#: admin/customizer/fields/sp.php:139
-msgid "Suggested Products Title"
-msgstr ""
-
 #: admin/customizer/fields/sp.php:141
 msgid "Products you might like"
 msgstr ""
 
 #: admin/customizer/fields/sp.php:163
-msgid "Suggested Products Title Color"
+msgid "Title Color"
 msgstr ""
 
 #: admin/customizer/fields/sp.php:186
-msgid "Suggested Products Count"
+msgid "Count"
 msgstr ""
 
 #: admin/customizer/fields/sp.php:215
-msgid "Suggested Products Display Type"
+msgid "Display Type"
 msgstr ""
 
 #: admin/customizer/fields/sp.php:221
@@ -1260,20 +1284,24 @@ msgstr ""
 msgid "Rows"
 msgstr ""
 
-#: admin/customizer/fields/sp.php:237
-msgid "Suggested Products Arrows Icon"
+#: admin/customizer/fields/sp.php:246
+msgid "Hide Add To Cart Button"
 msgstr ""
 
-#: admin/customizer/fields/sp.php:266
-msgid "Suggested Products Arrows Size"
+#: admin/customizer/fields/sp.php:277
+msgid "Arrows Icon"
 msgstr ""
 
-#: admin/customizer/fields/sp.php:301
-msgid "Suggested Products Arrows Color"
+#: admin/customizer/fields/sp.php:306
+msgid "Arrows Size"
 msgstr ""
 
-#: admin/customizer/fields/sp.php:329
-msgid "Suggested Products Arrows Hover Color"
+#: admin/customizer/fields/sp.php:341
+msgid "Arrows Color"
+msgstr ""
+
+#: admin/customizer/fields/sp.php:369
+msgid "Arrows Hover Color"
 msgstr ""
 
 #: admin/customizer/fields/trigger.php:9
@@ -1444,13 +1472,13 @@ msgstr ""
 
 #: admin/customizer/fields/visibility.php:6
 #: admin/customizer/fields/visibility.php:29
-#: admin/customizer/fields/visibility.php:58
+#: admin/customizer/fields/visibility.php:52
 msgid "Cart Z-Index"
 msgstr ""
 
 #: admin/customizer/fields/visibility.php:7
 #: admin/customizer/fields/visibility.php:30
-#: admin/customizer/fields/visibility.php:59
+#: admin/customizer/fields/visibility.php:53
 msgid ""
 "Set the stack order for the cart. An element with greater stack order is "
 "always in front of an element with a lower stack order. Use this option to "
@@ -1458,155 +1486,169 @@ msgid ""
 "maybe being overlapped by other elements"
 msgstr ""
 
-#: admin/customizer/fields/visibility.php:88
+#: admin/customizer/fields/visibility.php:77
 msgid "Hide cart on these pages"
 msgstr ""
 
-#: admin/customizer/fields/visibility.php:89
+#: admin/customizer/fields/visibility.php:78
 msgid ""
 "Note: The cart is automatically disabled on WooCommerce native cart & "
 "checkout pages"
 msgstr ""
 
-#: admin/customizer/fields/visibility.php:100
+#: admin/customizer/fields/visibility.php:89
 msgid "Keep visible on empty"
 msgstr ""
 
-#: admin/customizer/fields/visibility.php:113
+#: admin/customizer/fields/visibility.php:102
 msgid "Device Visibility"
 msgstr ""
 
-#: admin/customizer/fields/visibility.php:116
+#: admin/customizer/fields/visibility.php:105
 msgid "Show on mobile only"
 msgstr ""
 
-#: admin/customizer/fields/visibility.php:117
+#: admin/customizer/fields/visibility.php:106
 msgid "Show on tablet and mobile"
 msgstr ""
 
-#: admin/customizer/fields/visibility.php:118
+#: admin/customizer/fields/visibility.php:107
 msgid "Show on tablet and desktop"
 msgstr ""
 
-#: admin/customizer/fields/visibility.php:119
+#: admin/customizer/fields/visibility.php:108
 msgid "Show on desktop only"
 msgstr ""
 
-#: admin/customizer/fields/visibility.php:120
+#: admin/customizer/fields/visibility.php:109
 msgid "Show on all"
 msgstr ""
 
-#: public/class-ajax.php:294
+#: public/class-ajax.php:333
 #, php-format
 msgid "Item Removed. %s"
 msgstr ""
 
-#: public/class-ajax.php:295
+#: public/class-ajax.php:334 public/class-ajax.php:372
 msgid "Undo"
 msgstr ""
 
-#: public/class-ajax.php:314
+#: public/class-ajax.php:354
 msgid "Item restored successfully!"
 msgstr ""
 
-#: public/class-ajax.php:334
+#: public/class-ajax.php:371
+#, php-format
+msgid "Cart Cleared! %s"
+msgstr ""
+
+#: public/class-ajax.php:397
+msgid "Cart restored successfully!"
+msgstr ""
+
+#: public/class-ajax.php:416
 msgid "Coupon applied successfully!"
 msgstr ""
 
-#: public/class-ajax.php:343
+#: public/class-ajax.php:425
 msgid "Coupon is invalid!"
 msgstr ""
 
-#: public/class-ajax.php:346
+#: public/class-ajax.php:428
 msgid "Coupon already applied!"
 msgstr ""
 
-#: public/class-ajax.php:351
+#: public/class-ajax.php:433
 msgid "Please enter a coupon!"
 msgstr ""
 
-#: public/class-ajax.php:368
+#: public/class-ajax.php:451
 msgid "Failed removing coupon!"
 msgstr ""
 
-#: public/class-ajax.php:371
+#: public/class-ajax.php:454
 msgid "Coupon has been removed!"
 msgstr ""
 
-#: public/class-ajax.php:396
+#: public/class-ajax.php:479
 msgid "Shipping info updated"
 msgstr ""
 
-#: public/class-ajax.php:530
+#: public/class-ajax.php:613
 msgid "Item added to cart."
 msgstr ""
 
-#: public/class-menu.php:248 public/class-shortcode.php:127
+#: public/class-menu.php:247 public/class-shortcode.php:127
 msgid "View your shopping cart"
 msgstr ""
 
-#: public/class-menu.php:249 public/class-shortcode.php:128
+#: public/class-menu.php:248 public/class-shortcode.php:128
 #, php-format
 msgid "%s%d%s %sitem%s"
 msgid_plural "%s%d%s %sitems%s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: public/class-menu.php:286 public/class-public.php:515
-#: public/class-shortcode.php:151 public/functions-global.php:482
-#: public/templates/parts/cart/header.php:27
+#: public/class-menu.php:285 public/class-public.php:533
+#: public/class-shortcode.php:151 public/functions-global.php:494
+#: public/templates/parts/cart/header.php:28
 msgid "Cart"
 msgstr ""
 
-#: public/class-public.php:333 public/class-public.php:334
+#: public/class-public.php:345 public/class-public.php:346
 msgid "Total savings"
 msgstr ""
 
-#: public/class-public.php:510
+#: public/class-public.php:528
 msgid "Please wait"
 msgstr ""
 
-#: public/class-public.php:511
+#: public/class-public.php:529
 msgid "Loading"
 msgstr ""
 
-#: public/class-public.php:512
+#: public/class-public.php:530
 msgid "Min quantity required"
 msgstr ""
 
-#: public/class-public.php:513
+#: public/class-public.php:531
 msgid "Stock limit reached"
 msgstr ""
 
-#: public/class-public.php:514
+#: public/class-public.php:532
 msgid "Coupons"
 msgstr ""
 
-#: public/class-public.php:531
+#: public/class-public.php:534
+#, php-format
+msgid "Want to clear the cart? %s"
+msgstr ""
+
+#: public/class-public.php:557
 msgid "OR"
 msgstr ""
 
-#: public/class-public.php:764
+#: public/class-public.php:822
 msgid "Products you may like"
 msgstr ""
 
-#: public/functions-global.php:402
+#: public/functions-global.php:414
 msgid "Loading..."
 msgstr ""
 
-#: public/functions-global.php:465
+#: public/functions-global.php:477
 msgid "Place order"
 msgstr ""
 
-#: public/functions-global.php:469 public/functions-global.php:478
+#: public/functions-global.php:481 public/functions-global.php:490
 msgid "Checkout"
 msgstr ""
 
-#: public/functions-global.php:496
+#: public/functions-global.php:508
 msgid "Please Wait..."
 msgstr ""
 
-#: public/functions-global.php:500
+#: public/functions-global.php:512
 msgid "Placing Order..."
 msgstr ""
 
@@ -1651,19 +1693,23 @@ msgstr ""
 msgid "Apply coupon"
 msgstr ""
 
-#: public/templates/parts/cart/header.php:34
+#: public/templates/parts/cart/header.php:37
 msgid "Have a coupon ?"
+msgstr ""
+
+#: public/templates/parts/cart/header.php:42
+msgid "Clear Cart"
 msgstr ""
 
 #: public/templates/parts/cart/list/empty.php:25
 msgid "No products in the cart."
 msgstr ""
 
-#: public/templates/parts/cart/list/product.php:147
+#: public/templates/parts/cart/list/product.php:148
 msgid "Available on backorder"
 msgstr ""
 
-#: public/templates/parts/cart/list/product/actions.php:29
+#: public/templates/parts/cart/list/product/actions.php:32
 msgid "Remove"
 msgstr ""
 

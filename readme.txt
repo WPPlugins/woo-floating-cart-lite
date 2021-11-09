@@ -7,7 +7,7 @@ Author URI: https://www.xplodedthemes.com
 Tags: woocommerce cart, side cart, fly to cart, fly cart, woocommerce side cart, mini cart, floating cart, cart, ajax cart, ajax add to cart, related products, upsell, cross-sell
 Requires at least: 4.6
 Tested up to: 5.8
-Stable tag: 2.5.0
+Stable tag: 2.5.1
 Requires PHP: 5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -16,9 +16,17 @@ An Interactive Side Cart / Floating Cart for WooCommerce that slides in when the
 
 == Description ==
 
-An Interactive Side Cart / Floating Cart for WooCommerce that slides in when the user decides to buy an item.
-Fully customizable right from WordPress Customizer with Live Preview. Products, quantities and prices are updated instantly via Ajax.
-Ajax Add To cart option available for both the shop and the single product page as well as multiple button loading spinners to choose from.
+An interactive Floating Cart for WooCommerce that slides in when a customer decides to buy an item.
+
+**What Would More Sales and Higher Conversions be Worth to You?**
+
+Have you ever found yourself in a situation where site visitors add products to their cart, but then leave your store without finalizing their purchase?
+
+I present to you Woocommerce Floating Cart, the perfect solution that will improve customer buying experience and encourage them to click the “checkout” button.
+
+<a target="_blank" href="https://demos.xplodedthemes.com/woo-floating-cart/">👉 **Official Demo**</a>
+
+Your site will look more attractive, a cart icon with item count will always be visible on all pages, and a sliding cart will be visible when the customer clicks it.
 
 **Video Overview**
 
@@ -28,7 +36,7 @@ Ajax Add To cart option available for both the shop and the single product page 
 
 **Demo**
 
-[https://demos.xplodedthemes.com/woo-floating-cart/](https://demos.xplodedthemes.com/woo-floating-cart/)
+<a target="_blank" href="https://demos.xplodedthemes.com/woo-floating-cart/">https://demos.xplodedthemes.com/woo-floating-cart/</a>
 
 **Free Version**
 
@@ -58,6 +66,7 @@ Fully customizable right from WordPress Customizer with Live Preview.
 - Enable Free Shipping Bar
 - Select Between Morph  Slide Animation
 - Support variations, bundles & composites
+- Clear / Restore entire cart in 1 click.
 - Display product attributes within the cart
 - Change Cart Width / Height
 - Apply Google Fonts
@@ -77,19 +86,7 @@ Fully customizable right from WordPress Customizer with Live Preview.
 
 **Compatible With <a target="_blank" href="https://xplodedthemes.com/products/woo-quick-view/">Woo Quick View</a>**
 **Compatible With <a target="_blank" href="https://xplodedthemes.com/products/woo-variation-swatches/">Woo Variation Swatches</a>**
-
-**Recommended & Supported Themes**
-
-The plugin should work with any theme. Here is a list of recommended and officially supported themes:
-
-- <a target="_blank" href="https://wpastra.com/">Astra</a>
-- <a target="_blank" href="https://www.elegantthemes.com/gallery/divi/">Divi</a>
-- <a target="_blank" href="https://wordpress.org/themes/storefront/">StoreFront</a>
-- <a target="_blank" href="https://themeforest.net/item/flatsome-multipurpose-responsive-woocommerce-theme/5484319">FlatSome</a>
-- <a target="_blank" href="https://themeforest.net/item/porto-responsive-wordpress-ecommerce-theme/9207399">Porto</a>
-- <a target="_blank" href="https://athemes.com/theme/leto/">Leto</a>
-- <a target="_blank" href="https://themehunk.com/product/top-store/">Top Store</a>
-- <a target="_blank" href="https://themehunk.com/product/open-mart/">Open Mart</a>
+**Compatible With <a target="_blank" href="https://xplodedthemes.com/products/woo-variations-as-singles/">Woo Variations As Singles</a>**
 
 **Translations**
 
@@ -106,6 +103,16 @@ Installing "XT Woo Floating Cart" can be done by following these steps:
 3. Activate the plugin through the 'Plugins' menu in WordPress
 
 == Changelog ==
+
+#### V.2.5.1 - 09.11.2021
+- **new**: **Pro** Added a new option to clear the entire cart in 1 click after customer confirmation. An undo link will also be displayed to be able to restore the entire cart once again. Simply enable the Clear All Icon within the header settings. Screencast: **https://d.pr/i/p43ybf**
+- **new**: **Pro** The free shipping bar will now take into consideration taxes in case the woocommerce setting: "display prices during cart and checkout" is set to "Including Taxes".
+- **fix**: Fixed issue with the "Keep visible on empty" not being applied properly since v2.5.0
+- **fix**: Fixed javascript conflict with the "Disable cart page for WooCommerce" plugin
+- **fix**: Minor css fixes
+- **support**: Paypal Checkout Button will now support and require the download of **https://wordpress.org/plugins/woocommerce-paypal-payments/** instead of the old Paypal Checkout plugin: **https://wordpress.org/plugins/woocommerce-gateway-paypal-express-checkout/** which will stop being supported starting March 1st 2022. The new plugin should inherit the old plugin settings.
+- **update**: Updated language file
+- **update**: XT Framework update
 
 #### V.2.5.0 - 28.10.2021
 - **fix**: When deleting all products from the cart, the close button disappears even if the cart is still open.

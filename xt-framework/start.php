@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @var string
  */
-$this_fw_version = '1.9.3';
+$this_fw_version = '1.9.5';
 
 /**
  * Special logic to make sure that every XT plugin framework

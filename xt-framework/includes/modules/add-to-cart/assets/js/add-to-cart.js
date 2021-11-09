@@ -501,7 +501,7 @@
                     trigger.after('<a href="' + wc_add_to_cart_params.cart_url + '" class="added_to_cart wc-forward" title="' + wc_add_to_cart_params.i18n_view_cart + '">' + wc_add_to_cart_params.i18n_view_cart + '</a>');
                 }
 
-                if (!isSingleProductPage(trigger) && data.fragments.hasOwnProperty('.woocommerce-notices-wrapper')) {
+                if (!isSingleProductPage(trigger) && data.fragments && data.fragments.hasOwnProperty('.woocommerce-notices-wrapper')) {
                     delete data.fragments['.woocommerce-notices-wrapper'];
                 }
 

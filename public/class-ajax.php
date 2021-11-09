@@ -237,7 +237,7 @@ class XT_Woo_Floating_Cart_Ajax
         
         if ( !empty($cart_item_key) ) {
             WC()->cart->remove_cart_item( $cart_item_key );
-            $this->set_notice( sprintf( esc_html__( 'Item Removed. %s', 'woo-floating-cart' ), '<a class="xt_woofc-undo" href="#0">' . esc_html__( 'Undo', 'woo-floating-cart' ) ) . '</a>' );
+            $this->set_notice( sprintf( esc_html__( 'Item Removed. %s', 'woo-floating-cart' ), '<a class="xt_woofc-undo" href="#">' . esc_html__( 'Undo', 'woo-floating-cart' ) . '</a>' ) );
         }
         
         WC_Ajax::get_refreshed_fragments();
@@ -256,6 +256,34 @@ class XT_Woo_Floating_Cart_Ajax
             $this->set_notice( esc_html__( 'Item restored successfully!', 'woo-floating-cart' ) );
         }
         
+        WC_Ajax::get_refreshed_fragments();
+    }
+    
+    /**
+     * AJAX clear cart
+     */
+    public function clear()
+    {
+        $this->core->frontend()->define_cart_constant();
+        WC()->session->set( 'xt_woofc_removed_cart_contents', WC()->cart->get_cart_contents() );
+        WC()->cart->empty_cart();
+        $this->set_notice( sprintf( esc_html__( 'Cart Cleared! %s', 'woo-floating-cart' ), '<a class="xt_woofc-undo-clear" href="#">' . esc_html__( 'Undo', 'woo-floating-cart' ) . '</a>' ) );
+        WC_Ajax::get_refreshed_fragments();
+    }
+    
+    /**
+     * Restore last cleared items
+     */
+    public function clear_restore()
+    {
+        $this->core->frontend()->define_cart_constant();
+        $removed_cart_contents = WC()->session->get( 'xt_woofc_removed_cart_contents' );
+        $removed_cart_contents = array_reverse( $removed_cart_contents );
+        WC()->cart->set_removed_cart_contents( $removed_cart_contents );
+        foreach ( $removed_cart_contents as $cart_item_key => $values ) {
+            WC()->cart->restore_cart_item( $cart_item_key );
+        }
+        $this->set_notice( esc_html__( 'Cart restored successfully!', 'woo-floating-cart' ) );
         WC_Ajax::get_refreshed_fragments();
     }
     

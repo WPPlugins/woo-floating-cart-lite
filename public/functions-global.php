@@ -23,7 +23,6 @@ function xt_woofc_class()
     $enable_coupon_form = xt_woofc_option_bool( 'enable_coupon_form', false );
     $enable_coupon_list = $enable_coupon_form && xt_woofc_option_bool( 'enable_coupon_list', false );
     $enable_totals = xt_woofc_option_bool( 'enable_totals', false );
-    $header_close_icon_enabled = xt_woofc_option_bool( 'cart_header_close_enabled', false );
     $actions_icons_enabled = xt_woofc_option_bool( 'cart_product_delete_icon_enabled', false );
     $body_color = xt_woofc_option( 'cart_body_bg_color', '#ffffff' );
     $body_is_light = xtfw_hex_is_light( $body_color );
@@ -132,9 +131,23 @@ function xt_woofc_trigger_close_icon_class()
 /**
  * @return string
  */
+function xt_woofc_header_clear_icon_class()
+{
+    $classes = array( 'xt_woofc-header-action', 'xt_woofc-header-clear' );
+    $icon = xt_woofc_option( 'cart_header_clear_icon' );
+    if ( !empty($icon) ) {
+        $classes[] = $icon;
+    }
+    $classes = apply_filters( 'xt_woofc_header_clear_icon_class', $classes );
+    return implode( ' ', $classes );
+}
+
+/**
+ * @return string
+ */
 function xt_woofc_header_close_icon_class()
 {
-    $classes = array( 'xt_woofc-header-close' );
+    $classes = array( 'xt_woofc-header-action', 'xt_woofc-header-close' );
     $icon = xt_woofc_option( 'cart_header_close_icon' );
     if ( !empty($icon) ) {
         $classes[] = $icon;

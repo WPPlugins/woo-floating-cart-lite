@@ -419,6 +419,7 @@ class XT_Woo_Floating_Cart_Public
             'max_stock_reached' => esc_html__( 'Stock limit reached', 'woo-floating-cart' ),
             'coupons'           => esc_html__( 'Coupons', 'woo-floating-cart' ),
             'title'             => esc_html__( 'Cart', 'woo-floating-cart' ),
+            'clear_confirm'     => sprintf( esc_html__( 'Want to clear the cart? %s', 'woo-floating-cart' ), '<a href="#" class="xt_woofc-header-clear-confirm">' . esc_html__( 'Yes', 'woo-floating-cart' ) . '</a>&nbsp; | &nbsp;<a href="#" class="xt_woofc-header-clear-cancel">' . esc_html__( 'No', 'woo-floating-cart' ) . '</a>' ),
         ),
         );
     }

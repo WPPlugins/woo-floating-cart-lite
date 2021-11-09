@@ -16,8 +16,15 @@ It takes care of basic plugin hooks, admin tabs, customizer fields, plugin setti
 
 == Changelog ==
 
+#### V.1.9.5 - 09.11.2021
+- **fix**: Add To Cart Module: Fixed javascript conflict with the "Disable cart page for WooCommerce" plugin
+
+#### V.1.9.4 - 04.11.2021
+- **new**: Setting Fields: Added 'before' and 'after' options that can be used to render anything before or after settings fields.
+- **new**: Setting Fields: Added new heading field
+
 #### V.1.9.3 - 16.09.2021
-- **fix**: Updated Xirki Customizer Library
+- **update**: Updated Xirki Customizer Library
 
 #### V.1.9.2 - 15.09.2021
 - **fix**: Fixed fixes

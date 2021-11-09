@@ -927,6 +927,14 @@ if(!class_exists('XT_Framework_Settings')) {
                         }
                         break;
 
+                        // Heading title.
+                    case 'heading':
+                        if(!empty($value['title'])) {
+                            $heading = !empty($value['heading']) && in_array($value['heading'], array(1, 2, 3, 4, 5, 6)) ? intval($value['heading']) : 2;
+                            echo "<h$heading>".$value['title']."</h$heading>";
+                        }
+                        break;
+
                     case 'group':
                         if(!empty($value['fields'])):
                             $cols = !empty($value['cols']) ? $value['cols'] : 1;
@@ -973,6 +981,7 @@ if(!class_exists('XT_Framework_Settings')) {
                                 <?php $this->render_field_label($value); ?>
                             </th>
                             <td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
+                                <?php echo $this->get_field_before( $value ); // WPCS: XSS ok. ?>
                                 <input
                                     name="<?php echo esc_attr( $value['name'] ); ?>"
                                     id="<?php echo esc_attr( $value['id'] ); ?>"
@@ -991,6 +1000,7 @@ if(!class_exists('XT_Framework_Settings')) {
                                 ><?php echo esc_html( $value['prefix'] ); ?><?php echo esc_attr( $option_value ); ?><?php echo esc_html( $value['suffix'] ); ?> </output>
                                 <?php endif; ?>
                                 <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?>
+                                <?php echo $this->get_field_after( $value ); // WPCS: XSS ok. ?>
                             </td>
                         </tr>
                         <?php
@@ -1034,6 +1044,7 @@ if(!class_exists('XT_Framework_Settings')) {
                                 <?php $this->render_field_label($value); ?>
                             </th>
                             <td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
+                                <?php echo $this->get_field_before( $value ); // WPCS: XSS ok. ?>
                                 <input
                                     name="<?php echo esc_attr( $value['name'] ); ?>"
                                     id="<?php echo esc_attr( $value['id'] ); ?>"
@@ -1048,6 +1059,7 @@ if(!class_exists('XT_Framework_Settings')) {
                                     <?php $this->render_input_attributes($value); ?>
                                 />
                                 <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?>
+                                <?php echo $this->get_field_after( $value ); // WPCS: XSS ok. ?>
                             </td>
                         </tr>
                         <?php
@@ -1064,6 +1076,7 @@ if(!class_exists('XT_Framework_Settings')) {
                             </th>
                             <td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
 
+                                <?php echo $this->get_field_before( $value ); // WPCS: XSS ok. ?>
                                 <textarea
                                     name="<?php echo esc_attr( $value['name'] ); ?>"
                                     id="<?php echo esc_attr( $value['id'] ); ?>"
@@ -1073,6 +1086,7 @@ if(!class_exists('XT_Framework_Settings')) {
                                     <?php $this->render_input_attributes($value); ?>
                                 ><?php echo esc_textarea( $option_value ); ?></textarea>
                                 <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?>
+                                <?php echo $this->get_field_after( $value ); // WPCS: XSS ok. ?>
                             </td>
                         </tr>
                         <?php
@@ -1089,6 +1103,8 @@ if(!class_exists('XT_Framework_Settings')) {
                                <?php $this->render_field_label($value); ?>
                             </th>
                             <td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
+
+                                <?php echo $this->get_field_before( $value ); // WPCS: XSS ok. ?>
                                 <select
                                     name="<?php echo esc_attr( $value['name'] ); ?><?php echo ( 'multiselect' === $value['type'] ) ? '[]' : ''; ?>"
                                     id="<?php echo esc_attr( $value['id'] ); ?>"
@@ -1116,6 +1132,7 @@ if(!class_exists('XT_Framework_Settings')) {
                                     ?>
                                 </select>
                                 <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?>
+                                <?php echo $this->get_field_after( $value ); // WPCS: XSS ok. ?>
                             </td>
                         </tr>
                         <?php
@@ -1137,6 +1154,8 @@ if(!class_exists('XT_Framework_Settings')) {
                                 <?php $this->render_field_label($value); ?>
                             </th>
                             <td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
+
+                                <?php echo $this->get_field_before( $value ); // WPCS: XSS ok. ?>
                                 <fieldset>
                                     <ul>
                                     <?php
@@ -1159,6 +1178,7 @@ if(!class_exists('XT_Framework_Settings')) {
                                     ?>
                                     </ul>
                                     <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?>
+                                    <?php echo $this->get_field_after( $value ); // WPCS: XSS ok. ?>
                                 </fieldset>
                             </td>
                         </tr>
@@ -1193,10 +1213,12 @@ if(!class_exists('XT_Framework_Settings')) {
                                         <?php $this->render_field_label($value); ?>
                                     </th>
                                     <td class="forminp forminp-checkbox">
+                                        <?php echo $this->get_field_before( $value ); // WPCS: XSS ok. ?>
                                         <fieldset>
                             <?php
                         } else {
                             ?>
+                                <?php echo $this->get_field_before( $value ); // WPCS: XSS ok. ?>
                                 <fieldset class="<?php echo esc_attr( implode( ' ', $visibility_class ) ); ?>">
                             <?php
                         }
@@ -1223,12 +1245,14 @@ if(!class_exists('XT_Framework_Settings')) {
                         if ( ! isset( $value['checkboxgroup'] ) || 'end' === $value['checkboxgroup'] ) {
                                         ?>
                                         </fieldset>
+                                        <?php echo $this->get_field_after( $value ); // WPCS: XSS ok. ?>
                                     </td>
                                 </tr>
                             <?php
                         } else {
                             ?>
                                 </fieldset>
+                                <?php echo $this->get_field_after( $value ); // WPCS: XSS ok. ?>
                             <?php
                         }
                         break;
@@ -1250,12 +1274,7 @@ if(!class_exists('XT_Framework_Settings')) {
                                 </th>
                                 <td class="forminp forminp-text">
 
-                                    <?php
-                                    if(!empty($value['before'])) {
-
-                                        call_user_func($value['before']);
-                                    }
-                                    ?>
+                                    <?php echo $this->get_field_before( $value ); // WPCS: XSS ok. ?>
 
                                     <fieldset>
                                         <a data-confirm="<?php echo esc_attr($confirm_text); ?>"
@@ -1269,13 +1288,8 @@ if(!class_exists('XT_Framework_Settings')) {
                                     </fieldset>
 
                                     <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?>
+                                    <?php echo $this->get_field_after( $value ); // WPCS: XSS ok. ?>
 
-                                    <?php
-                                    if(!empty($value['after'])) {
-
-                                        call_user_func($value['after']);
-                                    }
-                                    ?>
                                 </td>
                             </tr>
                             <?php
@@ -1306,8 +1320,10 @@ if(!class_exists('XT_Framework_Settings')) {
                                 <?php $this->render_field_label($value); ?>
                             </th>
                             <td class="forminp">
+                                <?php echo $this->get_field_before( $value ); // WPCS: XSS ok. ?>
                                 <?php echo str_replace( ' id=', " data-placeholder='" . esc_attr__( 'Select a page&hellip;', 'xt-framework' ) . "' style='" . $value['css'] . "' class='" . $value['class'] . "' id=", wp_dropdown_pages( $args ) ); // WPCS: XSS ok. ?>
                                 <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?>
+                                <?php echo $this->get_field_after( $value ); // WPCS: XSS ok. ?>
                             </td>
                         </tr>
                         <?php
@@ -1331,10 +1347,12 @@ if(!class_exists('XT_Framework_Settings')) {
                                 <?php $this->render_field_label($value); ?>
                             </th>
                             <td class="forminp">
+                                <?php echo $this->get_field_before( $value ); // WPCS: XSS ok. ?>
                                 <select name="<?php echo esc_attr( $value['name'] ); ?>" style="<?php echo esc_attr( $value['css'] ); ?>" data-placeholder="<?php esc_attr_e( 'Choose a country&hellip;', 'xt-framework' ); ?>" aria-label="<?php esc_attr_e( 'Country', 'xt-framework' ); ?>" class="wc-enhanced-select">
                                     <?php WC()->countries->country_dropdown_options( $country, $state ); ?>
                                 </select>
                                 <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?>
+                                <?php echo $this->get_field_after( $value ); // WPCS: XSS ok. ?>
                             </td>
                         </tr>
                         <?php
@@ -1357,6 +1375,7 @@ if(!class_exists('XT_Framework_Settings')) {
                                 <?php $this->render_field_label($value); ?>
                             </th>
                             <td class="forminp">
+                                <?php echo $this->get_field_before( $value ); // WPCS: XSS ok. ?>
                                 <select multiple="multiple" name="<?php echo esc_attr( $value['name'] ); ?>[]" style="width:350px" data-placeholder="<?php esc_attr_e( 'Choose countries&hellip;', 'xt-framework' ); ?>" aria-label="<?php esc_attr_e( 'Country', 'xt-framework' ); ?>" class="wc-enhanced-select">
                                     <?php
                                     if ( ! empty( $countries ) ) {
@@ -1367,6 +1386,7 @@ if(!class_exists('XT_Framework_Settings')) {
                                     ?>
                                 </select>
                                 <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?> <br /><a class="select_all button" href="#"><?php esc_html_e( 'Select all', 'xt-framework' ); ?></a> <a class="select_none button" href="#"><?php esc_html_e( 'Select none', 'xt-framework' ); ?></a>
+                                <?php echo $this->get_field_after( $value ); // WPCS: XSS ok. ?>
                             </td>
                         </tr>
                         <?php
@@ -1387,7 +1407,8 @@ if(!class_exists('XT_Framework_Settings')) {
                                 <?php $this->render_field_label($value); ?>
                             </th>
                             <td class="forminp">
-                            <input
+                                <?php echo $this->get_field_before( $value ); // WPCS: XSS ok. ?>
+                                <input
                                     name="<?php echo esc_attr( $value['name'] ); ?>[number]"
                                     id="<?php echo esc_attr( $value['id'] ); ?>"
                                     type="number"
@@ -1407,6 +1428,7 @@ if(!class_exists('XT_Framework_Settings')) {
                                     ?>
                                 </select>
                                 <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?>
+                                <?php echo $this->get_field_after( $value ); // WPCS: XSS ok. ?>
                             </td>
                         </tr>
                         <?php
@@ -1467,6 +1489,32 @@ if(!class_exists('XT_Framework_Settings')) {
             }
 
             return $description; // WPCS: XSS ok.
+        }
+
+        public function get_field_before( $value ) {
+
+            $content = '';
+            if(!empty($value['before'])) {
+
+                ob_start();
+                call_user_func($value['before']);
+                $content .= ob_get_clean();
+            }
+
+            return $content;
+        }
+
+        public function get_field_after( $value ) {
+
+            $content = '';
+            if(!empty($value['after'])) {
+
+                ob_start();
+                call_user_func($value['after']);
+                $content .= ob_get_clean();
+            }
+
+            return $content;
         }
 
         /**

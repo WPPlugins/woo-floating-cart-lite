@@ -290,12 +290,48 @@
 				}
 			});
 
-			//close cart when clicking on the header close icon
-			$$(cartHeader).find('.xt_woofc-header-close').on(clickSelector, function(evt) {
-				if( $(evt.target).is($(this)) ) {
-					toggleCart(false);
-				}
-			});
+			if(XT_WOOFC.can_use_premium_code === "1") {
+
+				// clear cart confirm when clicking on the header clear icon
+				$$(cartHeader).on(clickSelector, '.xt_woofc-header-clear', function (evt) {
+					if ($(evt.target).is($(this))) {
+						clearCartConfirm();
+					}
+				});
+
+				// clear cart when clicking on the header clear confirm link
+				$$(cartHeader).on(clickSelector, '.xt_woofc-header-clear-confirm', function (evt) {
+					if ($(evt.target).is($(this))) {
+						evt.preventDefault();
+						clearCart();
+					}
+				});
+
+				// cancel clear cart when clicking on the header clear cancel link
+				$$(cartHeader).on(clickSelector, '.xt_woofc-header-clear-cancel', function (evt) {
+					if ($(evt.target).is($(this))) {
+						evt.preventDefault();
+						hideCartNotice();
+					}
+				});
+
+				// close cart when clicking on the header close icon
+				$$(cartHeader).on(clickSelector, '.xt_woofc-undo-clear', function (evt) {
+					if ($(evt.target).is($(this))) {
+						evt.preventDefault();
+						clearCartRestore();
+					}
+				});
+
+				// close cart when clicking on the header close icon
+				$$(cartHeader).on(clickSelector, '.xt_woofc-header-close', function (evt) {
+					if ($(evt.target).is($(this))) {
+						toggleCart(false);
+					}
+				});
+
+
+			}
 
 			//delete an item from the cart
 			$$(cartBody).on(clickSelector, '.xt_woofc-delete-item', function(evt){
@@ -1010,6 +1046,11 @@
 			}
 		}
 
+		function transitionEndClear(el) {
+
+			el.off('webkitTransitionEnd otransitionend oTransitionEnd msTransitionEnd transitionend');
+		}
+
 		function animationEnd(el, once, callback) {
 
 			var events = 'webkitAnimationEnd oanimationend oAnimationEnd msAnimationEnd animationend';
@@ -1032,6 +1073,25 @@
 					callback($(this));
 				});
 			}
+		}
+
+		function clearCartConfirm() {
+
+			setCartNotice(XT_WOOFC.lang.clear_confirm, 'error');
+		}
+
+		function clearCart() {
+
+			hideCartNotice(null, true);
+
+			request('clear');
+		}
+
+		function clearCartRestore() {
+
+			hideCartNotice(null, true);
+
+			request('clear_restore');
 		}
 
 		function toggleCart(flag) {
@@ -1375,7 +1435,7 @@
 			resetCouponForm();
 			showLoading();
 
-			if(type !== 'remove' && type !== 'restore') {
+			if(type !== 'remove' && type !== 'restore' && type !== 'clear' && type !== 'clear_restore') {
 				lastRemovedKey = null;
 				hideCartNotice();
 			}
@@ -1396,12 +1456,7 @@
 
 			}).done(function(data) {
 
-				if(type === 'restore') {
-					$('.xt_woofc-notice').replaceWith(data.fragments['.xt_woofc-notice']);
-					refreshFragments('totals', callback);
-				}else{
-					onRequestDone(data, type, callback);
-				}
+				onRequestDone(data, type, callback);
 			});
 		}
 
@@ -1623,6 +1678,8 @@
 		}
 
 		function showCartNotice(elemToShake) {
+
+			transitionEndClear($$(cartNotice));
 
 			elemToShake = typeof(elemToShake) !== 'undefined' ? elemToShake : null;
 
