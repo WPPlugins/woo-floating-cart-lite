@@ -98,7 +98,7 @@ if ( !class_exists( 'XT_Framework_Plugin_Tabs' ) ) {
         
         public function footer_version()
         {
-            return '<span class="alignright"><a href="' . $this->core->get_xt_url( 'admin-footer', $this->core->plugin()->url ) . '"><strong>' . $this->core->plugin_name() . '</strong></a> - v' . $this->core->plugin_version() . '</strong></span>';
+            return '<span class="alignright"><a href="' . esc_url( $this->core->get_xt_url( 'admin-footer', $this->core->plugin()->url ) ) . '"><strong>' . $this->core->plugin_name() . '</strong></a> - v' . $this->core->plugin_version() . '</strong></span>';
         }
         
         public function set_active_tab()
@@ -108,7 +108,7 @@ if ( !class_exists( 'XT_Framework_Plugin_Tabs' ) ) {
             }
             
             if ( !empty($_GET['page']) && $_GET['page'] !== $this->core->plugin_slug() ) {
-                $page = filter_input( INPUT_GET, 'page', FILTER_SANITIZE_STRING );
+                $page = sanitize_text_field( $_GET['page'] );
                 $tab_id = str_replace( $this->core->plugin_slug() . '-', '', $page );
                 if ( $this->tab_exists( $tab_id ) ) {
                     $this->active_tab = $tab_id;
@@ -118,7 +118,7 @@ if ( !class_exists( 'XT_Framework_Plugin_Tabs' ) ) {
             if ( !empty($_GET['page']) && $_GET['page'] === $this->core->plugin_slug() ) {
                 
                 if ( !empty($_GET['tab']) ) {
-                    $tab_id = filter_input( INPUT_GET, 'tab', FILTER_SANITIZE_STRING );
+                    $tab_id = sanitize_text_field( $_GET['tab'] );
                     if ( $this->tab_exists( $tab_id ) ) {
                         $this->active_tab = $tab_id;
                     }
@@ -432,7 +432,7 @@ if ( !class_exists( 'XT_Framework_Plugin_Tabs' ) ) {
             }
             ?>
             <div class="<?php 
-            echo  implode( " ", $classes ) ;
+            echo  esc_attr( implode( " ", $classes ) ) ;
             ?>">
 
                 <div class="xtfw-admin-tabs-header">
@@ -471,7 +471,7 @@ if ( !class_exists( 'XT_Framework_Plugin_Tabs' ) ) {
                     ?>" src="<?php 
                     echo  esc_url( $this->core->framework_logo() ) ;
                     ?>" class="xtfw-logo image-50"/><?php 
-                    echo  $this->core->plugin_name() ;
+                    echo  esc_html( $this->core->plugin_name() ) ;
                     ?>
 	                        </h1>
                         <?php 
@@ -489,7 +489,7 @@ if ( !class_exists( 'XT_Framework_Plugin_Tabs' ) ) {
                 ?>
                         <div class="xtfw-admin-tabs-description">
                             <?php 
-                echo  $this->description ;
+                echo  esc_html( $this->description ) ;
                 ?>
                         </div>
                     <?php 
@@ -553,7 +553,11 @@ if ( !class_exists( 'XT_Framework_Plugin_Tabs' ) ) {
         
         public function render_version_badge()
         {
-            echo  '<span class="xtfw-badge xtfw-badge-version"><strong>V.' . $this->core->plugin_version() . '</strong></span>' ;
+            ?>
+            <span class="xtfw-badge xtfw-badge-version"><strong>V.<?php 
+            echo  esc_html( $this->core->plugin_version() ) ;
+            ?></strong></span>
+            <?php 
         }
         
         public function show_tab( $page_content = null )

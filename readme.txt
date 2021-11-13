@@ -1,28 +1,28 @@
-=== XT WooCommerce Floating Cart ===
+=== XT Floating Cart for WooCommerce ===
 
-Plugin Name: XT WooCommerce Floating Cart
+Plugin Name: XT Floating Cart for WooCommerce
 Contributors: XplodedThemes
 Author: XplodedThemes
 Author URI: https://www.xplodedthemes.com
 Tags: woocommerce cart, side cart, fly to cart, fly cart, woocommerce side cart, mini cart, floating cart, cart, ajax cart, ajax add to cart, related products, upsell, cross-sell
 Requires at least: 4.6
 Tested up to: 5.8
-Stable tag: 2.5.1
+Stable tag: 2.5.2
 Requires PHP: 5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-An Interactive Side Cart / Floating Cart for WooCommerce that slides in when the user decides to buy an item.
+A Floating Cart for WooCommerce that will improve customer buying experience & encourage them to click the “checkout” button.
 
 == Description ==
 
-An interactive Floating Cart for WooCommerce that slides in when a customer decides to buy an item.
+A Floating Cart for WooCommerce that will improve customer buying experience & encourage them to click the “checkout” button.
 
 **What Would More Sales and Higher Conversions be Worth to You?**
 
 Have you ever found yourself in a situation where site visitors add products to their cart, but then leave your store without finalizing their purchase?
 
-I present to you Woocommerce Floating Cart, the perfect solution that will improve customer buying experience and encourage them to click the “checkout” button.
+I present to you Floating Cart for WooCommerce, the perfect solution that will improve customer buying experience and encourage them to click the “checkout” button.
 
 <a target="_blank" href="https://demos.xplodedthemes.com/woo-floating-cart/">👉 **Official Demo**</a>
 
@@ -84,8 +84,8 @@ Fully customizable right from WordPress Customizer with Live Preview.
 - Automated Updates & Security Patches
 - Priority Email & Help Center Support
 
-**Compatible With <a target="_blank" href="https://xplodedthemes.com/products/woo-quick-view/">Woo Quick View</a>**
-**Compatible With <a target="_blank" href="https://xplodedthemes.com/products/woo-variation-swatches/">Woo Variation Swatches</a>**
+**Compatible With <a target="_blank" href="https://xplodedthemes.com/products/woo-quick-view/">XT Quick View</a>**
+**Compatible With <a target="_blank" href="https://xplodedthemes.com/products/woo-variation-swatches/">XT Variation Swatches</a>**
 **Compatible With <a target="_blank" href="https://xplodedthemes.com/products/woo-variations-as-singles/">Woo Variations As Singles</a>**
 
 **Translations**
@@ -96,13 +96,17 @@ Fully customizable right from WordPress Customizer with Live Preview.
 
 == Installation ==
 
-Installing "XT Woo Floating Cart" can be done by following these steps:
+Installing "Floating Cart for WooCommerce" can be done by following these steps:
 
 1. Download the plugin from the customer area at "XplodedThemes.com" 
 2. Upload the plugin ZIP file through the 'Plugins > Add New > Upload' screen in your WordPress dashboard
 3. Activate the plugin through the 'Plugins' menu in WordPress
 
 == Changelog ==
+
+#### V.2.5.2 - 10.11.2021
+- **update**: Modify plugin name to avoid trademark violation with WooCommerce
+- **new**: **Pro** Added a new filter hook **xt_woofc_custom_attributes** to easily add custom product attributes within the cart. Simply append attribute slugs to the array: https://d.pr/i/yegGjD
 
 #### V.2.5.1 - 09.11.2021
 - **new**: **Pro** Added a new option to clear the entire cart in 1 click after customer confirmation. An undo link will also be displayed to be able to restore the entire cart once again. Simply enable the Clear All Icon within the header settings. Screencast: **https://d.pr/i/p43ybf**
@@ -368,7 +372,7 @@ Installing "XT Woo Floating Cart" can be done by following these steps:
 - **update**: Moved the option **Hide "View Cart" Link after add to cart** to the **Woo Add To Cart** since it will be shared with other plugins.
 
 #### V.1.7.8 - 21.10.2020
-- **new**: Moved the Add To Cart spinner override settings to it's on **Woo Add To Cart** section. Added custom loading spinners and confirmation checkmarks for the Add to cart button. These settings will now be shared between the **Woo Quick View**, **Woo Floating Cart** & **Woo Variation Swatches** plugins.
+- **new**: Moved the Add To Cart spinner override settings to it's on **Add To Cart** section. Added custom loading spinners and confirmation checkmarks for the Add to cart button. These settings will now be shared between the **Quick View**, **Floating Cart** & **Variation Swatches** plugins.
 - **new**: **Pro** Added new **Cart Product Price Display** option. Select between (Subtotal or Item Price). Item price will also display sale strikethrough prices
 
 #### V.1.7.7 - 15.10.2020
@@ -453,7 +457,7 @@ Installing "XT Woo Floating Cart" can be done by following these steps:
 - **fix**: Minor CSS fixes
 - **enhance**: Dynamically adjust the suggested products slider height based on each slide's height
 - **enhance**: Better responsive display for suggested products.
-- **support**: **Pro** Support Woo Quick View so it can be triggered from within the cart suggested products.
+- **support**: **Pro** Support XT Quick View so it can be triggered from within the cart suggested products.
 - **support**: **Pro** Fly to cart animation should now support any theme
 
 #### V.1.5.6 - 06.04.2020
@@ -580,7 +584,7 @@ Installing "XT Woo Floating Cart" can be done by following these steps:
 - **Fix**: Fixed issue with WooCommerce error messages disappearing after a second.
 - **Fix**: After product removal, the undo action should restore the product to the previous position within the cart
 - **Support**: **Pro** Standard fonts can now be selected or can inherit theme fonts without loading google fonts.
-- **Support**: Shop page ajax "add to cart" will also work with Woo Variation Swatches plugin: http://xplodedthemes.com/products/woo-variation-swatches/
+- **Support**: Shop page ajax "add to cart" will also work with XT Variation Swatches plugin: http://xplodedthemes.com/products/woo-variation-swatches/
 - **Enhance**: Shop page "add to cart" now supports ajax queue. No matter how many products are added to the cart and at what speed, they will all be added one after the other. This should pass any stress test.
 
 #### V.1.2.9 - 04.04.2019
@@ -707,7 +711,7 @@ Installing "XT Woo Floating Cart" can be done by following these steps:
 
 #### V.1.0.8.5 - 11.04.2017
 - **Fix**: Fixed intermittent 502 error with ajax requests
-- **Fix**: Fixed fly to cart animation from Woo Quick View modal
+- **Fix**: Fixed fly to cart animation from XT Quick View modal
 
 #### V.1.0.8.4 - 10.04.2017
 - **New**: Added option to display product attributes as a list or inline
@@ -736,7 +740,7 @@ Installing "XT Woo Floating Cart" can be done by following these steps:
 #### V.1.0.8 - 15.03.2017
 - **New**: Auto sync cart content with third party mini cart plugins or within themes.
 - **New**: Added global javascript function xt_woofc_refresh_cart() for developers to force cart refresh within plugins or themes.
-- **Support**: Added support for Woo Quick View Plugin
+- **Support**: Added support for XT Quick View Plugin
 - **Support**: Added Support for caching plugins
 - **Fix**: Fix cart issues on non woocommerce pages.
 

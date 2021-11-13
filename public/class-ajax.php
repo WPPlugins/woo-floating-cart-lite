@@ -123,7 +123,7 @@ class XT_Woo_Floating_Cart_Ajax
         $frontend = $this->core->frontend();
         $frontend->define_cart_constant();
         WC()->cart->calculate_totals();
-        $type = ( !empty($_POST['type']) ? filter_var( $_POST['type'], FILTER_SANITIZE_STRING ) : null );
+        $type = ( !empty($_POST['type']) ? sanitize_text_field( $_POST['type'] ) : null );
         $add_to_cart = !empty($_GET['wc-ajax']) && $_GET['wc-ajax'] === 'add_to_cart';
         $single_add_to_cart = !empty($_GET['wc-ajax']) && $_GET['wc-ajax'] === 'xt_atc_single';
         $update_order_review = !empty($_GET['wc-ajax']) && $_GET['wc-ajax'] === 'update_order_review';
@@ -201,7 +201,7 @@ class XT_Woo_Floating_Cart_Ajax
     public function update_qty()
     {
         $this->core->frontend()->define_cart_constant();
-        $cart_item_key = ( !empty($_POST['cart_item_key']) ? filter_var( $_POST['cart_item_key'], FILTER_SANITIZE_STRING ) : null );
+        $cart_item_key = ( !empty($_POST['cart_item_key']) ? sanitize_text_field( $_POST['cart_item_key'] ) : null );
         
         if ( !empty($cart_item_key) ) {
             $cart_item = xt_woofc_get_cart_item( $cart_item_key );
@@ -233,7 +233,7 @@ class XT_Woo_Floating_Cart_Ajax
     public function remove_item()
     {
         $this->core->frontend()->define_cart_constant();
-        $cart_item_key = ( !empty($_POST['cart_item_key']) ? filter_var( $_POST['cart_item_key'], FILTER_SANITIZE_STRING ) : null );
+        $cart_item_key = ( !empty($_POST['cart_item_key']) ? sanitize_text_field( $_POST['cart_item_key'] ) : null );
         
         if ( !empty($cart_item_key) ) {
             WC()->cart->remove_cart_item( $cart_item_key );
@@ -249,7 +249,7 @@ class XT_Woo_Floating_Cart_Ajax
     public function restore_item()
     {
         $this->core->frontend()->define_cart_constant();
-        $cart_item_key = ( !empty($_POST['cart_item_key']) ? filter_var( $_POST['cart_item_key'], FILTER_SANITIZE_STRING ) : null );
+        $cart_item_key = ( !empty($_POST['cart_item_key']) ? sanitize_text_field( $_POST['cart_item_key'] ) : null );
         
         if ( !empty($cart_item_key) ) {
             WC()->cart->restore_cart_item( $cart_item_key );

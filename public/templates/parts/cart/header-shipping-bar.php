@@ -32,7 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
     <div class="xt_woofc-shipping-bar">
         <div class="xt_woofc-shipping-bar-inner">
-            <div class="xt_woofc-shipping-bar-text"><?php echo $shipping_text;?></div>
+            <div class="xt_woofc-shipping-bar-text"><?php echo esc_html($shipping_text);?></div>
             <div class="xt_woofc-shipping-bar-perc" data-width="<?php echo esc_attr__( $fill_percentage ); ?>%">
                 <span style="width:<?php echo esc_attr__( $fill_prev_percentage ); ?>%"></span>
             </div>
@@ -41,7 +41,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <?php else: ?>
 
-    <div class="xt_woofc-shipping-bar-text"><?php echo $shipping_text;?></div>
+    <div class="xt_woofc-shipping-bar-text"><?php echo esc_html($shipping_text);?></div>
 
 <?php endif; ?>
 

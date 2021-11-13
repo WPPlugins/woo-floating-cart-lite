@@ -467,6 +467,12 @@ abstract class XT_Framework
             array(),
             XTFW_VERSION
         );
+        wp_register_style(
+            'xt-follow',
+            xtfw_dir_url( XTFW_DIR_ASSETS ) . '/css/xt-follow.css',
+            array(),
+            XTFW_VERSION
+        );
         // Register common scripts for on demand plugin use
         wp_register_script(
             'xt-observers-polyfill',
@@ -701,7 +707,7 @@ abstract class XT_Framework
     
     public function is_submenu_visible( $is_visible, $menu_id )
     {
-        $page = filter_input( INPUT_GET, 'page', FILTER_SANITIZE_STRING );
+        $page = ( !empty($_GET['page']) ? sanitize_text_field( $_GET['page'] ) : '' );
         $is_admin_tab = !empty($page) && strpos( $page, $this->plugin_slug() ) !== false;
         if ( !$is_admin_tab ) {
             $is_visible = false;
@@ -1101,7 +1107,7 @@ abstract class XT_Framework
      */
     public function framework_is_admin_url( $slug = '' )
     {
-        $page = filter_input( INPUT_GET, 'page', FILTER_SANITIZE_STRING );
+        $page = ( !empty($_GET['page']) ? sanitize_text_field( $_GET['page'] ) : '' );
         return $page === $this->framework_slug( $slug );
     }
     
@@ -1377,8 +1383,8 @@ abstract class XT_Framework
      */
     public function plugin_is_admin_url( $slug = '', $tab = '' )
     {
-        $_page = filter_input( INPUT_GET, 'page', FILTER_SANITIZE_STRING );
-        $_tab = filter_input( INPUT_GET, 'tab', FILTER_SANITIZE_STRING );
+        $_page = ( !empty($_GET['page']) ? sanitize_text_field( $_GET['page'] ) : '' );
+        $_tab = ( !empty($_GET['tab']) ? sanitize_text_field( $_GET['tab'] ) : '' );
         return empty($tab) && $_page === $this->plugin_slug( $slug ) || $tab === $_tab && $_page === $this->plugin_slug( $slug );
     }
     

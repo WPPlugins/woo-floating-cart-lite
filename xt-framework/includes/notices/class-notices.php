@@ -420,7 +420,7 @@ if ( ! class_exists( 'XT_Framework_Notices' ) ) {
                         if(empty($rendered[$unique_id] )) {
 
                             $classes = $this->get_message_classes($unique_id);
-                            echo $this->get_backend_message_output($type, $message, $classes);
+                            echo wp_kses_post($this->get_backend_message_output($type, $message, $classes));
 
                             $rendered[$unique_id] = true;
                         }
@@ -455,7 +455,7 @@ if ( ! class_exists( 'XT_Framework_Notices' ) ) {
 
                         if(empty($rendered[$unique_id] )) {
                             $classes = $this->get_message_classes($unique_id);
-                            echo $this->get_frontend_message_output($type, $message, $classes);
+                            echo wp_kses_post($this->get_frontend_message_output($type, $message, $classes));
 
                             $rendered[$unique_id] = true;
                         }

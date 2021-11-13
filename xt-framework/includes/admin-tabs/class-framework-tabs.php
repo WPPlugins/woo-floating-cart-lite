@@ -43,7 +43,7 @@ if(!class_exists('XT_Framework_Framework_Tabs')) {
         public function set_active_tab() {
 
             if ( ! empty( $_GET['page'] ) && $_GET['page'] !== $this->core->framework_slug() ) {
-                $page   = filter_input( INPUT_GET, 'page', FILTER_SANITIZE_STRING );
+                $page = sanitize_text_field($_GET['page']);
                 $tab_id = str_replace( $this->core->framework_slug() . '-', '', $page );
                 if ( $this->tab_exists( $tab_id ) ) {
                     $this->active_tab = $tab_id;
@@ -53,7 +53,7 @@ if(!class_exists('XT_Framework_Framework_Tabs')) {
             if ( ! empty( $_GET['page'] ) && $_GET['page'] === $this->core->framework_slug() ) {
 
                 if ( ! empty( $_GET['tab'] ) ) {
-                    $tab_id = filter_input( INPUT_GET, 'tab', FILTER_SANITIZE_STRING );
+                    $tab_id = sanitize_text_field( $_GET['tab'] );
                     if ( $this->tab_exists( $tab_id ) ) {
                         $this->active_tab = $tab_id;
                     }
@@ -166,21 +166,21 @@ if(!class_exists('XT_Framework_Framework_Tabs')) {
             $classes = array( 'wrap', 'xtfw-admin-tabs-wrap', $this->core->plugin_slug( "tabs-wrap" ) );
 
             ?>
-            <div class="<?php echo implode( " ", $classes ); ?>">
+            <div class="<?php echo esc_attr(implode( " ", $classes )); ?>">
 
                 <div class="xtfw-admin-tabs-header">
 
                     <span class="xtfw-badges">
-                        <span class="xtfw-badge xtfw-badge-version"><strong>V.<?php echo $this->core->framework_version(); ?></strong></span>
+                        <span class="xtfw-badge xtfw-badge-version"><strong>V.<?php echo esc_html($this->core->framework_version()); ?></strong></span>
                     </span>
 
-                    <h1><img alt="<?php echo esc_attr($this->core->framework_name()); ?>" src="<?php echo esc_url( $this->core->framework_logo() ); ?>" class="xtfw-logo image-50"/><?php echo $this->core->framework_name(); ?></h1>
+                    <h1><img alt="<?php echo esc_attr($this->core->framework_name()); ?>" src="<?php echo esc_url( $this->core->framework_logo() ); ?>" class="xtfw-logo image-50"/><?php echo esc_html($this->core->framework_name()); ?></h1>
 
                 </div>
 
                 <?php $this->show_nav(); ?>
 
-                <div class="xtfw-admin-tabs-panel xtfw-<?php echo $this->get_tab_id(); ?>-tab">
+                <div class="xtfw-admin-tabs-panel xtfw-<?php echo esc_attr($this->get_tab_id()); ?>-tab">
 
                     <?php $this->show_tab(); ?>
 

@@ -226,6 +226,75 @@ function xtfw_wp_select( $field ) {
 	<?php
 }
 
+
+/**
+ * Add select 2.
+ *
+ * @param array $field The field arguments.
+ */
+function xtfw_wp_select2( $field = array() ) {
+
+	wp_enqueue_script( 'woo-enhanced-select' );
+	wp_enqueue_style( 'woocommerce_admin_styles' );
+
+    $default = array(
+        'type'              => 'hidden',
+        'class'             => '',
+        'id'                => '',
+        'name'              => '',
+        'data-placeholder'  => '',
+        'data-allow_clear'  => false,
+        'data-selected'     => '',
+        'data-multiple'     => false,
+        'data-action'       => '',
+        'value'             => '',
+        'style'             => '',
+        'custom-attributes' => array(),
+    );
+
+    $args = wp_parse_args( $field, $default );
+
+    $custom_attributes = array();
+    foreach ( $args['custom-attributes'] as $attribute => $attribute_value ) {
+        $custom_attributes[] = esc_attr( $attribute ) . '="' . esc_attr( $attribute_value ) . '"';
+    }
+    $custom_attributes = implode( ' ', $custom_attributes );
+
+    if ( true === $args['data-multiple'] && substr( $args['name'], - 2 ) !== '[]' ) {
+        $args['name'] = $args['name'] . '[]';
+    }
+
+    ?>
+    <select
+        id="<?php echo esc_attr( $args['id'] ); ?>"
+        class="<?php echo esc_attr( $args['class'] ); ?>"
+        name="<?php echo esc_attr( $args['name'] ); ?>"
+        data-placeholder="<?php echo esc_attr( $args['data-placeholder'] ); ?>"
+        data-allow_clear="<?php echo esc_attr( $args['data-allow_clear'] ); ?>"
+        <?php echo ! empty( $args['data-action'] ) ? 'data-action="' . esc_attr( $args['data-action'] ) . '"' : ''; ?>
+        <?php echo ! empty( $args['data-multiple'] ) ? 'multiple="multiple"' : ''; ?>
+        style="<?php echo esc_attr( $args['style'] ); ?>"
+        <?php yith_plugin_fw_html_attributes_to_string( $custom_attributes, true ); ?>
+    >
+        <?php if ( ! empty( $args['value'] ) ) : ?>
+            <?php
+            $values = $args['value'];
+
+            if ( ! is_array( $values ) ) {
+                $values = explode( ',', $values );
+            }
+            ?>
+            <?php foreach ( $values as $value ) : ?>
+                <option value="<?php echo esc_attr( $value ); ?>" <?php selected( true, true, true ); ?> >
+                    <?php echo esc_html( $args['data-selected'][ $value ] ); ?>
+                </option>
+            <?php endforeach; ?>
+        <?php endif; ?>
+    </select>
+    <?php
+}
+
+
 /**
  * Output a radio input box.
  *

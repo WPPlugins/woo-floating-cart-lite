@@ -11,14 +11,9 @@
 
   &.wp-menu-open {
     li {
-      letter-spacing: -0.035em;
 
       a[href*="admin.php?page=xt-woo-variations-as-singles"] {
         letter-spacing: -0.9px;
-      }
-
-      &.current{
-        letter-spacing: -0.057em;
       }
 
       a {

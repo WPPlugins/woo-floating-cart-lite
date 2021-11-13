@@ -452,17 +452,10 @@ if ( ! class_exists( 'XT_Framework_System_Status' ) ) {
             $recommended_memory = 134217728;
             $output_ip          = 'n/a';
 
-            if ( function_exists( 'curl_init' ) && apply_filters( 'xt_framework_system_status_check_ip', true ) ) {
-                //Get Output IP Address
-                $ch = curl_init();
-                curl_setopt( $ch, CURLOPT_URL, 'https://api.ipify.org' );
-                curl_setopt( $ch, CURLOPT_SSL_VERIFYHOST, 0 );
-                curl_setopt( $ch, CURLOPT_SSL_VERIFYPEER, 0 );
-                curl_setopt( $ch, CURLOPT_RETURNTRANSFER, 1 );
-                curl_setopt( $ch, CURLOPT_TIMEOUT, 3 );
-                $data = curl_exec( $ch );
-                curl_close( $ch );
-                $output_ip = $data != '' ? $data : 'n/a';
+            if ( apply_filters( 'xt_framework_system_status_check_ip', true ) ) {
+
+                // Using 3rd party api service (https://api.ipify.org) to retrieve client IP to be displayed in system info page
+                $output_ip = wp_remote_retrieve_body(wp_remote_get( 'https://api.ipify.org', array('sslverify' => false)));
             }
 
             ?>
@@ -486,7 +479,7 @@ if ( ! class_exists( 'XT_Framework_System_Status' ) ) {
                                 <?php esc_html_e( 'Output IP Address', 'xt-framework' ); ?>
                             </th>
                             <td class="requirement-value">
-                                <?php echo sanitize_text_field($output_ip); ?>
+                                <?php echo esc_html($output_ip); ?>
                             </td>
                         </tr>
                         <tr>
@@ -503,7 +496,7 @@ if ( ! class_exists( 'XT_Framework_System_Status' ) ) {
                                 <?php esc_html_e( 'XT Framework Active Version', 'xt-framework' ); ?>
                             </th>
                             <td class="requirement-value success">
-                                <strong><?php echo $this->core->framework_version(); ?></strong>
+                                <strong><?php echo esc_html($this->core->framework_version()); ?></strong>
                             </td>
                         </tr>
                     </table>
@@ -541,15 +534,15 @@ if ( ! class_exists( 'XT_Framework_System_Status' ) ) {
                                 ?>
                                 <tr>
                                     <th class="requirement-name">
-                                        <a href="<?php echo $instance->plugin_self_admin_url(); ?>">
-                                            <?php echo $instance->plugin_name(); ?>
+                                        <a href="<?php echo esc_url($instance->plugin_self_admin_url()); ?>">
+                                            <?php echo esc_html($instance->plugin_name()); ?>
                                         </a>
                                     </th>
                                     <td class="requirement-value">
-                                        <strong>v.<?php echo $instance->plugin_version(); ?></strong>
+                                        <strong>v.<?php echo esc_html($instance->plugin_version()); ?></strong>
                                     </td>
                                     <td class="requirement-value <?php echo esc_attr($version_class);?>">
-                                        <strong>v.<?php echo $instance->plugin_framework_version(); ?></strong>
+                                        <strong>v.<?php echo esc_html($instance->plugin_framework_version()); ?></strong>
                                     </td>
                                     <td class="requirement-value">
                                         <?php echo '/' . basename( WP_PLUGIN_DIR ) . '/' . basename( $instance->plugin_path() ); ?>
@@ -558,7 +551,7 @@ if ( ! class_exists( 'XT_Framework_System_Status' ) ) {
                                         <img src="<?php echo esc_url( xtfw_dir_url( XTFW_DIR_ADMIN_TABS_ASSETS ) ); ?>/images/markets/<?php echo esc_attr( $instance->market() ); ?>.svg" class="xtfw-market-logo xtfw-market-<?php echo esc_attr( $instance->market() ) ?>"/>
                                     </td>
                                     <td class="requirement-value align-right">
-                                        <?php echo $instance->plugin_tabs()->render_header_badges( false ); ?>
+                                        <?php echo wp_kses_post($instance->plugin_tabs()->render_header_badges( false )); ?>
                                     </td>
                                 </tr>
 
@@ -594,20 +587,20 @@ if ( ! class_exists( 'XT_Framework_System_Status' ) ) {
                                     <th class="requirement-name">
                                         <?php if(!is_network_admin()):?>
                                             <a href="<?php echo esc_url($module->admin_url()); ?>">
-                                                <?php echo $module->name(); ?>
+                                                <?php echo esc_html($module->menu_name()); ?>
                                             </a>
                                         <?php else: ?>
-                                            <strong><?php echo $module->name(); ?></strong>
+                                            <strong><?php echo esc_html($module->menu_name()); ?></strong>
                                         <?php endif; ?>
                                     </th>
                                     <td class="requirement-value">
-                                        <?php echo str_replace(WP_PLUGIN_DIR, "", $module->path()); ?>
+                                        <?php echo esc_url(str_replace(WP_PLUGIN_DIR, "", $module->path())); ?>
                                     </td>
                                     <td class="requirement-value">
                                         <ul class="module_shared_by">
                                             <?php if(!empty($module->shared_by())):?>
                                                 <?php foreach($module->shared_by() as $plugin): ?>
-                                                    <li><?php echo $plugin;?></li>
+                                                    <li><?php echo esc_html($plugin);?></li>
                                                 <?php endforeach; ?>
                                             <?php else: ?>
                                                 <li><?php echo esc_html__('None', 'xt-framework');?></li>
@@ -730,13 +723,13 @@ if ( ! class_exists( 'XT_Framework_System_Status' ) ) {
                     <?php if ( !empty($this->_theme['templates']) && ! empty( $this->_theme['templates']['overrides'] ) ) :
 
                         foreach ($this->_theme['templates']['overrides'] as $plugin_name => $data) : ?>
-                            <table class="widefat striped template-overrides" cellspacing="0">
+                            <table class="widefat striped template-overrides">
                                 <thead>
                                 <tr>
                                     <th class="requirement-name" style="width: 25%;font-weight: bold;vertical-align: top;" data-export-label="Overrides">
-                                        <?php echo $plugin_name; ?>
+                                        <?php echo esc_html($plugin_name); ?>
                                         <?php if(!empty($data['outdated'])): ?>
-                                            <mark class="error"><?php echo sprintf( _n( '%s outdated template', '%s outdated templates', $data['outdated'], 'xt-framework' ), number_format_i18n( $data['outdated'] ) ); ?> </mark>
+                                            <mark class="error"><?php echo sprintf( esc_html(_n( '%s outdated template', '%s outdated templates', $data['outdated'], 'xt-framework' )), number_format_i18n( $data['outdated'] ) ); ?> </mark>
                                         <?php endif; ?>
                                         <span class="arrow-up dashicons dashicons-arrow-up-alt2"></span>
                                         <span class="arrow-down dashicons dashicons-arrow-down-alt2"></span>
@@ -807,13 +800,13 @@ if ( ! class_exists( 'XT_Framework_System_Status' ) ) {
                             ?>
                             <tr>
                                 <th class="requirement-name">
-                                    <?php echo $labels[ $key ]; ?>
+                                    <?php echo wp_kses_post($labels[ $key ]); ?>
                                 </th>
                                 <td class="requirement-value <?php echo( $has_errors ? 'has-errors' : '' ) ?> <?php echo( $has_warnings ? 'has-warnings' : '' ) ?>">
                                     <span class="dashicons dashicons-<?php echo( $has_errors || $has_warnings ? 'warning' : 'yes' ) ?>"></span>
 
                                     <?php if ( $to_be_enabled ) {
-                                        echo $item['value'] ? esc_html__( 'Enabled', 'xt-framework' ) : esc_html__( 'Disabled', 'xt-framework' );
+                                        echo ($item['value']) ? esc_html__( 'Enabled', 'xt-framework' ) : esc_html__( 'Disabled', 'xt-framework' );
                                     } elseif ( $key == 'wp_memory_limit' ) {
                                         echo esc_html( size_format( $item['value'] ) );
                                     } else {
@@ -834,15 +827,15 @@ if ( ! class_exists( 'XT_Framework_System_Status' ) ) {
                                                 <li>
                                                     <?php
                                                     if ( $to_be_enabled ) {
-                                                        echo sprintf( esc_html__( '%s needs %s enabled', 'xt-framework' ), '<b>' . $plugin . '</b>', '<b>' . $labels[ $key ] . '</b>' );
+                                                        echo sprintf( esc_html__( '%s needs %s enabled', 'xt-framework' ), '<b>' . esc_html($plugin) . '</b>', '<b>' . esc_html($labels[ $key ]) . '</b>' );
                                                     } elseif ( $key == 'wp_memory_limit' ) {
-                                                        echo sprintf( esc_html__( '%s needs at least %s of available memory', 'xt-framework' ), '<b>' . $plugin . '</b>', '<span class="error">' . esc_html( size_format( $this->memory_size_to_num( $requirement ) ) ) . '</span>' );
+                                                        echo sprintf( esc_html__( '%s needs at least %s of available memory', 'xt-framework' ), '<b>' . esc_html($plugin) . '</b>', '<span class="error">' . esc_html( size_format( $this->memory_size_to_num( $requirement ) ) ) . '</span>' );
                                                         if ( $this->memory_size_to_num( $requirement ) < $recommended_memory ) {
                                                             echo '<br/>';
                                                             echo sprintf( esc_html__( 'For optimal functioning of our plugins, we suggest setting at least %s of available memory', 'xt-framework' ), '<span class="error">' . esc_html( size_format( $recommended_memory ) ) . '</span>' );
                                                         }
                                                     } else {
-                                                        echo sprintf( esc_html__( '%s needs at least %s version', 'xt-framework' ), '<b>' . $plugin . '</b>', '<span class="error">' . $requirement . '</span>' );
+                                                        echo sprintf( esc_html__( '%s needs at least %s version', 'xt-framework' ), '<b>' . esc_html($plugin) . '</b>', '<span class="error">' . esc_html($requirement) . '</span>' );
                                                     }
                                                     ?>
                                                 </li>
@@ -892,7 +885,7 @@ if ( ! class_exists( 'XT_Framework_System_Status' ) ) {
 
                                             switch ( $key ) {
                                                 case 'min_tls_version':
-                                                    echo sprintf( esc_html__( 'We cannot determine which %1$sTLS%2$s version is installed because %1$scURL%2$s module is disabled. Ask your hosting company to enable it.', 'xt-framework' ), '<strong>', '</strong>' );
+                                                    echo sprintf( esc_html__( 'We cannot determine which %1$sTLS%2$s version is installed.', 'xt-framework' ), '<strong>', '</strong>' );
                                                     break;
                                             }
 
@@ -922,7 +915,7 @@ if ( ! class_exists( 'XT_Framework_System_Status' ) ) {
                     $pinfo = preg_replace( '%(^.*)<a name=\".*\">(.*)</a>(.*$)%m', '$1$2$3', $pinfo );
                     $pinfo = str_replace( '<table>', '<table class="widefat striped xtfw-phpinfo">', $pinfo );
                     $pinfo = str_replace( '<td class="e">', '<th class="e">', $pinfo );
-                    echo $pinfo;
+                    echo wp_kses_post($pinfo);
                     ?>
 
                     <a href="#xt-framework-sysinfo"><?php esc_html_e( 'Back to top', 'xt-framework' ) ?></a>
@@ -1075,15 +1068,10 @@ if ( ! class_exists( 'XT_Framework_System_Status' ) ) {
 
             $tls = 'n/a';
 
-            if ( function_exists( 'curl_init' ) && apply_filters( 'xt_framework_system_status_check_ssl', true ) ) {
-                //Get TLS version
-                $ch = curl_init();
-                curl_setopt( $ch, CURLOPT_URL, 'https://www.howsmyssl.com/a/check' );
-                curl_setopt( $ch, CURLOPT_SSL_VERIFYHOST, 0 );
-                curl_setopt( $ch, CURLOPT_SSL_VERIFYPEER, 0 );
-                curl_setopt( $ch, CURLOPT_RETURNTRANSFER, 1 );
-                $data = curl_exec( $ch );
-                curl_close( $ch );
+            if ( apply_filters( 'xt_framework_system_status_check_ssl', true ) ) {
+
+                // Using 3rd party api service (https://www.howsmyssl.com/a/check) to retrieve client TLS version to be displayed in system info page
+                $data = wp_remote_retrieve_body(wp_remote_get( 'https://www.howsmyssl.com/a/check', array('sslverify' => false)));
                 $json = json_decode( $data );
                 $tls  = $json != null ? str_replace( 'TLS ', '', $json->tls_version ) : '';
             }

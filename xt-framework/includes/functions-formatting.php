@@ -1,34 +1,5 @@
 <?php
 
-if ( ! function_exists( 'xtfw_sanitize_tooltip' ) ) {
-    /**
-     * Sanitize a string destined to be a tooltip.
-     *
-     * @param string $var Data to sanitize.
-     * @return string
-     * @since  1.0.0 Tooltips are encoded with htmlspecialchars to prevent XSS. Should not be used in conjunction with esc_attr()
-     */
-    function xtfw_sanitize_tooltip($var)
-    {
-        return htmlspecialchars(
-            wp_kses(
-                html_entity_decode($var),
-                array(
-                    'br' => array(),
-                    'em' => array(),
-                    'strong' => array(),
-                    'small' => array(),
-                    'span' => array(),
-                    'ul' => array(),
-                    'li' => array(),
-                    'ol' => array(),
-                    'p' => array(),
-                )
-            )
-        );
-    }
-}
-
 if ( ! function_exists( 'xtfw_parse_relative_date_option' ) ) {
 
     /**
@@ -110,21 +81,84 @@ if ( ! function_exists( 'xtfw_string_to_bool' ) ) {
 
 if ( ! function_exists( 'xtfw_implode_html_attributes' ) ) {
 
-    /**
-     * Implode and escape HTML attributes for output.
-     *
-     * @param array $raw_attributes Attribute name value pairs.
-     * @return string
-     * @since 1.0.0
-     */
-    function xtfw_implode_html_attributes($raw_attributes)
+	/**
+	 * Transform attributes array to HTML attributes string.
+	 * If using a string, the attributes will be escaped.
+	 * Prefer using arrays.
+	 *
+	 * @param array|string $attributes The attributes.
+	 * @param bool         $echo       Set to true to print it directly; false otherwise.
+	 *
+	 * @return string
+	 * @since 3.7.0
+	 * @since 3.8.0 Escaping attributes when using strings; allow value-less attributes by setting value to null.
+	 */
+    function xtfw_implode_html_attributes( $attributes = array(), $echo = false )
     {
-        $attributes = array();
-        foreach ($raw_attributes as $name => $value) {
-            $attributes[] = esc_attr($name) . '="' . esc_attr($value) . '"';
-        }
-        return implode(' ', $attributes);
+	    $html_attributes = '';
+
+	    if ( ! ! $attributes ) {
+		    if ( is_string( $attributes ) ) {
+			    $parsed_attrs = wp_kses_hair( $attributes, wp_allowed_protocols() );
+			    $attributes   = array();
+			    foreach ( $parsed_attrs as $attr ) {
+				    $attributes[ $attr['name'] ] = 'n' === $attr['vless'] ? $attr['value'] : null;
+			    }
+		    }
+
+		    if ( is_array( $attributes ) ) {
+			    $html_attributes = array();
+			    foreach ( $attributes as $key => $value ) {
+				    if ( ! is_null( $value ) ) {
+					    $html_attributes[] = esc_attr( $key ) . '="' . esc_attr( $value ) . '"';
+				    } else {
+					    $html_attributes[] = esc_attr( $key );
+				    }
+			    }
+			    $html_attributes = implode( ' ', $html_attributes );
+		    }
+	    }
+
+	    if ( $echo ) {
+		    // Already escaped above.
+		    echo $html_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	    }
+
+	    return $html_attributes;
     }
+}
+
+if ( ! function_exists( 'xtfw_html_data_to_string' ) ) {
+	/**
+	 * Transform data array to HTML data.
+	 *
+	 * @param array $data The array of data.
+	 * @param false $echo Set to true to print it directly; false otherwise.
+	 *
+	 * @return string
+	 */
+	function xtfw_html_data_to_string( $data = array(), $echo = false ) {
+
+		$html_data = '';
+
+		if ( ! ! $data ) {
+			if ( is_array( $data ) ) {
+				foreach ( $data as $key => $value ) {
+					$data_attribute = "data-{$key}";
+					$data_value     = ! is_array( $value ) ? $value : implode( ',', $value );
+
+					$html_data .= ' ' . esc_attr( $data_attribute ) . '="' . esc_attr( $data_value ) . '"';
+				}
+				$html_data .= ' ';
+			}
+		}
+
+		if ( $echo ) {
+			echo $html_data; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
+
+		return $html_data;
+	}
 }
 
 if ( ! function_exists( 'xtfw_format_localized_decimal' ) ) {
@@ -407,7 +441,7 @@ if ( ! function_exists( 'xtfw_heading' ) ) {
 		$classes = array_merge(array('xtfw-heading'), $classes);
 		$classes = implode(" ", $classes);
 
-		return '<'.$tag.' class="'.esc_attr($classes).'">'.$title.'</'.$tag.'>';
+		return '<'.esc_attr($tag).' class="'.esc_attr($classes).'">'.esc_html($title).'</'.esc_attr($tag).'>';
 	}
 }
 

@@ -47,11 +47,29 @@ function xtfw_help_tip( $tip, $allow_html = false ) {
 
 	if ( $allow_html ) {
 
-		echo '<span class="xtfw-help-tip" data-tip="' . xtfw_sanitize_tooltip( $tip ) . '"></span>';
+        $allowed_html = array(
+            'br' => array(),
+            'em' => array(),
+            'strong' => array(),
+            'small' => array(),
+            'span' => array(),
+            'ul' => array(),
+            'li' => array(),
+            'ol' => array(),
+            'p' => array(),
+        );
+        ?>
 
-	} else {
+		<span class="xtfw-help-tip" data-tip="<?php echo wp_kses($tip, $allowed_html); ?>"></span>
 
-        echo '<span class="xtfw-help-tip" data-tip="' . esc_attr( $tip ) . '"></span>';
+        <?php
+
+    } else {
+        ?>
+
+        <span class="xtfw-help-tip" data-tip="<?php echo esc_attr( $tip );?>"></span>
+
+        <?php
 	}
 }
 
@@ -184,3 +202,27 @@ function xtfw_array_flatmap(callable $callback, array ...$arrays) {
 
     return count($mapped) === 0 ? array() : call_user_func_array('array_merge', $mapped);
 }
+
+/**
+ * Extract array variables
+ *
+ * Usage example:
+ * ```
+ * list ( $type, $class, $value ) = xtfw_extract( $field, 'type', 'class', 'value' );
+ * ```
+ *
+ * @param array  $array   The array.
+ * @param string ...$keys The keys.
+ *
+ * @return array
+ * @since 1.9.4
+ */
+function xtfw_extract( $array, ...$keys ) {
+	return array_map(
+		function ( $key ) use ( $array ) {
+			return isset( $array[ $key ] ) ? $array[ $key ] : null;
+		},
+		$keys
+	);
+}
+

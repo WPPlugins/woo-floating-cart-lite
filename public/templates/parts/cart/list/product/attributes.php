@@ -19,7 +19,7 @@
  * @see         https://docs.xplodedthemes.com/article/127-template-structure
  * @author 		XplodedThemes
  * @package     XT_Woo_Floating_Cart/Templates
- * @version     2.0.6
+ * @version     2.5.2
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -61,13 +61,16 @@ if ( $show_attributes ) {
         <?php if ( $show_sku && ! empty( $sku ) ): ?>
             <dl class="xt_woofc-sku">
                 <dt><?php echo esc_html__( "SKU: ", "woo-floating-cart" ); ?></dt>
-                <dd><?php echo $sku; ?></dd>
+                <dd><?php echo esc_html($sku); ?></dd>
             </dl>
 		<?php endif; ?>
 
-		<?php if ( $show_attributes && ! empty( $attributes ) ): ?>
-			<?php echo $attributes; ?>
-		<?php endif; ?>
+        <?php
+		if ( $show_attributes && ! empty( $attributes ) ) {
+
+            echo wp_kses_post( $attributes );
+		}
+        ?>
 
     </div>
 

@@ -42,7 +42,6 @@ if($quantityFormEnabled && !empty($quantityFormTemplate) && !$is_bundle_item) {
     );
 
     $product_quantity = xt_woofc_quantity_input($args, $product, $cart_item_key, $cart_item);
-
     $is_hidden = empty($product_quantity) || strpos($product_quantity, 'type="hidden"') !== false || is_numeric($product_quantity);
     $product_quantity = is_numeric($product_quantity) ? 'x '.$product_quantity : $product_quantity;
 
@@ -71,7 +70,7 @@ if($quantityFormEnabled && !empty($quantityFormTemplate) && !$is_bundle_item) {
             <div class="xt_woofc-quantity">
                 <form>
                     <div class="xt_woofc-quantity-row">
-                        <?php echo $output;?>
+                        <?php echo wp_kses_post($output);?>
                     </div>
                 </form>
             </div>
@@ -79,7 +78,7 @@ if($quantityFormEnabled && !empty($quantityFormTemplate) && !$is_bundle_item) {
         }else{
             ?>
             <div class="xt_woofc-quantity">
-                <?php echo $output;?>
+                <?php echo wp_kses_post($output);?>
             </div>
             <?php
         }

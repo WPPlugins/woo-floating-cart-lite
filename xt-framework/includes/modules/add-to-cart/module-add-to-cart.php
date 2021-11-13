@@ -16,7 +16,7 @@ if ( ! class_exists( 'XT_Module_Add_To_Cart' ) ) {
          */
         public function name() {
 
-            return 'XT WooCommerce Ajax Add To Cart';
+            return 'Ajax Add To Cart for WooCommerce';
         }
 
         /**
@@ -27,7 +27,7 @@ if ( ! class_exists( 'XT_Module_Add_To_Cart' ) ) {
          */
         public function menu_name() {
 
-            return 'Woo Ajax Add To Cart';
+            return 'Ajax Add To Cart';
         }
 
         /**

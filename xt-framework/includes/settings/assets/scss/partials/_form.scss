@@ -563,7 +563,10 @@
 		margin: 1em 0 0 0 !important;
 		opacity: 0.8;
 		font-style: italic;
-		display: block!important;
+
+		&:not(.inline){
+			display: block!important;
+		}
 	}
 
 	.button-primary{

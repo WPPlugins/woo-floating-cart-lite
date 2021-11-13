@@ -24,7 +24,7 @@ $total_items = WC()->cart->get_cart_contents_count();
 $icon_type   = xt_woofc_option( 'trigger_icon_type', 'image' );
 ?>
 
-<a href="#" class="xt_woofc-trigger<?php echo( ( $total_items > 99 ) ? ' xt_woofc-count-big' : '' ); ?> xt_woofc-icontype-<?php echo $icon_type; ?>">
+<a href="#" class="xt_woofc-trigger<?php echo( ( $total_items > 99 ) ? ' xt_woofc-count-big' : '' ); ?> xt_woofc-icontype-<?php echo esc_attr($icon_type); ?>">
 
     <span class="<?php echo esc_attr(xt_woofc_trigger_cart_icon_class()); ?>"></span>
 

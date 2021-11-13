@@ -155,6 +155,7 @@ if(!class_exists('XT_Framework_Admin_Tabs')) {
          */
         public function enqueue_scripts() {
 
+            wp_enqueue_style( 'xt-follow' );
             wp_enqueue_script( 'xt-follow' );
 
             wp_add_inline_script('xtfw-inline', '
@@ -267,7 +268,7 @@ if(!class_exists('XT_Framework_Admin_Tabs')) {
                 $classes = array_merge( $classes, $tab['classes'] );
             }
 
-            echo '<a title="' . sanitize_text_field( $tab['title'] ) . '" href="' . esc_url( $url ) . '" class="' . implode( " ", $classes ) . '" target="' . esc_attr( $target ) . '">';
+            echo '<a title="' . wp_kses_post( $tab['title'] ) . '" href="' . esc_url( $url ) . '" class="' . esc_attr(implode( " ", $classes )) . '" target="' . esc_attr( $target ) . '">';
 
             if ( ! empty( $tab['icon'] ) ) {
                 echo '<span class="dashicons ' . esc_attr( $tab['icon'] ) . '"></span>';
@@ -275,7 +276,7 @@ if(!class_exists('XT_Framework_Admin_Tabs')) {
 
             echo '<span class="nav-tab-title">';
 
-            echo sanitize_text_field( $tab['title'] );
+            echo esc_html( $tab['title'] );
 
             if( !empty($tab['badges'])) {
 
@@ -284,7 +285,7 @@ if(!class_exists('XT_Framework_Admin_Tabs')) {
                 foreach($badges as $badge) {
 
                     $badge['title'] = !empty($badge['title']) ? $badge['title'] : '';
-                    echo '<span title="'.esc_attr($badge['title']).'" class="update-plugins">'.sanitize_text_field($badge['content']).'</span>';
+                    echo '<span title="'.esc_attr($badge['title']).'" class="update-plugins">'.wp_kses_post($badge['content']).'</span>';
                 }
             }
 
@@ -313,14 +314,15 @@ if(!class_exists('XT_Framework_Admin_Tabs')) {
                 if ( ! empty( $content['show_refresh'] ) ) {
 
                     echo '
-                <a class="xtfw-refresh-link" href="' . esc_url( $url ) . '">
-                    <span class="dashicons dashicons-image-rotate"></span> Refresh
-                </a>';
+                    <a class="xtfw-refresh-link" href="' . esc_url( $url ) . '">
+                        <span class="dashicons dashicons-image-rotate"></span> 
+                        '.esc_html__('Refresh', 'xt-framework').'
+                    </a>';
                 }
 
                 if ( ! empty( $content['title'] ) ) {
 
-                    echo '<h3 class="xtfw-admin-tabs-panel-title">' . $content['title'] . '</h3>';
+                    echo '<h3 class="xtfw-admin-tabs-panel-title">' . wp_kses_post($content['title']) . '</h3>';
                 }
 
                 if ( $content_type === 'template' ) {
@@ -338,16 +340,16 @@ if(!class_exists('XT_Framework_Admin_Tabs')) {
 
                 } else if ( $content_type === 'html' ) {
 
-                    echo $content['html'];
+                    echo ($content['html']);
 
                 } else if ( $content_type === 'url' ) {
 
                     $json_decode = ! empty( $content['json'] );
-                    echo $this->remote_get( $content['url'], $json_decode );
+                    echo ($this->remote_get( $content['url'], $json_decode ));
 
                 } else if ( $content_type === 'changelog' && method_exists( $this, 'get_changelog' ) ) {
 
-                    echo $this->get_changelog();
+                    echo ($this->get_changelog());
                 }
 
             }
@@ -458,7 +460,7 @@ if(!class_exists('XT_Framework_Admin_Tabs')) {
             }
 
             if($notifications > 0) {
-                return ' <span class="update-plugins">'.sanitize_text_field($notifications).'</span>';
+                return ' <span class="update-plugins">'.$notifications.'</span>';
             }
 
             return '';

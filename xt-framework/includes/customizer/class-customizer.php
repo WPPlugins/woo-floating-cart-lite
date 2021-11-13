@@ -496,7 +496,7 @@ if(!class_exists('XT_Framework_Customizer')) {
                     $customizer = $module->customizer();
 
                     if(!empty($this->panels)) {
-                        echo '<h4 class="xtfw-modules-title">' . $module->menu_name() . ' <span class="xtfw-badge xtfw-badge-blue">'.__('Shared Module', 'xt-framework').'</span></h4>';
+                        echo '<h4 class="xtfw-modules-title">' . esc_html($module->menu_name()) . ' <span class="xtfw-badge xtfw-badge-blue">'.__('Shared Module', 'xt-framework').'</span></h4>';
                     }
 
                     $this->render_customizer_tab_panels($customizer);
@@ -528,7 +528,7 @@ if(!class_exists('XT_Framework_Customizer')) {
 
 			        if ( ! $has_one_panel ) {
 				        echo '<li>';
-				        echo '    <a title="' . esc_html__( 'Open in Customizer', 'xt-framework' ) . '" href="' . $customizer->customizer_link( $panel['id'] ) . '"><span class="dashicons ' . $panel['icon'] . '"></span> ' . $panel['title'] . '</a>';
+				        echo '    <a title="' . esc_html__( 'Open in Customizer', 'xt-framework' ) . '" href="' . esc_url($customizer->customizer_link( $panel['id'] )) . '"><span class="dashicons ' . $panel['icon'] . '"></span> ' . $panel['title'] . '</a>';
 			        }
 
 			        $this->render_customizer_tab_sections( $customizer, $panel );
@@ -575,11 +575,11 @@ if(!class_exists('XT_Framework_Customizer')) {
 				    continue;
 			    }
 
-			    echo '<li><a title="'.esc_html__('Open in Customizer', 'xt-framework').'" href="'.$customizer->customizer_link(null, $section['id']).'">';
+			    echo '<li><a title="'.esc_html__('Open in Customizer', 'xt-framework').'" href="'.esc_url($customizer->customizer_link(null, $section['id'])).'">';
 			    if(!empty($section['icon'])) {
-                    echo '<span class="dashicons ' . $section['icon'] . '">';
+                    echo '<span class="dashicons ' . esc_attr($section['icon']) . '">';
                 }
-			    echo '</span> '.$section['title'].'</a></li>';
+			    echo '</span> '.esc_html($section['title']).'</a></li>';
 		    }
 
 		    if(!$has_one_panel) {
@@ -667,7 +667,7 @@ if(!class_exists('XT_Framework_Customizer')) {
 
 	            if ( ! empty( $_POST['customized'] ) ) {
 
-		            $options = json_decode( stripslashes( sanitize_text_field( $_POST['customized'] ) ), true );
+		            $options = sanitize_text_field( json_decode( stripslashes( $_POST['customized'] ), true ));
 
 		            if ( isset( $options[ $config_id . '[' . $id . ']' ] ) ) {
 

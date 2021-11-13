@@ -16,6 +16,12 @@ It takes care of basic plugin hooks, admin tabs, customizer fields, plugin setti
 
 == Changelog ==
 
+#### V.1.9.7 - 10.11.2021
+- **fix**: Data Sanitization/Escaping
+
+#### V.1.9.6 - 10.11.2021
+- **update**: Updated Xirki Customizer Library to v3.1.9
+
 #### V.1.9.5 - 09.11.2021
 - **fix**: Add To Cart Module: Fixed javascript conflict with the "Disable cart page for WooCommerce" plugin
 
@@ -24,7 +30,7 @@ It takes care of basic plugin hooks, admin tabs, customizer fields, plugin setti
 - **new**: Setting Fields: Added new heading field
 
 #### V.1.9.3 - 16.09.2021
-- **update**: Updated Xirki Customizer Library
+- **update**: Updated Xirki Customizer Library to v3.1.6
 
 #### V.1.9.2 - 15.09.2021
 - **fix**: Fixed fixes

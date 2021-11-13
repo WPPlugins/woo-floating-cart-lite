@@ -797,6 +797,56 @@ if(!class_exists('XT_Framework_Settings')) {
             do_action($this->core->plugin_prefix('settings_'.$tab_id.'_rendered'));
         }
 
+        public function render_field($field, &$section_has_preview = false) {
+
+            if ( ! isset( $field['type'] ) ) {
+               return;
+            }
+
+            $field_filename = $field['type'];
+
+             // Switch based on type.
+            switch ( $field['type'] ) {
+
+                // Standard text inputs and subtypes like 'number'.
+                case 'text':
+                case 'password':
+                case 'datetime':
+                case 'datetime-local':
+                case 'date':
+                case 'month':
+                case 'time':
+                case 'week':
+                case 'number':
+                case 'range':
+                case 'email':
+                case 'url':
+                case 'tel':
+
+                    $field_filename = 'standard';
+                    break;
+
+                // Select boxes.
+                case 'select':
+                case 'multiselect':
+
+                    $field_filename = 'select';
+                    break;
+
+                case 'radio':
+				case 'radio-buttons':
+
+                    $field_filename = 'radio';
+                    break;
+            }
+
+            if(file_exists(XTFW_DIR_SETTINGS."/fields/".$field_filename.".php")) {
+	            include XTFW_DIR_SETTINGS."/fields/".$field_filename.".php";
+            }else {
+	            do_action( $this->core->plugin_prefix( 'settings_field_' ) . $field['type'], $field );
+            }
+        }
+
         public function render_field_label($field) {
             ?>
             <label for="<?php echo esc_attr( $field['id'] ); ?>">
@@ -843,604 +893,22 @@ if(!class_exists('XT_Framework_Settings')) {
             $section = 0;
             $section_has_preview = false;
 
-            foreach ( $settings as $value ) {
-                if ( ! isset( $value['type'] ) ) {
-                    continue;
+            foreach ( $settings as $field ) {
+
+                // Render section reset button
+                $is_new_section = !empty($field['type']) && $field['type'] === 'title' && !empty( $field['title'] );
+
+	            if ( $is_new_section ) {
+		            echo '<div class="xtfw-settings-title" data-sub_id="'.esc_attr($section).'">' . esc_html( $field['title'] );
+		            $this->reset_section_button();
+		            echo '</div>';
+	            }
+
+	            $this->render_field($field, $section_has_preview);
+
+                if($is_new_section) {
+	                $section++;
                 }
-
-                // Switch based on type.
-                switch ( $value['type'] ) {
-
-                    // Section Titles.
-                    case 'title':
-
-                        if ( ! empty( $value['title'] ) ) {
-                            echo '<div class="xtfw-settings-title" data-sub_id="'.esc_attr($section).'">' . esc_html( $value['title'] );
-                            $this->reset_section_button();
-                            echo '</div>';
-                        }
-
-                        echo '<div class="xtfw-settings-section">' . "\n\n";
-
-                        if ( ! empty( $value['desc'] ) ) {
-                            echo '<div id="' . esc_attr( sanitize_title( $value['id'] ) ) . '-description" class="xtfw-section-description">';
-                            echo wp_kses_post( wpautop( wptexturize( $value['desc'] ) ) );
-                            echo '</div>';
-                        }
-
-                        // if section has a preview
-                        if ( ! empty( $value['has_preview'] ) && !empty($value['has_preview']['callback']) ) :
-                            $section_has_preview = true;
-                            $preview = $value['has_preview'];
-                            $preview['css'] = !empty($preview['css']) ? $preview['css'] : '';
-                            $args = !empty($preview['args']) ? $preview['args'] : array();
-                        ?>
-                        <div class="xtfw-settings-preview-section">
-                            <div class="xtfw-settings-preview-sidebar">
-                                <?php if(!empty($preview['title'])):?>
-                                <span class="xtfw-settings-preview-title"><?php echo sanitize_text_field($preview['title']);?></span>
-                                <?php endif; ?>
-                                <div class="xtfw-settings-preview <?php echo esc_attr( sanitize_title( $preview['id'] ) ); ?>" style="<?php echo esc_attr( $preview['css'] ); ?>" id="<?php echo esc_attr( sanitize_title( $preview['id'] ) ); ?>">
-                                    <?php call_user_func_array($preview['callback'], $args); ?>
-                                    <?php $this->render_spinner(); ?>
-                                </div>
-                            </div>
-                            <div class="xtfw-settings-preview-settings">
-                        <?php endif; ?>
-
-                        <table class="form-table">
-
-                        <?php
-
-                        if ( ! empty( $value['id'] ) ) {
-                            do_action( $this->core->plugin_prefix('settings_') . sanitize_title( $value['id'] ) );
-                        }
-
-                        $section++;
-
-                        break;
-
-                    // Section Ends.
-                    case 'sectionend':
-
-                        if ( ! empty( $value['id'] ) ) {
-                            do_action( $this->core->plugin_prefix('settings_') . sanitize_title( $value['id'] ) . '_end' );
-                        }
-                        ?>
-
-                        </table>
-
-                        <?php
-                        // Close preview if any
-                        if ( $section_has_preview ):
-                            $section_has_preview = false;
-                        ?>
-                            </div>
-                        </div>
-                        <?php endif; ?>
-
-                        </div>
-                        <?php
-
-                        if ( ! empty( $value['id'] ) ) {
-                            do_action( $this->core->plugin_prefix('settings_') . sanitize_title( $value['id'] ) . '_after' );
-                        }
-                        break;
-
-                        // Heading title.
-                    case 'heading':
-                        if(!empty($value['title'])) {
-                            $heading = !empty($value['heading']) && in_array($value['heading'], array(1, 2, 3, 4, 5, 6)) ? intval($value['heading']) : 2;
-                            echo "<h$heading>".$value['title']."</h$heading>";
-                        }
-                        break;
-
-                    case 'group':
-                        if(!empty($value['fields'])):
-                            $cols = !empty($value['cols']) ? $value['cols'] : 1;
-                            $group_classes = array('forminp', 'forminp-'.sanitize_title( $value['type'] ));
-
-                            foreach($value['fields'] as $row => $field) {
-                                if (!empty($field['group_cols'])) {
-                                    $group_classes[] = "row-".($row + 1)."-col-".$field['group_cols'];
-                                }
-                            }
-
-                            $group_classes = implode(" ", $group_classes);
-                        ?>
-                        <tr>
-                            <th scope="row" class="titledesc">
-                                <?php $this->render_field_label($value); ?>
-                            </th>
-                            <td class="<?php echo esc_attr( $group_classes ); ?>" data-cols="<?php echo esc_attr($cols);?>">
-                                <?php $this->render_settings($value['fields'], false); ?>
-                                <input id="<?php echo esc_attr( $value['id'] ); ?>" type="hidden" />
-                            </td>
-                        </tr>
-                        <?php
-                        endif;
-                        break;
-
-                    // Standard text inputs and subtypes like 'number'.
-                    case 'text':
-                    case 'password':
-                    case 'datetime':
-                    case 'datetime-local':
-                    case 'date':
-                    case 'month':
-                    case 'time':
-                    case 'week':
-                    case 'number':
-                    case 'range':
-                    case 'email':
-                    case 'url':
-                    case 'tel':
-                        $option_value = $this->get_option( $value['name'], $value['default'] );
-                        ?><tr>
-                            <th scope="row" class="titledesc">
-                                <?php $this->render_field_label($value); ?>
-                            </th>
-                            <td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
-                                <?php echo $this->get_field_before( $value ); // WPCS: XSS ok. ?>
-                                <input
-                                    name="<?php echo esc_attr( $value['name'] ); ?>"
-                                    id="<?php echo esc_attr( $value['id'] ); ?>"
-                                    type="<?php echo esc_attr( $value['type'] ); ?>"
-                                    style="<?php echo esc_attr( $value['css'] ); ?>"
-                                    value="<?php echo esc_attr( $option_value ); ?>"
-                                    class="<?php echo esc_attr( $value['class'] ); ?>"
-                                    placeholder="<?php echo esc_attr( $value['placeholder'] ); ?>"
-                                    <?php $this->render_input_attributes($value); ?>
-                                />
-                                <?php if($value['type'] == 'range'): ?>
-                                <output
-                                    name="<?php echo esc_attr( $value['id'] ); ?>_amount"
-                                    id="<?php echo esc_attr( $value['id'] ); ?>_amount"
-                                    for="<?php echo esc_attr( $value['id'] ); ?>"
-                                ><?php echo esc_html( $value['prefix'] ); ?><?php echo esc_attr( $option_value ); ?><?php echo esc_html( $value['suffix'] ); ?> </output>
-                                <?php endif; ?>
-                                <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?>
-                                <?php echo $this->get_field_after( $value ); // WPCS: XSS ok. ?>
-                            </td>
-                        </tr>
-                        <?php
-                        break;
-
-
-                    case 'image':
-
-                        if ( ! empty( $value['image'] ) ) {
-                        ?>
-                        <tr>
-                            <th scope="row" colspan="2">
-
-                                <?php if(!empty($value['link'])): ?>
-                                <a href="<?php echo esc_url($value['link']);?>">
-                                <?php endif; ?>
-
-                                    <img alt="" width="100%" class="xtfw-settings-image" src="<?php echo esc_url( $value['image'] );?>" />
-
-                                    <?php if(!empty($value['image_mobile'])): ?>
-                                        <img alt="" width="100%" class="xtfw-settings-image-mobile" src="<?php echo esc_url( $value['image_mobile'] );?>" />
-                                    <?php endif; ?>
-
-                                <?php if(!empty($value['link'])): ?>
-                                </a>
-                                <?php endif; ?>
-
-                            </th>
-                        </tr>
-                        <?php
-                        }
-                        break;
-
-                    // Color picker.
-                    case 'color':
-                        $default_value = isset($value['default']) ? $value['default'] : '';
-                        $option_value = $this->get_option( $value['name'], $default_value );
-                        ?>
-                        <tr>
-                            <th scope="row" class="titledesc">
-                                <?php $this->render_field_label($value); ?>
-                            </th>
-                            <td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
-                                <?php echo $this->get_field_before( $value ); // WPCS: XSS ok. ?>
-                                <input
-                                    name="<?php echo esc_attr( $value['name'] ); ?>"
-                                    id="<?php echo esc_attr( $value['id'] ); ?>"
-                                    type="text"
-                                    dir="ltr"
-                                    style="<?php echo esc_attr( $value['css'] ); ?>"
-                                    value="<?php echo esc_attr( $option_value ); ?>"
-                                    class="xtfw-colorpicker <?php echo esc_attr( $value['class'] ); ?>"
-                                    placeholder="<?php echo esc_attr( $value['placeholder'] ); ?>"
-                                    data-alpha-enabled="true"
-                                    data-default-color="<?php echo esc_attr($default_value);?>"
-                                    <?php $this->render_input_attributes($value); ?>
-                                />
-                                <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?>
-                                <?php echo $this->get_field_after( $value ); // WPCS: XSS ok. ?>
-                            </td>
-                        </tr>
-                        <?php
-                        break;
-
-                    // Textarea.
-                    case 'textarea':
-                        $option_value = $this->get_option( $value['name'], $value['default'] );
-
-                        ?>
-                        <tr>
-                            <th scope="row" class="titledesc">
-                                <?php $this->render_field_label($value); ?>
-                            </th>
-                            <td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
-
-                                <?php echo $this->get_field_before( $value ); // WPCS: XSS ok. ?>
-                                <textarea
-                                    name="<?php echo esc_attr( $value['name'] ); ?>"
-                                    id="<?php echo esc_attr( $value['id'] ); ?>"
-                                    style="<?php echo esc_attr( $value['css'] ); ?>"
-                                    class="<?php echo esc_attr( $value['class'] ); ?>"
-                                    placeholder="<?php echo esc_attr( $value['placeholder'] ); ?>"
-                                    <?php $this->render_input_attributes($value); ?>
-                                ><?php echo esc_textarea( $option_value ); ?></textarea>
-                                <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?>
-                                <?php echo $this->get_field_after( $value ); // WPCS: XSS ok. ?>
-                            </td>
-                        </tr>
-                        <?php
-                        break;
-
-                    // Select boxes.
-                    case 'select':
-                    case 'multiselect':
-                        $option_value = $this->get_option( $value['name'], $value['default'] );
-
-                        ?>
-                        <tr>
-                            <th scope="row" class="titledesc">
-                               <?php $this->render_field_label($value); ?>
-                            </th>
-                            <td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
-
-                                <?php echo $this->get_field_before( $value ); // WPCS: XSS ok. ?>
-                                <select
-                                    name="<?php echo esc_attr( $value['name'] ); ?><?php echo ( 'multiselect' === $value['type'] ) ? '[]' : ''; ?>"
-                                    id="<?php echo esc_attr( $value['id'] ); ?>"
-                                    style="<?php echo esc_attr( $value['css'] ); ?>"
-                                    class="xtfw-select <?php echo esc_attr( $value['class'] ); ?>"
-                                    <?php $this->render_input_attributes($value); ?>
-                                    <?php echo 'multiselect' === $value['type'] ? 'multiple="multiple"' : ''; ?>
-                                    >
-                                    <?php
-                                    foreach ( $value['options'] as $key => $val ) {
-                                        ?>
-                                        <option value="<?php echo esc_attr( $key ); ?>"
-                                            <?php
-
-                                            if ( is_array( $option_value ) ) {
-                                                selected( in_array( (string) $key, $option_value, true ));
-                                            } else {
-                                                selected( $option_value, (string) $key );
-                                            }
-
-                                        ?>
-                                        ><?php echo esc_html( $val ); ?></option>
-                                        <?php
-                                    }
-                                    ?>
-                                </select>
-                                <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?>
-                                <?php echo $this->get_field_after( $value ); // WPCS: XSS ok. ?>
-                            </td>
-                        </tr>
-                        <?php
-                        break;
-
-                    // Radio inputs.
-                    case 'radio':
-                    case 'radio-buttons':
-                        $is_radio_buttons = $value['type'] === 'radio-buttons';
-                        $option_value = $this->get_option( $value['name'], $value['default'] );
-                        $cols = $is_radio_buttons && !empty($value['cols']) ? $value['cols'] : '';
-
-                        if($is_radio_buttons) {
-                            $value['class'] .= ' switch-input screen-reader-text';
-                        }
-                        ?>
-                        <tr>
-                            <th scope="row" class="titledesc">
-                                <?php $this->render_field_label($value); ?>
-                            </th>
-                            <td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
-
-                                <?php echo $this->get_field_before( $value ); // WPCS: XSS ok. ?>
-                                <fieldset>
-                                    <ul>
-                                    <?php
-                                    foreach ( $value['options'] as $key => $val ) {
-                                        ?>
-                                        <li data-col="<?php echo esc_attr($cols); ?>">
-                                            <input
-                                                name="<?php echo esc_attr( $value['name'] ); ?>"
-                                                value="<?php echo esc_attr( $key ); ?>"
-                                                type="radio"
-                                                style="<?php echo esc_attr( $value['css'] ); ?>"
-                                                class="<?php echo esc_attr( $value['class'] ); ?>"
-                                                <?php $this->render_input_attributes($value); ?>
-                                                <?php checked( $key, $option_value ); ?>
-                                            />
-                                            <label><?php echo esc_html( $val ); ?></label>
-                                        </li>
-                                        <?php
-                                    }
-                                    ?>
-                                    </ul>
-                                    <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?>
-                                    <?php echo $this->get_field_after( $value ); // WPCS: XSS ok. ?>
-                                </fieldset>
-                            </td>
-                        </tr>
-                        <?php
-                        break;
-
-                    // Checkbox input.
-                    case 'checkbox':
-                        $option_value     = $this->get_option( $value['name'], $value['default'] );
-                        $visibility_class = array();
-
-                        if ( ! isset( $value['hide_if_checked'] ) ) {
-                            $value['hide_if_checked'] = false;
-                        }
-                        if ( ! isset( $value['show_if_checked'] ) ) {
-                            $value['show_if_checked'] = false;
-                        }
-                        if ( 'yes' === $value['hide_if_checked'] || 'yes' === $value['show_if_checked'] ) {
-                            $visibility_class[] = 'hidden_option';
-                        }
-                        if ( 'option' === $value['hide_if_checked'] ) {
-                            $visibility_class[] = 'hide_options_if_checked';
-                        }
-                        if ( 'option' === $value['show_if_checked'] ) {
-                            $visibility_class[] = 'show_options_if_checked';
-                        }
-
-                        if ( ! isset( $value['checkboxgroup'] ) || 'start' === $value['checkboxgroup'] ) {
-                            ?>
-                                <tr class="<?php echo esc_attr( implode( ' ', $visibility_class ) ); ?>">
-                                    <th scope="row" class="titledesc">
-                                        <?php $this->render_field_label($value); ?>
-                                    </th>
-                                    <td class="forminp forminp-checkbox">
-                                        <?php echo $this->get_field_before( $value ); // WPCS: XSS ok. ?>
-                                        <fieldset>
-                            <?php
-                        } else {
-                            ?>
-                                <?php echo $this->get_field_before( $value ); // WPCS: XSS ok. ?>
-                                <fieldset class="<?php echo esc_attr( implode( ' ', $visibility_class ) ); ?>">
-                            <?php
-                        }
-
-                        if ( ! empty( $value['title'] ) ) {
-                            ?>
-                                <legend class="screen-reader-text"><span><?php echo esc_html( $value['title'] ); ?></span></legend>
-                            <?php
-                        }
-                        ?>
-                        <input
-                            name="<?php echo esc_attr( $value['name'] ); ?>"
-                            id="<?php echo esc_attr( $value['id'] ); ?>"
-                            type="checkbox"
-                            class="xtfw-switch <?php echo esc_attr( isset( $value['class'] ) ? $value['class'] : '' ); ?>"
-                            value="1"
-                            <?php checked( $option_value, 'yes' ); ?>
-                            <?php $this->render_input_attributes($value); ?>
-                        />
-                        <label class="xtfw-switch-label" for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html__('Toggle', 'xt-framework'); ?></label>
-                        <?php echo $this->get_field_description( $value ); // WPCS: XSS ok.  ?>
-                        <?php
-
-                        if ( ! isset( $value['checkboxgroup'] ) || 'end' === $value['checkboxgroup'] ) {
-                                        ?>
-                                        </fieldset>
-                                        <?php echo $this->get_field_after( $value ); // WPCS: XSS ok. ?>
-                                    </td>
-                                </tr>
-                            <?php
-                        } else {
-                            ?>
-                                </fieldset>
-                                <?php echo $this->get_field_after( $value ); // WPCS: XSS ok. ?>
-                            <?php
-                        }
-                        break;
-
-                    case 'admin_action':
-
-                        if (isset($value['title']) && isset($value['button_text']) && isset($value['id'])) {
-
-                            $confirm_text = !empty($value['confirm_text']) ? $value['confirm_text'] : esc_attr__('Are you sure you want to proceed?', 'xt-framework');
-
-                            $classes = $value['class'];
-                            ?>
-                            <tr>
-                                <th scope="row" class="titledesc">
-                                    <label for="admin_action">
-                                        <?php echo wp_kses_post($value['title']); ?>
-                                        <?php xtfw_help_tip($value['desc_tip']); ?>
-                                    </label>
-                                </th>
-                                <td class="forminp forminp-text">
-
-                                    <?php echo $this->get_field_before( $value ); // WPCS: XSS ok. ?>
-
-                                    <fieldset>
-                                        <a data-confirm="<?php echo esc_attr($confirm_text); ?>"
-                                           href="<?php echo esc_url(add_query_arg(array('action' => $value['id']))); ?>"
-                                           class="button <?php echo esc_attr($classes); ?>"
-                                           id="<?php echo esc_attr($value['id']); ?>"
-                                       >
-                                           <?php echo esc_html($value['button_text']); ?>
-                                           <?php $this->render_spinner(); ?>
-                                       </a>
-                                    </fieldset>
-
-                                    <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?>
-                                    <?php echo $this->get_field_after( $value ); // WPCS: XSS ok. ?>
-
-                                </td>
-                            </tr>
-                            <?php
-                        }
-                        break;
-
-                    // Single page selects.
-                    case 'single_select_page':
-                        $args = array(
-                            'name'             => $value['name'],
-                            'id'               => $value['id'],
-                            'sort_column'      => 'menu_order',
-                            'sort_order'       => 'ASC',
-                            'show_option_none' => ' ',
-                            'class'            => $value['class'],
-                            'echo'             => false,
-                            'selected'         => absint( $this->get_option( $value['name'], $value['default'] ) ),
-                            'post_status'      => 'publish,private,draft',
-                        );
-
-                        if ( isset( $value['args'] ) ) {
-                            $args = wp_parse_args( $value['args'], $args );
-                        }
-
-                        ?>
-                        <tr class="single_select_page">
-                            <th scope="row" class="titledesc">
-                                <?php $this->render_field_label($value); ?>
-                            </th>
-                            <td class="forminp">
-                                <?php echo $this->get_field_before( $value ); // WPCS: XSS ok. ?>
-                                <?php echo str_replace( ' id=', " data-placeholder='" . esc_attr__( 'Select a page&hellip;', 'xt-framework' ) . "' style='" . $value['css'] . "' class='" . $value['class'] . "' id=", wp_dropdown_pages( $args ) ); // WPCS: XSS ok. ?>
-                                <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?>
-                                <?php echo $this->get_field_after( $value ); // WPCS: XSS ok. ?>
-                            </td>
-                        </tr>
-                        <?php
-                        break;
-
-                    // Single country selects.
-                    case 'single_select_country':
-                        $country_setting = (string) $this->get_option( $value['name'], $value['default'] );
-
-                        if ( strstr( $country_setting, ':' ) ) {
-                            $country_setting = explode( ':', $country_setting );
-                            $country         = current( $country_setting );
-                            $state           = end( $country_setting );
-                        } else {
-                            $country = $country_setting;
-                            $state   = '*';
-                        }
-                        ?>
-                        <tr>
-                            <th scope="row" class="titledesc">
-                                <?php $this->render_field_label($value); ?>
-                            </th>
-                            <td class="forminp">
-                                <?php echo $this->get_field_before( $value ); // WPCS: XSS ok. ?>
-                                <select name="<?php echo esc_attr( $value['name'] ); ?>" style="<?php echo esc_attr( $value['css'] ); ?>" data-placeholder="<?php esc_attr_e( 'Choose a country&hellip;', 'xt-framework' ); ?>" aria-label="<?php esc_attr_e( 'Country', 'xt-framework' ); ?>" class="wc-enhanced-select">
-                                    <?php WC()->countries->country_dropdown_options( $country, $state ); ?>
-                                </select>
-                                <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?>
-                                <?php echo $this->get_field_after( $value ); // WPCS: XSS ok. ?>
-                            </td>
-                        </tr>
-                        <?php
-                        break;
-
-                    // Country multiselects.
-                    case 'multi_select_countries':
-                        $selections = (array) $this->get_option( $value['name'], $value['default'] );
-
-                        if ( ! empty( $value['options'] ) ) {
-                            $countries = $value['options'];
-                        } else {
-                            $countries = WC()->countries->countries;
-                        }
-
-                        asort( $countries );
-                        ?>
-                        <tr>
-                            <th scope="row" class="titledesc">
-                                <?php $this->render_field_label($value); ?>
-                            </th>
-                            <td class="forminp">
-                                <?php echo $this->get_field_before( $value ); // WPCS: XSS ok. ?>
-                                <select multiple="multiple" name="<?php echo esc_attr( $value['name'] ); ?>[]" style="width:350px" data-placeholder="<?php esc_attr_e( 'Choose countries&hellip;', 'xt-framework' ); ?>" aria-label="<?php esc_attr_e( 'Country', 'xt-framework' ); ?>" class="wc-enhanced-select">
-                                    <?php
-                                    if ( ! empty( $countries ) ) {
-                                        foreach ( $countries as $key => $val ) {
-                                            echo '<option value="' . esc_attr( $key ) . '" ' . xtfw_selected( $key, $selections ) . '>' . esc_html( $val ) . '</option>'; // WPCS: XSS ok.
-                                        }
-                                    }
-                                    ?>
-                                </select>
-                                <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?> <br /><a class="select_all button" href="#"><?php esc_html_e( 'Select all', 'xt-framework' ); ?></a> <a class="select_none button" href="#"><?php esc_html_e( 'Select none', 'xt-framework' ); ?></a>
-                                <?php echo $this->get_field_after( $value ); // WPCS: XSS ok. ?>
-                            </td>
-                        </tr>
-                        <?php
-                        break;
-
-                    // Days/months/years selector.
-                    case 'relative_date_selector':
-                        $periods      = array(
-                            'days'   => __( 'Day(s)', 'xt-framework' ),
-                            'weeks'  => __( 'Week(s)', 'xt-framework' ),
-                            'months' => __( 'Month(s)', 'xt-framework' ),
-                            'years'  => __( 'Year(s)', 'xt-framework' ),
-                        );
-                        $option_value = xtfw_parse_relative_date_option( $this->get_option( $value['name'], $value['default'] ) );
-                        ?>
-                        <tr>
-                            <th scope="row" class="titledesc">
-                                <?php $this->render_field_label($value); ?>
-                            </th>
-                            <td class="forminp">
-                                <?php echo $this->get_field_before( $value ); // WPCS: XSS ok. ?>
-                                <input
-                                    name="<?php echo esc_attr( $value['name'] ); ?>[number]"
-                                    id="<?php echo esc_attr( $value['id'] ); ?>"
-                                    type="number"
-                                    style="width: 80px;"
-                                    value="<?php echo esc_attr( $option_value['number'] ); ?>"
-                                    class="<?php echo esc_attr( $value['class'] ); ?>"
-                                    placeholder="<?php echo esc_attr( $value['placeholder'] ); ?>"
-                                    step="1"
-                                    min="1"
-                                    <?php $this->render_input_attributes($value); ?>
-                                />&nbsp;
-                                <select name="<?php echo esc_attr( $value['name'] ); ?>[unit]" style="width: auto;">
-                                    <?php
-                                    foreach ( $periods as $value => $label ) {
-                                        echo '<option value="' . esc_attr( $value ) . '" ' . selected( $option_value['unit'], $value, false ) . '>' . esc_html( $label ) . '</option>';
-                                    }
-                                    ?>
-                                </select>
-                                <?php echo $this->get_field_description( $value ); // WPCS: XSS ok. ?>
-                                <?php echo $this->get_field_after( $value ); // WPCS: XSS ok. ?>
-                            </td>
-                        </tr>
-                        <?php
-                        break;
-
-                    // Default: run an action.
-                    default:
-                        do_action( $this->core->plugin_prefix('settings_field_') . $value['type'], $value );
-                        break;
-
-                }
-
             }
 
             if(!$has_sections) {
@@ -1461,60 +929,60 @@ if(!class_exists('XT_Framework_Settings')) {
         }
 
         /**
-         * Helper function to get the formatted description HTML for a
+         * Helper function to render the formatted description HTML for a
          * given form field. Plugins can call this when implementing their own custom
          * settings types.
          *
-         * @param  array $value The form field value array.
+         * @param  array $field The form field value array.
          *
          * @return array The description html
          */
-        public function get_field_description( $value ) {
+        public function render_field_description( $field ) {
 
             $description  = '';
 
-            if ( true === $value['desc_tip'] ) {
-            } elseif ( ! empty( $value['desc_tip'] ) ) {
-                $description  = $value['desc'];
-            } elseif ( ! empty( $value['desc'] ) ) {
-                $description = $value['desc'];
+            if ( true === $field['desc_tip'] ) {
+            } elseif ( ! empty( $field['desc_tip'] ) ) {
+                $description  = $field['desc'];
+            } elseif ( ! empty( $field['desc'] ) ) {
+                $description = $field['desc'];
             }
 
-            if ( $description && in_array( $value['type'], array( 'textarea', 'radio', 'checkbox', 'admin_action' ), true ) ) {
-                $description = '<p class="description">' . wp_kses_post( $description ) . '</p>';
-            } elseif ( $description && in_array( $value['type'], array( 'checkbox' ), true ) ) {
-                $description = wp_kses_post( $description );
+            if ( $description && in_array( $field['type'], array( 'textarea', 'radio', 'checkbox', 'admin_action' ), true ) ) {
+                if(!empty($field['desc_inline'])) {
+                    ?>
+	                <span class="description inline"><?php echo wp_kses_post( $description ); ?></span>
+                    <?php
+                }else {
+                    ?>
+	                <p class="description"><?php echo wp_kses_post( $description );?></p>
+                    <?php
+                }
+            } elseif ( $description && in_array( $field['type'], array( 'checkbox' ), true ) ) {
+
+                echo wp_kses_post( $description );
+
             } elseif ( $description ) {
-                $description = '<span class="description">' . wp_kses_post( $description ) . '</span>';
+                ?>
+                <span class="description"><?php echo wp_kses_post( $description ); ?></span>
+                <?php
             }
-
-            return $description; // WPCS: XSS ok.
         }
 
-        public function get_field_before( $value ) {
+        public function render_field_before( $field ) {
 
-            $content = '';
-            if(!empty($value['before'])) {
+            if(!empty($field['before'])) {
 
-                ob_start();
-                call_user_func($value['before']);
-                $content .= ob_get_clean();
+                call_user_func($field['before']);
             }
-
-            return $content;
         }
 
-        public function get_field_after( $value ) {
+        public function render_field_after( $field ) {
 
-            $content = '';
-            if(!empty($value['after'])) {
+            if(!empty($field['after'])) {
 
-                ob_start();
-                call_user_func($value['after']);
-                $content .= ob_get_clean();
+                call_user_func($field['after']);
             }
-
-            return $content;
         }
 
         /**
@@ -1522,16 +990,16 @@ if(!class_exists('XT_Framework_Settings')) {
          * given form field. Plugins can call this when implementing their own custom
          * settings types.
          *
-         * @param  array $value The form field value array.
+         * @param  array $field The form field value array.
          */
-        public function render_field_tooltip( $value ) {
+        public function render_field_tooltip( $field ) {
 
             $tooltip_html = '';
 
-            if ( true === $value['desc_tip'] ) {
-                $tooltip_html = $value['desc'];
-            } elseif ( ! empty( $value['desc_tip'] ) ) {
-                $tooltip_html = $value['desc_tip'];
+            if ( true === $field['desc_tip'] ) {
+                $tooltip_html = $field['desc'];
+            } elseif ( ! empty( $field['desc_tip'] ) ) {
+                $tooltip_html = $field['desc_tip'];
             }
 
             xtfw_help_tip( $tooltip_html );
@@ -1540,24 +1008,26 @@ if(!class_exists('XT_Framework_Settings')) {
         /**
          * Helper function to render input attributes
          *
-         * @param  array $value The form field value array.
+         * @param  array $field The form field value array.
          */
-        public function render_input_attributes( $value ) {
+        public function render_input_attributes( $field ) {
 
             // if type range, add oninput attribute to output the amount
-            if($value['type'] == 'range') {
-                $value['custom_attributes']['oninput'] =  $value['id'].'_amount.value="'.$value['prefix'].'" + '.$value['id'].'.value + "'.$value['suffix'].'"';
+            if($field['type'] == 'range') {
+                $field['custom_attributes']['oninput'] =  $field['id'].'_amount.value="'.$field['prefix'].'" + '.$field['id'].'.value + "'.$field['suffix'].'"';
             }
 
             // If preview needs refresh
-            if(!empty($value['preview'])) {
-                $value['custom_attributes']['data-preview'] = $value['preview'];
+            if(!empty($field['preview'])) {
+                $field['custom_attributes']['data-preview'] = $field['preview'];
             }
 
-            if ( ! empty( $value['custom_attributes'] ) && is_array( $value['custom_attributes'] ) ) {
+            if ( ! empty( $field['custom_attributes'] ) && is_array( $field['custom_attributes'] ) ) {
 
-                foreach ( $value['custom_attributes'] as $attribute => $attribute_value ) {
-                    echo ' '.esc_attr( $attribute ) . '="' . esc_attr( $attribute_value ) . '"';
+                foreach ( $field['custom_attributes'] as $attribute => $attribute_value ) {
+                    if(is_string($attribute_value)) {
+	                    echo ' ' . esc_attr( $attribute ) . '="' . esc_attr( $attribute_value ) . '"';
+                    }
                 }
             }
         }

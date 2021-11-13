@@ -83,11 +83,9 @@ function xt_woofc_attributes()
         'data-loadingtimeout'   => xt_woofc_option( 'loading_timeout', 100 ),
     );
     $attributes = apply_filters( 'xt_woofc_container_attributes', $attributes );
-    $data_string = '';
     foreach ( $attributes as $key => $value ) {
-        $data_string .= ' ' . $key . '="' . esc_attr( $value ) . '"';
+        echo  ' ' . esc_attr( $key ) . '="' . esc_attr( $value ) . '"' ;
     }
-    echo  $data_string ;
 }
 
 /**
@@ -175,14 +173,6 @@ function xt_woofc_product_delete_icon_class()
  */
 function xt_woofc_get_spinner()
 {
-    
-    if ( isset( $_POST['customized'] ) && is_object( $_POST['customized'] ) ) {
-        $customized = $_POST['customized'];
-        if ( !empty($customized->xt_woofc["loading_spinner"]) ) {
-            return $customized->xt_woofc["loading_spinner"];
-        }
-    }
-    
     return xt_woofc_option( 'loading_spinner', '7-three-bounce' );
 }
 
@@ -316,7 +306,11 @@ function xt_woofc_spinner_html( $return = false, $wrapSpinner = true )
     if ( $return ) {
         return $spinner;
     }
-    echo  $spinner ;
+    echo  wp_kses( $spinner, array(
+        'div' => array(
+        'class' => array(),
+    ),
+    ) ) ;
 }
 
 /**
@@ -645,6 +639,23 @@ function xt_woofc_item_attributes( &$cart_item )
                 'value' => $value,
             );
         }
+    }
+    // Allow 3rd parties to custom attributes by simply filling an array with custom attribute slugs
+    $attributes = apply_filters( 'xt_woofc_custom_attributes', array(), $cart_item );
+    foreach ( $attributes as $attribute ) {
+        if ( !is_string( $attribute ) ) {
+            continue;
+        }
+        
+        if ( !empty($cart_item['data']->get_attribute( $attribute )) ) {
+            $label = wc_attribute_label( $attribute, $cart_item['data'] );
+            $value = $cart_item['data']->get_attribute( $attribute );
+            $item_data[] = array(
+                'key'   => $label,
+                'value' => $value,
+            );
+        }
+    
     }
     // Filter item data to allow 3rd parties to add more to the array
     $item_data = apply_filters( 'woocommerce_get_item_data', $item_data, $cart_item );

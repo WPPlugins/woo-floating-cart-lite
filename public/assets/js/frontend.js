@@ -801,9 +801,7 @@
 			var single_variation = trigger ? trigger.closest('.variations').length > 0 : false;
 
 			if ($$(cartContainer).attr('data-flytocart') === '1' && !cartActive) {
-
-				animateAddToCart(trigger, single);
-
+				
 			} else if (!single_variation) {
 
 				animateCartShake();
@@ -1210,109 +1208,7 @@
 			return $$(cartContainer).attr(position_key);
 		}
 
-		function animateAddToCart(trigger, single) {
-
-			var productsContainer = $('body');
-			var position = getCartPosition(viewMode);
-
-            var findImageFunction = single ? findSingleImage : findLoopImage;
-
-			findImageFunction(trigger, function(item) {
-
-                if(!item || item.length === 0) {
-
-                    return;
-                }
-
-                var itemPosition = item.offset();
-                var triggerPosition = $$(cartTrigger).offset();
-
-                if(itemPosition.top === 0 && itemPosition.left === 0) {
-
-                    var products = trigger.closest('.products');
-                    var product = trigger.closest('.product');
-                    var single_main_product = single && products.length === 0;
-
-                    if(single_main_product && product.length) {
-                        itemPosition = product.offset();
-                    }else{
-                        itemPosition = trigger.offset();
-                        itemPosition.top = itemPosition.top - item.height();
-
-                        if(single_main_product) {
-                            itemPosition.left = itemPosition.left - item.width();
-                        }
-                    }
-                }
-
-                var defaultState = {
-                    opacity: 1,
-                    top: itemPosition.top,
-                    left: itemPosition.left,
-                    width: item.width(),
-                    height: item.height(),
-                    transform: 'scale(1)'
-                };
-
-                var top_dir = 0;
-                var left_dir = 0;
-
-                if(position === 'bottom-right') {
-
-                    top_dir = -1;
-                    left_dir = -1;
-
-                }else if(position === 'bottom-left') {
-
-                    top_dir = -1;
-                    left_dir = 1;
-
-                }else if(position === 'top-right') {
-
-                    top_dir = 1;
-                    left_dir = -1;
-
-                }else if(position === 'top-left') {
-
-                    top_dir = 1;
-                    left_dir = 1;
-                }
-
-                var animationState = {
-                    top: triggerPosition.top + ($$(cartTrigger).height() / 2) - (defaultState.height / 2) + (trigger.height() * top_dir),
-                    left: triggerPosition.left + ($$(cartTrigger).width() / 2) - (defaultState.width / 2) + (trigger.width() * left_dir),
-                    opacity: 0.9,
-                    transform: 'scale(0.3)'
-                };
-
-                var inCartState = {
-                    top: triggerPosition.top + ($$(cartTrigger).height() / 2) - (defaultState.height / 2),
-                    left: triggerPosition.left + ($$(cartTrigger).width() / 2) - (defaultState.width / 2),
-                    opacity: 0,
-                    transform: 'scale(0)'
-                };
-
-                var duplicatedItem = item.clone();
-                duplicatedItem.find('.add_to_cart_button').remove();
-                duplicatedItem.css(defaultState);
-                duplicatedItem.addClass('xt_woofc-fly-to-cart');
-
-                duplicatedItem.appendTo(productsContainer);
-
-                var flyAnimationDuration = $$(cartContainer).attr('data-flyduration') ? $$(cartContainer).attr('data-flyduration') : 650;
-                flyAnimationDuration = (parseInt(flyAnimationDuration) / 1000);
-
-				xt_gsap.to(duplicatedItem, flyAnimationDuration, { css: animationState, ease: Power3.easeOut, onComplete:function() {
-
-                    animateCartShake();
-
-					xt_gsap.to(duplicatedItem, (flyAnimationDuration * 0.8), { css: inCartState, ease: Power3.easeOut, onComplete: function() {
-
-                        $(duplicatedItem).remove();
-                    }});
-                }});
-			});
-		}
+		
 
 		function animateCartShake() {
 

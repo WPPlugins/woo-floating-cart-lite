@@ -1218,9 +1218,9 @@ meta.xt_woofc-product-image {
 	}
 
 	dl {
-		display: block;
+		display: flex;
 		margin-right: 10px;
-		margin-bottom: 2px;
+		margin-bottom: 5px;
 		margin-top: 0;
 		color: var(--xt-woofc-product-attributes-color);
 
@@ -1234,11 +1234,13 @@ meta.xt_woofc-product-image {
 
 		&:not(.xt_woofc-variation-inline):not(.xt_woofc-sku):before {
 			content: '— ';
+			margin-right: 4px;
 		}
 
 		&.xt_woofc-variation-inline {
-			display: inline-block;
-			margin-right: 5px;
+			margin-right: 3px;
+			display: inline;
+			line-height: 1.5;
 		}
 
 		&.xt_woofc-variation-inline:after {

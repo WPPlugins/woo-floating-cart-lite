@@ -1,6 +1,6 @@
 <?php
 /**
- * XT WooCommerce Floating Cart
+ * XT Floating Cart for WooCommerce
  *
  * @package     XT_Woo_Floating_Cart
  * @author      XplodedThemes
@@ -8,11 +8,11 @@
  * @license     GPL-2.0+
  *
  * @wordpress-plugin
- * Plugin Name: XT WooCommerce Floating Cart
+ * Plugin Name: XT Floating Cart for WooCommerce
  * Plugin URI:  https://xplodedthemes.com/products/woo-floating-cart/
  * Description: An Interactive Side Cart / Floating Cart for WooCommerce that slides in when the user decides to buy an item. Fully customizable right from WordPress Customizer with Live Preview. Products, quantities and prices are updated instantly via Ajax.
  * Tags: woocommerce cart, floating cart, site cart, mini cart, interactive cart, cart
- * Version:     2.5.1
+ * Version:     2.5.2
  * WC requires at least: 3.0.0
  * WC tested up to: 5.8
  * Author:      XplodedThemes
@@ -36,9 +36,9 @@ $market = ( strpos( $market, 'XT_MARKET' ) !== false ) ? 'freemius' : $market;
 $market = ( defined( 'XT_MARKET' ) ) ? XT_MARKET : $market;
 
 $xt_woofc_plugin = array(
-	'version'      => '2.5.1',
-	'name'         => 'XT WooCommerce Floating Cart',
-	'menu_name'    => 'Woo Floating Cart',
+	'version'      => '2.5.2',
+	'name'         => 'Floating Cart for WooCommerce',
+	'menu_name'    => 'Floating Cart',
 	'url'          => 'https://xplodedthemes.com/products/woo-floating-cart/',
 	'icon'         => 'dashicons-cart',
 	'slug'         => 'xt-woo-floating-cart',
@@ -69,11 +69,11 @@ $xt_woofc_plugin = array(
 	),
     'conflicts' => array(
         array(
-            'name'  => 'Woocommerce Side Cart',
+            'name'  => 'Side Cart Woocommerce',
             'path'  => 'side-cart-woocommerce/xoo-wsc-main.php',
         ),
         array(
-            'name'  => 'Woocommerce Side Cart Premium',
+            'name'  => 'Side Cart Woocommerce Premium',
             'path'  => 'woocommerce-side-cart-premium/xoo-wsc-main.php',
         )
     ),

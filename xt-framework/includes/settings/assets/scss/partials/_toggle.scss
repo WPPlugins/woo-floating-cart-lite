@@ -39,6 +39,11 @@
 				transition: background-color 0.3s;
 				margin-top: 0!important;
 
+				&.inline{
+					display: inline-block;
+					margin-right:8px!important;
+				}
+
 				+ .description {
 					margin-top: 12px !important;
 				}

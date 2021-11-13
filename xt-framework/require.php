@@ -7,6 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once dirname( __FILE__ ) . '/config.php';
 
 require_once XTFW_DIR_INCLUDES . '/functions-wp.php';
+require_once XTFW_DIR_INCLUDES . '/functions-wp-filters.php';
 require_once XTFW_DIR_INCLUDES . '/functions-formatting.php';
 require_once XTFW_DIR_INCLUDES . '/functions-helpers.php';
 require_once XTFW_DIR_INCLUDES . '/functions-metabox.php';

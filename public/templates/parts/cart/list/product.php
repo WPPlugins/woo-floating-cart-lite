@@ -19,7 +19,7 @@
  * @see         https://docs.xplodedthemes.com/article/127-template-structure
  * @author 		XplodedThemes
  * @package     XT_Woo_Floating_Cart/Templates
- * @version     2.4.7
+ * @version     2.5.2
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -35,7 +35,7 @@ $classes   = array();
 $classes[] = 'xt_woofc-product';
 $classes[] = 'xt_woofc-' . $product->get_type();
 
-$attributes = '';
+$attributes = array();
 
 if ( ! empty( $is_variable ) ) {
 	$classes[] = 'xt_woofc-variable-product';
@@ -47,7 +47,7 @@ $bundled_product = function_exists( 'wc_pb_is_bundled_cart_item' ) && wc_pb_is_b
 
 if ( $bundled_product ) {
 
-	$classes[]       = 'xt_woofc-bundled-item';
+	$classes[] = 'xt_woofc-bundled-item';
 
 	$show_bundled_products = xt_woofc_option_bool( 'cart_product_show_bundled_products', true );
 
@@ -64,7 +64,7 @@ if ( $bundled_product ) {
 
 				$composite_product = true;
 
-				$attributes .= 'data-group="' . $bundled_by_item['composite_parent'] . '"';
+				$attributes['data-group'] = $bundled_by_item['composite_parent'];
 				$classes[]  = 'xt_woofc-composite-item';
 
 				$show_composite_product = xt_woofc_option_bool( 'cart_product_show_composite_products', true );
@@ -75,7 +75,7 @@ if ( $bundled_product ) {
 
 			} else {
 
-				$attributes .= 'data-group="' . $cart_item['bundled_by'] . '"';
+                $attributes['data-group'] = $cart_item['bundled_by'];
 			}
 
 		}
@@ -86,7 +86,7 @@ if ( $bundled_product ) {
 $composite_product = !empty( $cart_item['composite_parent'] );
 if ( $composite_product ) {
 	$classes[]         = 'xt_woofc-composite-item';
-	$attributes       .= 'data-group="' . $cart_item['composite_parent'] . '"';
+    $attributes['data-group'] = $cart_item['composite_parent'];
 
 	$show_composite_product = xt_woofc_option_bool( 'cart_product_show_composite_products', true );
 
@@ -116,7 +116,9 @@ $vars = array(
 <li class="<?php echo esc_attr( $classes ); ?>"
     data-key="<?php echo esc_attr( $cart_item_key ); ?>"
     data-id="<?php echo esc_attr( $product_id ); ?>"
-	<?php echo $attributes; ?>
+	<?php foreach ($attributes as $key => $val):?>
+        <?php echo esc_attr($key)?>=<?php echo esc_attr($val);?>
+    <?php endforeach;?>
 >
 
     <div class="xt_woofc-product-wrap">

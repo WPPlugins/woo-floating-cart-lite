@@ -18,17 +18,6 @@
         accounts = typeof(exclude) !== 'undefined' ? XT_FOLLOW.excludeAccounts(accounts, exclude) : accounts;
         selector = typeof(selector) !== 'undefined' ? selector : null;
 
-        var cssLink = document.getElementById('link[id="xt-follow"]');
-
-        if(!cssLink) {
-            var link = document.createElement('link');
-            link.id = 'xt-follow';
-            link.href = document.location.protocol+'//xplodedthemes.s3.amazonaws.com/widgets/xt-follow/css/xt-follow.css';
-            link.type = 'text/css';
-            link.rel = 'stylesheet';
-            document.getElementsByTagName('head')[0].appendChild(link);
-        }
-
         var widget = document.createElement('div');
         widget.className = 'xt-follow';
         widget.innerHTML = XT_FOLLOW.getNetworkLinks(accounts);
