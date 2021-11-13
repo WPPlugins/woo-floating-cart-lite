@@ -68,8 +68,12 @@
       }
     }
 
-    #shipping_method li:last-child {
-      margin: 0;
+    #shipping_method li{
+
+      line-height: initial;
+      &:last-child {
+        margin: 0;
+      }
     }
 
     .woocommerce-shipping-destination {

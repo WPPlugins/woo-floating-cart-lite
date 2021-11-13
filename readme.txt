@@ -7,7 +7,7 @@ Author URI: https://www.xplodedthemes.com
 Tags: woocommerce cart, side cart, fly to cart, fly cart, woocommerce side cart, mini cart, floating cart, cart, ajax cart, ajax add to cart, related products, upsell, cross-sell
 Requires at least: 4.6
 Tested up to: 5.8
-Stable tag: 2.5.2
+Stable tag: 2.5.3
 Requires PHP: 5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -104,7 +104,7 @@ Installing "Floating Cart for WooCommerce" can be done by following these steps:
 
 == Changelog ==
 
-#### V.2.5.2 - 10.11.2021
+#### V.2.5.3 - 10.11.2021
 - **update**: Modify plugin name to avoid trademark violation with WooCommerce
 - **new**: **Pro** Added a new filter hook **xt_woofc_custom_attributes** to easily add custom product attributes within the cart. Simply append attribute slugs to the array: https://d.pr/i/yegGjD
 
