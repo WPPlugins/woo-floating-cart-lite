@@ -371,9 +371,10 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
                 }
 
                 $plugin['ratings'] = $ratings;
-                $plugin['num_ratings'] = $plugin['ratings']['5'] + $plugin['ratings']['4'];
-                $plugin['rating'] = ((($total_rating_value / $plugin['num_ratings']) * 100) / 5);
-
+                if(!empty($plugin['num_ratings'])) {
+                    $plugin['num_ratings'] = $plugin['ratings']['5'] + $plugin['ratings']['4'];
+                    $plugin['rating'] = ((($total_rating_value / $plugin['num_ratings']) * 100) / 5);
+                }
             }
 
             if(!empty($plugin['sections']['reviews'])) {

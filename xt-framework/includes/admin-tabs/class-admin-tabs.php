@@ -414,7 +414,7 @@ if(!class_exists('XT_Framework_Admin_Tabs')) {
 
                 $response = wp_remote_get( $url, array( 'sslverify' => false ) );
 
-                // Stop here if the is an error.
+                // Stop here if the response is an error.
                 if ( is_wp_error( $response ) ) {
 
                     $content = '';
