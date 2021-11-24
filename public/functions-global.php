@@ -640,16 +640,44 @@ function xt_woofc_item_attributes( &$cart_item )
             );
         }
     }
-    // Allow 3rd parties to custom attributes by simply filling an array with custom attribute slugs
+    // Allow 3rd parties to append custom attribute by simply filling an array with custom attribute slugs
+    //
+    // Filter example:
+    // $attributes[] = 'attribute_slug_1';
+    // $attributes[] = 'attribute_slug_2';
     $attributes = apply_filters( 'xt_woofc_custom_attributes', array(), $cart_item );
     foreach ( $attributes as $attribute ) {
         if ( !is_string( $attribute ) ) {
             continue;
         }
+        $value = $cart_item['data']->get_attribute( $attribute );
         
-        if ( !empty($cart_item['data']->get_attribute( $attribute )) ) {
+        if ( !empty($value) ) {
             $label = wc_attribute_label( $attribute, $cart_item['data'] );
-            $value = $cart_item['data']->get_attribute( $attribute );
+            $item_data[] = array(
+                'key'   => $label,
+                'value' => $value,
+            );
+        }
+    
+    }
+    // Allow 3rd parties to append product meta fields by simply filling an array with meta field key / labels
+    //
+    // Filter example:
+    // $metas['meta_key_1'] = 'LABEL 1';
+    // $metas['meta_key_2'] = 'LABEL 2';
+    $metas = apply_filters( 'xt_woofc_custom_fields', array(), $cart_item );
+    foreach ( $metas as $meta_key => $meta_label ) {
+        if ( !is_string( $meta_label ) ) {
+            continue;
+        }
+        if ( is_numeric( $meta_key ) ) {
+            $meta_key = $meta_label;
+        }
+        $value = get_post_meta( $cart_item['data']->get_id(), $meta_key, true );
+        
+        if ( !empty($value) ) {
+            $label = ucwords( str_replace( array( "_", "-" ), " ", $meta_label ) );
             $item_data[] = array(
                 'key'   => $label,
                 'value' => $value,

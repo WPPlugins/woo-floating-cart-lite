@@ -250,6 +250,10 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
 
         public function plugin_results( $res, $action, $args ) {
 
+            if (is_wp_error( $res ) ) {
+                return $res;
+            }
+
             if ( $action === 'query_plugins' ) {
 
                 $new_result = $this->alter_query_plugins($res, $action, $args);
@@ -377,7 +381,7 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
                 }
             }
 
-            if(!empty($plugin['sections']['reviews'])) {
+            if(!empty($plugin['sections']) && !empty($plugin['sections']['reviews'])) {
 
                 $reviews = str_replace('<div class="review">', '|<div class="review">', $plugin['sections']['reviews']);
                 $reviews = substr($reviews, 1);

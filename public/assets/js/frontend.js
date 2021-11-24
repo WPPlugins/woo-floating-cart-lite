@@ -1352,7 +1352,13 @@
 
 			}).done(function(data) {
 
-				onRequestDone(data, type, callback);
+				flushCache();
+				console.log(type === 'restore' || 'type' === 'clear_restore');
+				if((type === 'restore' || 'type' === 'clear_restore')) {
+					refreshCart(callback);
+				}else {
+					onRequestDone(data, type, callback);
+				}
 			});
 		}
 
