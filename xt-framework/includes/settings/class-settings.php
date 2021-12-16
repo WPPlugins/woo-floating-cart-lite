@@ -896,9 +896,14 @@ if(!class_exists('XT_Framework_Settings')) {
             foreach ( $settings as $field ) {
 
                 // Render section reset button
-                $is_new_section = !empty($field['type']) && $field['type'] === 'title' && !empty( $field['title'] );
+                $is_new_section = !empty($field['type']) && $field['type'] === 'title';
+	            $is_end_section = !empty($field['type']) && $field['type'] === 'sectionend';
 
-	            if ( $is_new_section ) {
+                if(!$has_sections && ($is_new_section || $is_end_section)) {
+                    continue;
+                }
+
+	            if ( $is_new_section && !empty( $field['title'] ) ) {
 		            echo '<div class="xtfw-settings-title" data-sub_id="'.esc_attr($section).'">' . esc_html( $field['title'] );
 		            $this->reset_section_button();
 		            echo '</div>';
@@ -925,7 +930,7 @@ if(!class_exists('XT_Framework_Settings')) {
                 return !empty($section['type']) && $section['type'] === 'title';
             });
 
-            return !empty($titles);
+            return !empty($titles) && count($titles) > 1;
         }
 
         /**

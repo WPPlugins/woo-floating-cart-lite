@@ -394,7 +394,7 @@
 
         self.accordions.init = function() {
 
-            if(self.form.length && self.form.find('.xtfw-settings-title').length) {
+            if(self.form.length && self.form.hasClass('xtfw-settings-sectioned') && self.form.find('.xtfw-settings-title').length) {
 
                 var active = xtfw_settings.sub_id ? parseInt(xtfw_settings.sub_id) : 0;
 

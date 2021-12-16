@@ -226,3 +226,21 @@ function xtfw_extract( $array, ...$keys ) {
 	);
 }
 
+/**
+ * Sort Pro files, load them after free files, so they can extend them.
+ *
+ * @param $a
+ * @param $b
+ *
+ * @return int
+ */
+function xtfw_sort_pro_files($a, $b) {
+
+    $aPro = (strpos($a, '-pro') !== false);
+    $bPro = (strpos($b, '-pro') !== false);
+    if ($aPro && !$bPro) {
+        return -1;
+    }else{
+        return 1;
+    }
+}

@@ -16,6 +16,17 @@ It takes care of basic plugin hooks, admin tabs, customizer fields, plugin setti
 
 == Changelog ==
 
+#### V.2.0.2 - 15.12.2021
+- **update**: Minor updates
+- **enhancements**: Speed Enhancement
+
+#### V.2.0.1 - 08.12.2021
+- **update**: Minor updates
+
+#### V.2.0.0 - 27.11.2021
+- **fix**: Fixed intermittent error: Undefined property: stdClass::$plugin
+- **fix**: Minor fixes
+
 #### V.1.9.9 - 24.11.2021
 - **fix**: Minor fixes
 

@@ -162,9 +162,13 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
 
         public function get_badges() {
 
-            $table = $this->get_plugins_table();
-            $items = !empty($table) ? $table->items : array();
-            $total = !empty($items) && is_array($items) ? count($items) : 0;
+            $total = $this->core->transient()->result('get_total_plugins', function() {
+
+                $table = $this->get_plugins_table();
+                $items = !empty($table) ? $table->items : array();
+                return !empty($items) && is_array($items) ? count($items) : 0;
+
+            }, WEEK_IN_SECONDS);
 
             return array(
                 array(
@@ -200,6 +204,7 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
                 $result->plugins = $this->alter_plugin_results($result->plugins);
 
                 return $result;
+
             });
         }
 
@@ -220,10 +225,16 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
                     }, 10, 3);
                 }
 
+                // Avoid weird error trigger: Undefined property: stdClass::$plugin in wp-includes/class-wp-list-util.php on line 166.
+                add_filter("site_transient_update_plugins", '__return_false', 10, 2);
+
                 $wp_list_table = _get_list_table('WP_Plugin_Install_List_Table');
                 $wp_list_table->prepare_items();
 
+                remove_filter("site_transient_update_plugins", '__return_false', 10);
+
                 return $wp_list_table;
+
             });
 
         }

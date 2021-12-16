@@ -686,7 +686,6 @@ abstract class XT_Framework
         
         if ( $this->is_freemius() ) {
             $this->access_manager = $this->freemius_access_manager();
-            $this->access_manager->add_filter( 'plugin_icon', array( $this, 'freemius_plugin_thumb' ) );
             $this->access_manager->add_filter( 'hide_account_tabs', '__return_true' );
             $this->access_manager->add_filter(
                 'is_submenu_visible',
@@ -694,6 +693,14 @@ abstract class XT_Framework
                 10,
                 2
             );
+            $this->access_manager->add_filter( 'checkout/purchaseCompleted', array( $this, 'after_purchase_js' ) );
+            $this->access_manager->add_filter( 'templates/checkout.php', array( $this, 'checkout_gtm_script' ) );
+            $this->access_manager->add_filter( 'plugin_icon', function () {
+                return dirname( $this->plugin->file ) . '/admin/assets/images/icon.png';
+            } );
+            $this->access_manager->add_filter( 'default_currency', function () {
+                return 'auto';
+            } );
             $this->access_manager->override_i18n( array(
                 'contact-us' => esc_html__( "Support", 'xt-framework' ),
             ) );
@@ -718,6 +725,60 @@ abstract class XT_Framework
         return $is_visible;
     }
     
+    public function after_purchase_js()
+    {
+        return 'function ( data ) {
+                    
+                 /**
+                 * Since the user just entered their personal & billing information, agreed to the TOS & privacy,
+                 * know they are running within a secure iframe from an external domain, they implicitly permit tracking
+                 * this purchase. So initializing GTM here (after the purchase), is legitimate.
+                 */
+                 
+                var is_subscription = typeof(data.purchase.initial_amount) !== "undefined";
+                var is_trial = typeof(data.purchase.trial_ends) !== "undefined" && data.purchase.trial_ends !== null;
+                var total = is_subscription ? data.purchase.initial_amount : data.purchase.gross;
+                total = is_trial ? 0 : total;
+    
+                var coupon = data && data.coupon ? data.coupon.code : "";
+                var currency = data && data.currency ? data.currency.toUpperCase() : "USD";
+
+                var item = {
+                    item_name: "' . $this->plugin_name() . '",
+                    item_id: ' . $this->market_product()->id . ',
+                    item_brand: "XplodedThemes",
+                    affiliation: "XplodedThemes",
+                    price: data.total,
+                    discount: 0,
+                    currency: currency,
+                    coupon: coupon,
+                    index: 1,
+                    quantity: 1
+                };
+        
+                // Purchase Event
+                dataLayer.push({ ecommerce: null });  // Clear the previous ecommerce object.
+                dataLayer.push({
+                    event: "purchase",
+                    ecommerce: {
+                        transaction_id: data.purchase.id,
+                        affiliation: item.affiliation,
+                        tax: 0,
+                        shipping: 0,
+                        items: [item],
+                        currency: item.currency,
+                        coupon: item.coupon,
+                        value: total
+                    }
+                });
+        }';
+    }
+    
+    public function checkout_gtm_script( $html )
+    {
+        return "\n        <script>window.dataLayer = window.dataLayer || [];</script>\n        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\n        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\n        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n        })(window,document,'script','dataLayer', '" . XTFW_GTM_ID . "');</script>\n        " . $html;
+    }
+    
     /**
      * Load Freemius License Manager
      *
@@ -740,16 +801,6 @@ abstract class XT_Framework
         require_once $this->plugin_framework_path( 'includes/license/includes', 'class-plugin-updater.php' );
         // Init License Manager
         return new XT_Framework_Access_Manager( $this );
-    }
-    
-    /**
-     * Plugin main thumb
-     *
-     * @return string Plugin thumb
-     */
-    public function freemius_plugin_thumb()
-    {
-        return dirname( $this->plugin->file ) . '/admin/assets/images/icon.png';
     }
     
     /**
@@ -913,20 +964,39 @@ abstract class XT_Framework
      * @since    1.0.0
      * @access   private
      */
+    protected function require_files( $path, $exclude = array() )
+    {
+        $files = glob( $path );
+        usort( $files, 'xtfw_sort_pro_files' );
+        foreach ( $files as $filename ) {
+            if ( !empty($exclude) && in_array( basename( $filename ), $exclude ) ) {
+                continue;
+            }
+            require_once $filename;
+        }
+    }
+    
+    /**
+     * Load the required functions for this plugin.
+     *
+     * @since    1.0.0
+     * @access   private
+     */
     protected function require_functions()
     {
         /**
+         * Require common functions responsible for defining all common actions
+         * side of the site.
+         */
+        $this->require_files( $this->plugin_path( '/', 'functions-*.php' ) );
+        /**
          * Require admin functions
          */
-        foreach ( glob( $this->plugin_path( 'admin', 'functions-*.php' ) ) as $filename ) {
-            require_once $filename;
-        }
+        $this->require_files( $this->plugin_path( 'admin', 'functions-*.php' ) );
         /**
          * Require public functions
          */
-        foreach ( glob( $this->plugin_path( 'public', 'functions-*.php' ) ) as $filename ) {
-            require_once $filename;
-        }
+        $this->require_files( $this->plugin_path( 'public', 'functions-*.php' ) );
     }
     
     /**
@@ -941,25 +1011,20 @@ abstract class XT_Framework
          * Require common classes responsible for defining all common actions
          * side of the site.
          */
-        foreach ( glob( $this->plugin_path( '/', 'class-*.php' ) ) as $filename ) {
-            if ( basename( $filename ) === 'class-core.php' ) {
-                continue;
-            }
-            require_once $filename;
-        }
+        $this->require_files( $this->plugin_path( '/', 'class-*.php' ), array( 'class-core.php' ) );
+        /**
+         * Require widget classes responsible for defining all widgets.
+         */
+        $this->require_files( $this->plugin_path( 'widgets', 'class-*.php' ) );
         /**
          * Require admin classes responsible for defining all admin actions.
          */
-        foreach ( glob( $this->plugin_path( 'admin', 'class-*.php' ) ) as $filename ) {
-            require_once $filename;
-        }
+        $this->require_files( $this->plugin_path( 'admin', 'class-*.php' ) );
         /**
          * Require public classes responsible for defining all public actions
          * side of the site.
          */
-        foreach ( glob( $this->plugin_path( 'public', 'class-*.php' ) ) as $filename ) {
-            require_once $filename;
-        }
+        $this->require_files( $this->plugin_path( 'public', 'class-*.php' ) );
     }
     
     /**
@@ -984,12 +1049,30 @@ abstract class XT_Framework
     protected function init_classes()
     {
         $className = get_class( $this ) . '_Admin';
-        if ( empty($this->backend) && class_exists( $className ) ) {
-            $this->backend = new $className( $this );
+        $classNamePro = get_class( $this ) . '_Admin_Pro';
+        if ( empty($this->backend) ) {
+            
+            if ( class_exists( $classNamePro ) ) {
+                $this->backend = new $classNamePro( $this );
+            } else {
+                if ( class_exists( $className ) ) {
+                    $this->backend = new $className( $this );
+                }
+            }
+        
         }
         $className = get_class( $this ) . '_Public';
-        if ( empty($this->frontend) && class_exists( $className ) ) {
-            $this->frontend = new $className( $this );
+        $classNamePro = get_class( $this ) . '_Public_Pro';
+        if ( empty($this->frontend) ) {
+            
+            if ( class_exists( $classNamePro ) ) {
+                $this->frontend = new $classNamePro( $this );
+            } else {
+                if ( class_exists( $className ) ) {
+                    $this->frontend = new $className( $this );
+                }
+            }
+        
         }
     }
     
