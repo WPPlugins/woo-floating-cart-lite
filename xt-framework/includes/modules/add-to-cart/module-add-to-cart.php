@@ -61,18 +61,33 @@ if ( ! class_exists( 'XT_Module_Add_To_Cart' ) ) {
             // Filter add to cart cart redirect path
             add_filter( 'woocommerce_add_to_cart_redirect', array( $this, 'woocommerce_add_to_cart_redirect') );
 
-            // Maybe force displaying add to cart button on shop page
-            add_action('init', array( $this, 'maybe_enable_loop_add_to_cart') );
 
-            // Enqueue assets
-            add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_assets'), 1 );
+            add_action('init', array( $this, 'init') );
+
 
             // Enqueue customizer controls assets
             add_action($this->customizer()->prefix( 'customizer_controls_assets') , array( $this, 'customizer_controls_assets') );
 
+
+        }
+
+        /**
+         * AInit module
+         */
+        public function init() {
+
+            if(is_checkout()) {
+                return;
+            }
+
+            // Maybe force displaying add to cart button on shop page
+            $this->maybe_enable_loop_add_to_cart();
+
+            // Enqueue assets
+            add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_assets'), 1 );
+
             // Set body classes
             add_action( 'body_class', array( $this, 'body_class'), 1 );
-
         }
 
         /**

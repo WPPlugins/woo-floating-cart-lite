@@ -1,6 +1,20 @@
 /* global xirkiPostMessageFields, WebFont */
 var xirkiPostMessage = {
 
+    windows: {
+        _windows: [window],
+        register: function(win) {
+            this._windows.push(win);
+        },
+        deregister: function(winName) {
+            var index = this._windows.findIndex((win) => win.name === winName);
+            this._windows.splice(index, 1);
+        },
+        get: function() {
+            return this._windows;
+        }
+    },
+
     stylesheet: {
 
         _stylesheet: null,
@@ -73,15 +87,25 @@ var xirkiPostMessage = {
          *
          * @since 3.0.26
          * @param {string} id - The field-ID.
-         * @returns {void}
+         * @returns {string} - The target
          */
         add: function( id ) {
 
-            // Force remove and re-append to make sure latest styles are always applied
-            if ( jQuery( '#xirki-postmessage-' + id ).length ) {
-                jQuery( '#xirki-postmessage-' + id ).remove();
-            }
-            jQuery( 'head' ).append( '<style id="xirki-postmessage-' + id + '"></style>' );
+            var handle = 'xirki-postmessage-' + id;
+            var target = '#' + handle;
+            var style = '<style id="'+ handle + '"></style>';
+
+            xirkiPostMessage.windows.get().forEach((win) => {
+
+                // Force remove and re-append to make sure latest styles are always applied
+                if ( win.jQuery(target).length ) {
+                    win.jQuery(target).remove();
+                }
+
+                win.jQuery('head').append(style);
+            });
+
+            return target;
         },
 
         /**
@@ -94,8 +118,12 @@ var xirkiPostMessage = {
          * @returns {void}
          */
         addData: function( id, styles ) {
-            xirkiPostMessage.styleTag.add( id );
-            jQuery( '#xirki-postmessage-' + id ).text( styles );
+
+            var target = xirkiPostMessage.styleTag.add( id );
+
+            xirkiPostMessage.windows.get().forEach((win) => {
+                win.jQuery(target).text(styles);
+            });
         }
     },
 
@@ -400,11 +428,13 @@ var xirkiPostMessage = {
             }
             value = xirkiPostMessage.util.processValue( output, value );
 
-            if ( output.attr ) {
-                jQuery( output.element ).attr( output.attr, value );
-            } else {
-                jQuery( output.element ).html( value );
-            }
+            xirkiPostMessage.windows.get().forEach((win) => {
+                if (output.attr) {
+                    win.jQuery(output.element).attr(output.attr, value);
+                } else {
+                    win.jQuery(output.element).html(value);
+                }
+            });
         }
     },
 
@@ -426,11 +456,14 @@ var xirkiPostMessage = {
             if ( 'undefined' === typeof output.class || 'undefined' === typeof output.value ) {
                 return;
             }
-            if ( value === output.value && ! jQuery( output.element ).hasClass( output.class ) ) {
-                jQuery( output.element ).addClass( output.class );
-            } else {
-                jQuery( output.element ).removeClass( output.class );
-            }
+
+            xirkiPostMessage.windows.get().forEach((win) => {
+                if (value === output.value && !jQuery(output.element).hasClass(output.class)) {
+                    win.jQuery(output.element).addClass(output.class);
+                } else {
+                    win.jQuery(output.element).removeClass(output.class);
+                }
+            });
         }
     },
 
@@ -456,7 +489,9 @@ var xirkiPostMessage = {
             oldVal = xirkiPostMessage.util.processValue( output, oldVal );
             value = xirkiPostMessage.util.processValue( output, value );
 
-            jQuery( output.element ).removeClass( oldVal ).addClass( value );
+            xirkiPostMessage.windows.get().forEach((win) => {
+                win.jQuery(output.element).removeClass(oldVal).addClass(value);
+            });
         }
     },
 
@@ -500,7 +535,9 @@ var xirkiPostMessage = {
             oldVal = xirkiPostMessage.util.processValue( output, oldVal );
             value = xirkiPostMessage.util.processValue( output, value );
 
-            jQuery( output.element ).removeClass( oldVal ).addClass( value );
+            xirkiPostMessage.windows.get().forEach((win) => {
+                win.jQuery(output.element).removeClass(oldVal).addClass(value);
+            });
         }
     }
 };

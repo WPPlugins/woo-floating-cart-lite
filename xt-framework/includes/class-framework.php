@@ -152,6 +152,14 @@ abstract class XT_Framework
      */
     protected  $plugin_notices ;
     /**
+     * Frontend Notices Instance
+     *
+     * @since    1.0.0
+     * @access   protected
+     * @var      XT_Framework_Notices $plugin_frontend_notices
+     */
+    protected  $plugin_frontend_notices ;
+    /**
      * Admin Messages Instance
      *
      * @since    1.0.0
@@ -183,6 +191,14 @@ abstract class XT_Framework
      * @var      XT_Framework_Migration $plugin_migrations
      */
     protected  $plugin_migrations ;
+    /**
+     * The plugin revie notice instance.
+     *
+     * @since    2.0.3
+     * @access   protected
+     * @var      XT_Framework_Review_Notice $plugin_review_notice
+     */
+    protected  $plugin_review_notice ;
     /**
      * The plugin modules.
      *
@@ -412,6 +428,7 @@ abstract class XT_Framework
         if ( is_admin() ) {
             $this->init_plugin_tabs();
             $this->init_plugin_migrations();
+            $this->init_plugin_review_notice();
         }
     
     }
@@ -543,7 +560,7 @@ abstract class XT_Framework
         if ( !wp_script_is( 'xtfw-inline' ) ) {
             
             if ( !is_admin() ) {
-                wp_add_inline_script( 'xtfw-inline', '
+                wp_add_inline_script( 'xtfw-inline', apply_filters( 'xtfw_inline_scripts', '
                     window.XT = (typeof window.XT !== "undefined") ? window.XT : {};
         
                     XT.isTouchDevice = function () {
@@ -557,9 +574,9 @@ abstract class XT_Framework
                             $("html").addClass("xtfw-no-touchevents");
                         }
                     })( jQuery );
-                ' );
+                ' ) );
             } else {
-                wp_add_inline_script( 'xtfw-inline', '
+                wp_add_inline_script( 'xtfw-inline', apply_filters( 'xtfw_admin_inline_scripts', '
                     (function( $ ) {
                         $(function() {
                             // Hide XT Plugins menu divider if no plugins are shown
@@ -571,7 +588,7 @@ abstract class XT_Framework
                             });
                         });
                     })( jQuery );
-                ' );
+                ' ) );
             }
         
         }
@@ -920,6 +937,19 @@ abstract class XT_Framework
     }
     
     /**
+     * Initialize Plugin Review Notice
+     *
+     * @since    1.0.0
+     * @access   private
+     */
+    public function init_plugin_review_notice()
+    {
+        if ( empty($this->plugin_review_notice) && !$this->plugin()->premium_only() && !empty($this->plugin()->market_product()->freemium_slug) ) {
+            $this->plugin_review_notice = new XT_Framework_Review_Notice( $this );
+        }
+    }
+    
+    /**
      * Initialize Admin Messages
      *
      * @since    1.0.0
@@ -961,12 +991,17 @@ abstract class XT_Framework
     /**
      * Load the required functions for this plugin.
      *
+     * @param $path
+     * @param array $exclude
      * @since    1.0.0
      * @access   private
      */
     protected function require_files( $path, $exclude = array() )
     {
         $files = glob( $path );
+        if ( empty($files) ) {
+            return;
+        }
         usort( $files, 'xtfw_sort_pro_files' );
         foreach ( $files as $filename ) {
             if ( !empty($exclude) && in_array( basename( $filename ), $exclude ) ) {
@@ -979,52 +1014,54 @@ abstract class XT_Framework
     /**
      * Load the required functions for this plugin.
      *
+     * @param string $base_path
      * @since    1.0.0
      * @access   private
      */
-    protected function require_functions()
+    protected function require_functions( $base_path = '' )
     {
         /**
          * Require common functions responsible for defining all common actions
          * side of the site.
          */
-        $this->require_files( $this->plugin_path( '/', 'functions-*.php' ) );
+        $this->require_files( $this->plugin_path( $base_path, 'functions-*.php' ) );
         /**
          * Require admin functions
          */
-        $this->require_files( $this->plugin_path( 'admin', 'functions-*.php' ) );
+        $this->require_files( $this->plugin_path( $base_path . '/admin', 'functions-*.php' ) );
         /**
          * Require public functions
          */
-        $this->require_files( $this->plugin_path( 'public', 'functions-*.php' ) );
+        $this->require_files( $this->plugin_path( $base_path . '/public', 'functions-*.php' ) );
     }
     
     /**
      * Load the required classes for this plugin.
      *
+     * @param string $base_path
      * @since    1.0.0
      * @access   private
      */
-    protected function require_classes()
+    protected function require_classes( $base_path = '' )
     {
         /**
          * Require common classes responsible for defining all common actions
          * side of the site.
          */
-        $this->require_files( $this->plugin_path( '/', 'class-*.php' ), array( 'class-core.php' ) );
+        $this->require_files( $this->plugin_path( $base_path, 'class-*.php' ), array( 'class-core.php' ) );
         /**
          * Require widget classes responsible for defining all widgets.
          */
-        $this->require_files( $this->plugin_path( 'widgets', 'class-*.php' ) );
+        $this->require_files( $this->plugin_path( $base_path . '/widgets', 'class-*.php' ) );
         /**
          * Require admin classes responsible for defining all admin actions.
          */
-        $this->require_files( $this->plugin_path( 'admin', 'class-*.php' ) );
+        $this->require_files( $this->plugin_path( $base_path . '/admin', 'class-*.php' ) );
         /**
          * Require public classes responsible for defining all public actions
          * side of the site.
          */
-        $this->require_files( $this->plugin_path( 'public', 'class-*.php' ) );
+        $this->require_files( $this->plugin_path( $base_path . '/public', 'class-*.php' ) );
     }
     
     /**
@@ -1384,7 +1421,7 @@ abstract class XT_Framework
         if ( !empty($file) ) {
             $path .= $file;
         }
-        return $path;
+        return preg_replace( '/(\\/+)/', '/', $path );
     }
     
     /**
@@ -1791,6 +1828,20 @@ abstract class XT_Framework
             $this->init_plugin_frontend_notices();
         }
         return $this->plugin_frontend_notices;
+    }
+    
+    /**
+     * Get Plugin Review Notice
+     *
+     * @return    XT_Framework_Review_Notice
+     * @since     2.0.3
+     */
+    public function plugin_review_notice()
+    {
+        if ( empty($this->plugin_review_notice) ) {
+            $this->init_plugin_review_notice();
+        }
+        return $this->plugin_review_notice;
     }
     
     /**

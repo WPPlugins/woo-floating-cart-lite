@@ -667,9 +667,9 @@ if(!class_exists('XT_Framework_Customizer')) {
 
 	            if ( ! empty( $_POST['customized'] ) ) {
 
-		            $options = sanitize_text_field( json_decode( stripslashes( $_POST['customized'] ), true ));
+		            $options = json_decode( stripslashes( sanitize_text_field( $_POST['customized'] )), true );
 
-		            if ( isset( $options[ $config_id . '[' . $id . ']' ] ) ) {
+                    if ( isset( $options[ $config_id . '[' . $id . ']' ] ) ) {
 
 			            $value = $options[ $config_id . '[' . $id . ']' ];
 
@@ -678,7 +678,8 @@ if(!class_exists('XT_Framework_Customizer')) {
 			            }
 
 		            }
-	            }
+
+                }
             }
 
             return apply_filters( $this->config_id(). '_customizer_option', $value, $id, $default, $this->config_id() );

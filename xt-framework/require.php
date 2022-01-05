@@ -38,4 +38,5 @@ if ( is_admin() ) {
 	require_once XTFW_DIR_ADMIN_TABS . '/class-admin-tabs.php';
 	require_once XTFW_DIR_ADMIN_TABS . '/class-framework-tabs.php';
 	require_once XTFW_DIR_ADMIN_TABS . '/class-plugin-tabs.php';
+    require_once XTFW_DIR_INCLUDES . '/class-review-notice.php';
 }

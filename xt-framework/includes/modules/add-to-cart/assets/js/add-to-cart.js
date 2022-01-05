@@ -321,6 +321,7 @@
 
                 var computedStyles = window.getComputedStyle(trigger.get(0));
 
+                var trigger_bgcolor = computedStyles.backgroundColor;
                 var trigger_color = computedStyles.color;
                 var trigger_width = computedStyles.width;
                 var trigger_height = computedStyles.height;
@@ -329,6 +330,7 @@
                 trigger.addClass('xt_atc-loading');
 
                 trigger.css({
+                    backgroundColor: trigger_bgcolor,
                     color: trigger_color,
                     width: trigger_width,
                     height: trigger_height
@@ -375,6 +377,8 @@
                     var $spinner = $spinnerWrap.find('.xt_atc-button-spinner');
 
                     var resetStyles = {
+                        backgroundColor: '',
+                        color: '',
                         width: '',
                         height: ''
                     };

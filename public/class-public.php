@@ -545,7 +545,15 @@ class XT_Woo_Floating_Cart_Public
         xt_woofc_attributes();
         ?>>
 
+            <?php 
+        // for some reason, woocommerce-product-addon plugin does not work when this is added.
+        if ( !function_exists( 'PPOM' ) ) {
+            ?>
             <form class="cart xt_woofc-hide"></form>
+            <?php 
+        }
+        ?>
+
             <?php 
         do_action( 'xt_woofc_before_cart' );
         ?>

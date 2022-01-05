@@ -186,6 +186,35 @@ function xtfw_ob_get_clean(callable $function) {
 }
 
 /**
+ * Same as array_merge_recursive, however, without duplicate keys
+ *
+ * array_merge_recursive_distinct(array('key' => 'org value'), array('key' => 'new value'));
+ *     => array('key' => array('new value'));
+ *
+ * @param array $array1
+ * @param array $array2
+ * @return array
+ * @author Daniel <daniel (at) danielsmedegaardbuus (dot) dk>
+ * @author Gabriel Sobrinho <gabriel (dot) sobrinho (at) gmail (dot) com>
+ */
+function xtfw_array_merge_recursive_distinct(array $array1, array $array2)
+{
+    $merged = $array1;
+    foreach ($array2 as $key => $value)
+    {
+        if (is_array($value) && isset($merged[$key]) && is_array($merged[$key]))
+        {
+            $merged[$key] = xtfw_array_merge_recursive_distinct($merged[$key], $value);
+        }
+        else
+        {
+            $merged[$key] = $value;
+        }
+    }
+    return $merged;
+}
+
+/**
  * Applies the callback to the elements of the given arrays, then merge all results to one array
  *
  * @param callable $callback Callback function to run for each element in each array.
@@ -230,16 +259,15 @@ function xtfw_extract( $array, ...$keys ) {
  * Sort Pro files, load them after free files, so they can extend them.
  *
  * @param $a
- * @param $b
  *
  * @return int
  */
-function xtfw_sort_pro_files($a, $b) {
+function xtfw_sort_pro_files($file) {
 
-    $aPro = (strpos($a, '-pro') !== false);
-    $bPro = (strpos($b, '-pro') !== false);
-    if ($aPro && !$bPro) {
-        return -1;
+    $hasPro = (strpos($file, '-pro') !== false);
+
+    if ($hasPro) {
+        return 2;
     }else{
         return 1;
     }

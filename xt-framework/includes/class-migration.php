@@ -24,17 +24,24 @@ if ( ! class_exists( 'XT_Framework_Migration' ) ) {
 		private $core;
 
 		public $version_key;
-		public $new_version;
+        public $installed_time_key;
+
+        public $new_version;
 		public $old_version;
-		public $migrations = array();
+        public $installed_time;
+
+        public $migrations = array();
 
 		public function __construct( $core ) {
 
 			$this->core = $core;
 
 			$this->version_key = $this->get_version_key();
-			$this->new_version = $this->core->plugin_version();
+            $this->installed_time_key = $this->get_installed_time_key();
+            $this->new_version = $this->core->plugin_version();
+
 			$this->old_version = get_option( $this->version_key );
+            $this->installed_time = intval(get_option( $this->installed_time_key ));
 
 			add_action( 'init', array( $this, 'upgrade' ), 10 );
 		}
@@ -43,6 +50,11 @@ if ( ! class_exists( 'XT_Framework_Migration' ) ) {
 
 			return $this->core->plugin_slug( 'version' );
 		}
+
+        function get_installed_time_key() {
+
+            return $this->core->plugin_slug( 'installed_time' );
+        }
 
 		function get_migrations() {
 
@@ -77,6 +89,10 @@ if ( ! class_exists( 'XT_Framework_Migration' ) ) {
 
 				$this->after_upgrade();
 			}
+
+            if(empty($this->installed_time)) {
+                update_option( $this->installed_time_key, time() );
+            }
 		}
 
 		function migrate( $version ) {

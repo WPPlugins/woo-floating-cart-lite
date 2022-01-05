@@ -16,6 +16,10 @@ It takes care of basic plugin hooks, admin tabs, customizer fields, plugin setti
 
 == Changelog ==
 
+#### V.2.0.3 - 03.01.2021
+- **css**: CSS Map fixes
+- **enhancements**: Minor Enhancements
+
 #### V.2.0.2 - 15.12.2021
 - **update**: Minor updates
 - **enhancements**: Speed Enhancement

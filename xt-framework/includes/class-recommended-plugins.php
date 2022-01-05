@@ -294,7 +294,7 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
 
             }else if($action === 'plugin_information') {
 
-                if(strpos($res->author, $this->author)) {
+                if(!empty($res->author) && strpos($res->author, $this->author)) {
 
                     $res = json_decode(json_encode($res), true);
 
