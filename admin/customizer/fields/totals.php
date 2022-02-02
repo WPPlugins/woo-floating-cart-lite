@@ -1,12 +1,12 @@
 <?php
 
 $fields[] = array(
-    'id'      => 'body_features',
-    'section' => 'body',
+    'id'      => 'totals_features',
+    'section' => 'totals',
     'type'    => 'xt-premium',
     'default' => array(
     'type'  => 'image',
-    'value' => $this->core->plugin_url() . 'admin/customizer/assets/images/body.png',
+    'value' => $this->core->plugin_url() . 'admin/customizer/assets/images/totals.png',
     'link'  => $this->core->plugin_upgrade_url(),
 ),
 );
