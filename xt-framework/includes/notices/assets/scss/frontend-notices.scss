@@ -81,5 +81,14 @@
     line-height: inherit!important;
     font-family: inherit!important;
     margin-bottom: 0!important;
+    margin-left: 5px!important;
+
+    &:first-child {
+      margin-left: 0 !important;
+    }
+
+    @media screen and (max-width: 400px) {
+      margin-left: 0 !important;
+    }
   }
 }

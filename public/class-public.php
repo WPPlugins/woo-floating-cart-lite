@@ -239,6 +239,11 @@ class XT_Woo_Floating_Cart_Public
         do_action('woocommerce_before_cart');
     }
 
+    public function define_cart_constant()
+    {
+        wc_maybe_define_constant('WOOCOMMERCE_CART', true);
+    }
+
     public function render()
     {
 

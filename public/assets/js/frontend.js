@@ -62,7 +62,6 @@
 			trigger: '.xt_woofc-trigger',
 			counter: '.xt_woofc-count',
 			checkoutButton: '.xt_woofc-checkout',
-			paymentButtons: '.xt_woofc-payment-btns',
 			shippingBarPerc: '.xt_woofc-shipping-bar-perc',
 		},
 		cartNoticeTimeoutId: null,
@@ -78,8 +77,6 @@
 		isReady: false,
 		couponsEnabled: false,
 		couponsListEnabled: false,
-		paymentButtonsEnabled: false,
-		paymentButtonsObserver: null,
 		modalMode: false,
 		ajaxInit: false,
 		animationType: null,
@@ -109,7 +106,7 @@
 
 			
 
-			if(cart.ajaxInit || cart.paymentButtonsEnabled) {
+			if(cart.ajaxInit) {
 
 				cart.refreshCart(() => {
 
@@ -133,7 +130,6 @@
 
 			cart.couponsEnabled = optionEnabled('enable_coupon_form');
 			cart.couponsListEnabled = optionEnabled('enable_coupon_list');
-			cart.paymentButtonsEnabled = $$(cart.el.container).hasClass('xt_woofc-custom-payments');
 			cart.animationType = $$(cart.el.container).attr('data-animation');
 			cart.triggerEvent = $$(cart.el.container).attr('data-trigger-event');
 			cart.hoverdelay = $$(cart.el.container).attr('data-hoverdelay') ? $$(cart.el.container).attr('data-hoverdelay') : 0;
@@ -807,8 +803,6 @@
 					// needed for custom payment buttons
 					$(document.body).trigger('wc_fragments_loaded');
 
-					
-
 					cart.hideNotice();
 					cart.hideLoading();
 
@@ -827,8 +821,6 @@
 							$$(cart.el.wrapper).css('transition', '');
 						}, 100)
 					}
-
-					
 
 					$(document.body).trigger('xt_woofc_on_closed');
 
@@ -1506,7 +1498,7 @@
 			$('body').addClass('xt_woofc-ready');
 
 			cart.resize();
-			$(document).trigger('xt_woofc_ready');
+			$(document.body).trigger('xt_woofc_ready');
 
 			cart.isReady = true;
 		},
@@ -1548,12 +1540,6 @@
 
 		
 
-		window.addEventListener("message", (event) => {
-
-			if (!event || typeof (event.data) !== 'string') {
-				return;
-			}
-		});
 	});
 
 	window.xt_woofc_is_loading = () => cart.isLoading;
