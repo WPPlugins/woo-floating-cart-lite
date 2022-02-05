@@ -236,7 +236,9 @@ class XT_Woo_Floating_Cart_Public
 
     public function before_cart_action() {
 
-        do_action('woocommerce_before_cart');
+        echo force_balance_tags(xtfw_ob_get_clean(function() {
+            do_action('woocommerce_before_cart');
+        }));
     }
 
     public function define_cart_constant()
