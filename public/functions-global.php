@@ -7,6 +7,8 @@ function xt_woofc_class()
 {
     $classes = array( 'xt_woofc', 'woocommerce' );
     $override_woo_notices = xt_woofc_option_bool( 'override_woo_notices', false );
+    $woo_success_hide = xt_woofc_option_bool( 'woo_success_notice_hide', false );
+    $woo_info_hide = xt_woofc_option_bool( 'woo_info_notice_hide', false );
     $trigger_hidden = xt_woofc_option_bool( 'trigger_hidden', false );
     $modal_mode = xt_woofc_option( 'modal_mode', 'morph' );
     $animation_type = ( !$modal_mode ? xt_woofc_option( 'animation_type', 'morph' ) : 'morph' );
@@ -20,6 +22,12 @@ function xt_woofc_class()
     $visibility = xt_woofc_option( 'visibility', 'show-on-all' );
     if ( $override_woo_notices ) {
         $classes[] = 'xt_woofc-override-woo-notices';
+    }
+    if ( $woo_success_hide ) {
+        $classes[] = 'xt_woofc-success-notice-hide';
+    }
+    if ( $woo_info_hide ) {
+        $classes[] = 'xt_woofc-info-notice-hide';
     }
     if ( $trigger_hidden ) {
         $classes[] = 'xt_woofc-hide-trigger';

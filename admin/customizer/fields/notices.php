@@ -3,6 +3,7 @@ $fields[] = array(
     'id'          => 'override_woo_notices',
     'section'     => 'notices',
     'label'       => esc_html__( 'Override WooCommerce Notice Colors', 'woo-floating-cart' ),
+    'description' => esc_html__( 'This will override WooCommerce Notices that appears within the floating cart only', 'woo-floating-cart' ).'<br><br>',
     'type'        => 'radio-buttonset',
     'choices'     => array(
         '1' => esc_attr__( 'Enable', 'woo-floating-cart' ),
@@ -58,7 +59,7 @@ $fields[] = array(
 $fields[] = array(
     'id'        => 'woo_error_color',
     'section'   => 'notices',
-    'label'     => esc_html__( 'Notice Error Color', 'woo-floating-cart' ),
+    'label'     => esc_html__( 'Error Notice Color', 'woo-floating-cart' ),
     'type'      => 'color',
     'priority'  => 10,
     'default'   => '',
@@ -74,14 +75,14 @@ $fields[] = array(
             'setting'  => 'override_woo_notices',
             'operator' => '==',
             'value'    => '1',
-        ),
+        )
     ),
 );
 
 $fields[] = array(
     'id'        => 'woo_error_bg_color',
     'section'   => 'notices',
-    'label'     => esc_html__( 'Notice Error Bg Color', 'woo-floating-cart' ),
+    'label'     => esc_html__( 'Error Notice Bg Color', 'woo-floating-cart' ),
     'type'      => 'color',
     'priority'  => 10,
     'default'   => '',
@@ -97,14 +98,14 @@ $fields[] = array(
             'setting'  => 'override_woo_notices',
             'operator' => '==',
             'value'    => '1',
-        ),
+        )
     ),
 );
 
 $fields[] = array(
     'id'        => 'woo_error_icon_color',
     'section'   => 'notices',
-    'label'     => esc_html__( 'Notice Error Icon Color', 'woo-floating-cart' ),
+    'label'     => esc_html__( 'Error Notice Icon Color', 'woo-floating-cart' ),
     'type'      => 'color',
     'priority'  => 10,
     'default'   => '',
@@ -120,7 +121,7 @@ $fields[] = array(
             'setting'  => 'override_woo_notices',
             'operator' => '==',
             'value'    => '1',
-        ),
+        )
     ),
 );
 
@@ -139,9 +140,28 @@ $fields[] = array(
 );
 
 $fields[] = array(
+    'id' => 'woo_success_notice_hide',
+    'section' => 'notices',
+    'label'   => esc_html__( 'Hide Woo Success Notices', 'woo-floating-cart' ),
+    'type'        => 'radio-buttonset',
+    'choices'     => array(
+        '0' => esc_attr__( 'No', 'woo-floating-cart' ),
+        '1' => esc_attr__( 'Yes', 'woo-floating-cart' )
+    ),
+    'default'     => '0',
+    'active_callback' => array(
+        array(
+            'setting'  => 'override_woo_notices',
+            'operator' => '==',
+            'value'    => '1',
+        ),
+    ),
+);
+
+$fields[] = array(
     'id'        => 'woo_success_color',
     'section'   => 'notices',
-    'label'     => esc_html__( 'Notice Success Color', 'woo-floating-cart' ),
+    'label'     => esc_html__( 'Success Notice Color', 'woo-floating-cart' ),
     'type'      => 'color',
     'priority'  => 10,
     'default'   => '',
@@ -158,13 +178,18 @@ $fields[] = array(
             'operator' => '==',
             'value'    => '1',
         ),
+        array(
+            'setting'  => 'woo_success_notice_hide',
+            'operator' => '==',
+            'value'    => '0',
+        ),
     ),
 );
 
 $fields[] = array(
     'id'        => 'woo_success_bg_color',
     'section'   => 'notices',
-    'label'     => esc_html__( 'Notice Success Bg Color', 'woo-floating-cart' ),
+    'label'     => esc_html__( 'Success Notice Bg Color', 'woo-floating-cart' ),
     'type'      => 'color',
     'priority'  => 10,
     'default'   => '',
@@ -181,13 +206,18 @@ $fields[] = array(
             'operator' => '==',
             'value'    => '1',
         ),
+        array(
+            'setting'  => 'woo_success_notice_hide',
+            'operator' => '==',
+            'value'    => '0',
+        ),
     ),
 );
 
 $fields[] = array(
     'id'        => 'woo_success_icon_color',
     'section'   => 'notices',
-    'label'     => esc_html__( 'Notice Success Icon Color', 'woo-floating-cart' ),
+    'label'     => esc_html__( 'Success Notice Icon Color', 'woo-floating-cart' ),
     'type'      => 'color',
     'priority'  => 10,
     'default'   => '',
@@ -203,6 +233,11 @@ $fields[] = array(
             'setting'  => 'override_woo_notices',
             'operator' => '==',
             'value'    => '1',
+        ),
+        array(
+            'setting'  => 'woo_success_notice_hide',
+            'operator' => '==',
+            'value'    => '0',
         ),
     ),
 );
@@ -222,9 +257,28 @@ $fields[] = array(
 );
 
 $fields[] = array(
+    'id' => 'woo_info_notice_hide',
+    'section' => 'notices',
+    'label'   => esc_html__( 'Hide Woo Info Notices', 'woo-floating-cart' ),
+    'type'        => 'radio-buttonset',
+    'choices'     => array(
+        '0' => esc_attr__( 'No', 'woo-floating-cart' ),
+        '1' => esc_attr__( 'Yes', 'woo-floating-cart' )
+    ),
+    'default'     => '0',
+    'active_callback' => array(
+        array(
+            'setting'  => 'override_woo_notices',
+            'operator' => '==',
+            'value'    => '1',
+        )
+    ),
+);
+
+$fields[] = array(
     'id'        => 'woo_info_color',
     'section'   => 'notices',
-    'label'     => esc_html__( 'Notice Info Color', 'woo-floating-cart' ),
+    'label'     => esc_html__( 'Info Notice Color', 'woo-floating-cart' ),
     'type'      => 'color',
     'priority'  => 10,
     'default'   => '',
@@ -241,13 +295,18 @@ $fields[] = array(
             'operator' => '==',
             'value'    => '1',
         ),
+        array(
+            'setting'  => 'woo_info_notice_hide',
+            'operator' => '==',
+            'value'    => '0',
+        ),
     ),
 );
 
 $fields[] = array(
     'id'        => 'woo_info_bg_color',
     'section'   => 'notices',
-    'label'     => esc_html__( 'Notice Info Bg Color', 'woo-floating-cart' ),
+    'label'     => esc_html__( 'Info Notice Bg Color', 'woo-floating-cart' ),
     'type'      => 'color',
     'priority'  => 10,
     'default'   => '',
@@ -264,13 +323,18 @@ $fields[] = array(
             'operator' => '==',
             'value'    => '1',
         ),
+        array(
+            'setting'  => 'woo_info_notice_hide',
+            'operator' => '==',
+            'value'    => '0',
+        ),
     ),
 );
 
 $fields[] = array(
     'id'        => 'woo_info_icon_color',
     'section'   => 'notices',
-    'label'     => esc_html__( 'Notice Info Icon Color', 'woo-floating-cart' ),
+    'label'     => esc_html__( 'Info Notice Icon Color', 'woo-floating-cart' ),
     'type'      => 'color',
     'priority'  => 10,
     'default'   => '',
@@ -286,6 +350,11 @@ $fields[] = array(
             'setting'  => 'override_woo_notices',
             'operator' => '==',
             'value'    => '1',
+        ),
+        array(
+            'setting'  => 'woo_info_notice_hide',
+            'operator' => '==',
+            'value'    => '0',
         ),
     ),
 );

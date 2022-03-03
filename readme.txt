@@ -7,7 +7,7 @@ Author URI: https://www.xplodedthemes.com
 Tags: woocommerce cart, side cart, fly to cart, fly cart, woocommerce side cart, mini cart, floating cart, cart, ajax cart, ajax add to cart, related products, upsell, cross-sell
 Requires at least: 4.6
 Tested up to: 5.9
-Stable tag: 2.6.2
+Stable tag: 2.6.3
 Requires PHP: 5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -104,8 +104,16 @@ Installing "Floating Cart for WooCommerce" can be done by following these steps:
 
 == Changelog ==
 
+#### V.2.6.3 - 03.03.2022
+- **new**: **Pro** Shipping methods within Cart Totals / Checkout: Added an option to select between Radio buttons or Dropdowns https://d.pr/i/BsOiBg
+- **new**: **Pro** Added option to hide 3rd party WooCommerce Notices that appear within the Floating Cart (Info & Success notices only) https://d.pr/i/QiAqIh
+- **fix**: Minor css fixes
+- **support**: Support for WooCommerce Minima and Maxima plugin.
+- **fix**: Freemius Security Fix
+- **update**: XT Framework update
+
 #### V.2.6.2 - 05.02.2022
-- **support**: Wrapped the **woocommerce_before_cart** action output with the **force_balance_tags()** wp function to make sure the returned html is always valid to avoid 3rd party hooks from messing up the cart display.
+- **support**: Wrapped the **woocommerce_check_cart_items** action output with the **force_balance_tags()** wp function to make sure the returned html is always valid to avoid 3rd party hooks from messing up the cart display.
 
 #### V.2.6.1 - 02.02.2022
 - **fix**: Fixed missing dependency error with free version.
@@ -117,7 +125,7 @@ Installing "Floating Cart for WooCommerce" can be done by following these steps:
 - **new**: **Pro** Shipping methods within Cart Totals / Checkout form will be displayed in a dropdown instead of multiple radio buttons. **https://d.pr/i/LLK3AW**
 - **new**: **Pro** Major Checkout Form Update. Changed the way the checkout is loaded and will handle checkout validation in a better way. For better compatibility with most themes and third party plugins, the checkout form is now embedded in an iframe. It won't be loaded below the cart list anymore, it will be displayed on its own, once the checkout button is clicked as a 2-step process.
 - **new**: **Pro** New checkout thank you template. /parts/checkout/thank-you.php. This template will be displayed after placing an order using the embedded checkout form. https://d.pr/i/3FEQDN
-- **new**: Apply **woocommerce_before_cart** native action to display woocommerce notices if any
+- **new**: Apply **woocommerce_check_cart_items** native action to display woocommerce validation errors if any
 - **new**: Added option to override WooCommerce notices colors within the Floating Cart. **https://d.pr/i/6ftu5J**
 - **enhance**: **Pro** Enhanced the display of the shipping address within Cart Totals. Added Location & Edit icons. **https://d.pr/i/LLK3AW**
 - **fix**: When the cart is empty and the trigger is hidden, adding an item to the cart for the first time, the fly to cart animation brings the image way below, before the trigger is even visible. Fixed by showing the trigger before starting the animation.

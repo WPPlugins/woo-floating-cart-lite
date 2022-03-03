@@ -170,16 +170,10 @@ class XT_Woo_Floating_Cart_Ajax
             $fragments['.xt_woofc-list-wrap'] = $list;
         }
         
-        do_action( 'woocommerce_check_cart_items' );
-        add_filter( 'woocommerce_notice_types', array( $this, 'error_notices' ) );
-        $fragments['.xt_woofc-wc-notices'] = '<div class="xt_woofc-wc-notices">' . wc_print_notices( true ) . '</div>';
-        remove_filter( 'woocommerce_notice_types', array( $this, 'error_notices' ) );
+        $fragments['.xt_woofc-wc-notices'] = xtfw_ob_get_clean( function () {
+            $this->core->frontend()->render_wc_notices();
+        } );
         return $fragments;
-    }
-    
-    public function error_notices()
-    {
-        return array( 'error' );
     }
     
     /**

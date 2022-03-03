@@ -234,9 +234,11 @@
 
 			//open/close cart
 
-			cart.triggers.forEach((trigger) => {
+			cart.triggers.forEach((trigger, i) => {
 
-				$(document).on('vclick', trigger, (evt) => {
+				const selector = i === 0 ? 'vclick' : 'click';
+
+				$(document).on(selector, trigger, (evt) => {
 					evt.preventDefault();
 					cart.toggleCart();
 				});
@@ -285,7 +287,6 @@
 				$wrap.hide().append('<span class="quantity">'+quantity+'></span>');
 
 				$clone.trigger('click');
-				// -----------
 
 				let key = $(evt.target).parents('.xt_woofc-product').data('key');
 				cart.removeProduct(key);

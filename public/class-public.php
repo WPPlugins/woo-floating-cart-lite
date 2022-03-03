@@ -57,9 +57,8 @@ class XT_Woo_Floating_Cart_Public
         add_filter('rocket_cache_wc_empty_cart', '__return_false');
         add_filter('woocommerce_cart_item_price', array($this, 'change_cart_price_display'), 30, 3);
         add_action('xt_woofc_cart_body_header', array($this, 'render_wc_notices'), 99);
-        add_action('xt_woofc_cart_body_header', array($this, 'before_cart_action'), 99);
+        add_action('xt_woofc_cart_body_header', array($this, 'after_wc_notices'), 99);
         add_filter('body_class', array($this, 'body_class') );
-
         add_action('wp_footer', array($this, 'render'));
 
     }
@@ -229,16 +228,52 @@ class XT_Woo_Floating_Cart_Public
 
     public function render_wc_notices() {
 
+        $notices = force_balance_tags(xtfw_ob_get_clean(function() {
+            do_action('woocommerce_check_cart_items');
+            do_action('xt_woofc_set_notices');
+            wc_print_notices();
+        }));
+
+        $this->core->frontend()->deduplicate_notices();
         ?>
-        <div class="xt_woofc-wc-notices"><?php wc_print_notices(); ?></div>
+        <div class="xt_woofc-wc-notices">
+            <?php echo $notices;?>
+        </div>
         <?php
     }
 
-    public function before_cart_action() {
+    public function after_wc_notices() {
 
         echo force_balance_tags(xtfw_ob_get_clean(function() {
-            do_action('woocommerce_before_cart');
+            do_action('xt_woofc_after_notices');
         }));
+    }
+
+    public function deduplicate_notices() {
+
+        $all_notices  = WC()->session->get( 'wc_notices', array() );
+        $notice_types = array( 'error' );
+
+        $exists = [];
+        $duplicates = 0;
+        foreach ( $notice_types as $notice_type ) {
+            if (wc_notice_count($notice_type) > 0) {
+
+                foreach ($all_notices[$notice_type] as $key => $notice) {
+                    $message = isset($notice['notice']) ? $notice['notice'] : $notice;
+                    if(in_array($message, $exists)) {
+                        unset($all_notices[$notice_type][$key]);
+                        $duplicates++;
+                    }else{
+                        $exists[] = $message;
+                    }
+                }
+            }
+        }
+
+        if($duplicates > 0) {
+            WC()->session->set('wc_notices', $all_notices);
+        }
     }
 
     public function define_cart_constant()
