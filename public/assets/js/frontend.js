@@ -238,9 +238,12 @@
 
 				const selector = i === 0 ? 'vclick' : 'click';
 
-				$(document).on(selector, trigger, (evt) => {
-					evt.preventDefault();
-					cart.toggleCart();
+				$(document.body).on(selector, trigger, (evt) => {
+					if($(cart.el.container).is(':visible')) {
+						evt.preventDefault();
+						evt.stopPropagation();
+						cart.toggleCart();
+					}
 				});
 
 				if($(trigger).hasClass('xt_woofc-trigger') && cart.triggerEvent === 'mouseenter' && !XT.isTouchDevice()) {
@@ -808,6 +811,8 @@
 					cart.hideLoading();
 
 					$(document.body).trigger('xt_woofc_on_opened');
+
+					$(window).trigger('resize');
 
 				} else {
 
