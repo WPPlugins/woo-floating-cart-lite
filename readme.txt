@@ -7,7 +7,7 @@ Author URI: https://www.xplodedthemes.com
 Tags: woocommerce cart, side cart, fly to cart, fly cart, woocommerce side cart, mini cart, floating cart, cart, ajax cart, ajax add to cart, related products, upsell, cross-sell
 Requires at least: 4.6
 Tested up to: 5.9
-Stable tag: 2.6.4
+Stable tag: 2.6.5
 Requires PHP: 5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -104,14 +104,18 @@ Installing "Floating Cart for WooCommerce" can be done by following these steps:
 
 == Changelog ==
 
+#### V.2.6.5 - 19.05.2022
+- **fix**: When Checkout Form is enabled and Terms and conditions page is set within Customizer -> WooCommerce -> Checkout, the terms text and required checkbox are not visible, making it impossible to complete the checkout. Now fixed: **https://d.pr/i/3Tkwdo**
+- **update**: XT Framework update
+
 #### V.2.6.4 - 12.04.2022
 - **fix**: Cart Menu Item: fix alignment option not being applied on mobile / tablet screens
 - **fix**: [Bug] Safari Scrolling Issue - The cart stops scrolling after making any cart updates
 - **update**: XT Framework update
 
 #### V.2.6.3 - 03.03.2022
-- **new**: **Pro** Shipping methods within Cart Totals / Checkout: Added an option to select between Radio buttons or Dropdowns https://d.pr/i/BsOiBg
-- **new**: **Pro** Added option to hide 3rd party WooCommerce Notices that appear within the Floating Cart (Info & Success notices only) https://d.pr/i/QiAqIh
+- **new**: **Pro** Shipping methods within Cart Totals / Checkout: Added an option to select between Radio buttons or Dropdowns **https://d.pr/i/BsOiBg**
+- **new**: **Pro** Added option to hide 3rd party WooCommerce Notices that appear within the Floating Cart (Info & Success notices only) **https://d.pr/i/QiAqIh**
 - **fix**: Minor css fixes
 - **support**: Support for WooCommerce Minima and Maxima plugin.
 - **fix**: Freemius Security Fix

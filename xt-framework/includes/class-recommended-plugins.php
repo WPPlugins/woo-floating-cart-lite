@@ -32,6 +32,11 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
         protected $slug = 'plugins';
 
         /**
+         * @var string wp plugin install page custom tab slug
+         */
+        protected $tab = 'xt_plugins';
+
+        /**
          * Author name to base plugin search on
          *
          * @since    1.0.0
@@ -54,9 +59,9 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
             add_action('admin_enqueue_scripts', array($this, 'enqueue_assets'), 99);
             add_filter('xtfw_admin_tabs', array( $this, 'add_plugins_tab'), 10, 1 );
             add_filter('install_plugins_tabs', array( $this, 'add_native_plugins_tab'), 10, 1);
-            add_filter('install_plugins_table_api_args_xt_plugins', array( $this, 'native_plugins_args'), 10, 1);
-            add_action('install_plugins_xt_plugins',  array( $this, 'browse_plugins') );
-            add_action('network_install_plugins_xt_plugins',  array( $this, 'browse_plugins') );
+            add_filter('install_plugins_table_api_args_'.$this->tab, array( $this, 'native_plugins_args'), 10, 1);
+            add_action('install_plugins_'.$this->tab,  array( $this, 'browse_plugins') );
+            add_action('network_install_plugins_'.$this->tab,  array( $this, 'browse_plugins') );
             add_filter('plugins_api_result', array( $this, 'plugin_results' ), 1, 3 );
 
         }
@@ -65,16 +70,32 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
 
             $screen = get_current_screen();
 
+            return (!empty($screen) && ($screen->id === 'plugin-install' || $screen->id === 'plugin-install-network'));
+
+        }
+
+        public function is_plugin_install_page_xt_tabs($_tab = false) {
+
+            $isPluginInstallPage = $this->is_plugin_install_page();
+
             $tab = !empty(filter_input(INPUT_POST, 'tab')) ? filter_input(INPUT_POST, 'tab') : filter_input(INPUT_GET, 'tab');
 
-            return (!empty($screen) && ($screen->id === 'plugin-install' || $screen->id === 'plugin-install-network') && $tab !== 'xt_plugins');
+            if($_tab) {
+
+                return $isPluginInstallPage && ($tab === $_tab);
+            }
+
+            return $isPluginInstallPage && in_array($tab, array('recommended', 'popular', 'search'));
+        }
+
+        public function is_framework_plugins_page() {
+
+            return $this->core->framework_tabs()->is_tab($this->slug);
         }
 
         public function enqueue_assets() {
 
-            $is_xt_plugins_page = $this->core->framework_tabs()->is_tab($this->slug);
-
-            if(!$is_xt_plugins_page && !$this->is_plugin_install_page()) {
+            if(!$this->is_framework_plugins_page() && !$this->is_plugin_install_page_xt_tabs()) {
                 return;
             }
 
@@ -144,7 +165,7 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
 
         public function add_native_plugins_tab($tabs) {
 
-            $tabs['xt_plugins'] = esc_html__( 'XT Plugins', 'xt-framework' );
+            $tabs[$this->tab] = esc_html__( 'XT Plugins', 'xt-framework' );
 
             return $tabs;
         }
@@ -154,7 +175,7 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
             return array(
                 'page'     => $this->get_pagenum(),
                 'per_page' => 36,
-                'browse' => 'xt_plugins',
+                'browse' => $this->tab,
                 // Send the locale to the API so it can provide context-sensitive results.
                 'locale'   => get_user_locale(),
             );
@@ -273,7 +294,7 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
                     return $res;
                 }
 
-                if($this->is_plugin_install_page()) {
+                if($this->is_plugin_install_page_xt_tabs()) {
 
                     $position = empty( $args->search ) && empty( $args->tag ) ? 8 : 4;
 
@@ -286,7 +307,7 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
 
                     $res->plugins = array_merge( $top_plugins, $below_plugins );
 
-                }else{
+                }else if($this->is_plugin_install_page_xt_tabs($this->tab) || $this->is_framework_plugins_page()) {
 
                     $res->plugins = $new_result->plugins;
                     $res->info['results'] = $new_result->info['results'];
@@ -310,7 +331,7 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
         }
 
         function search_terms() {
-            return array('xplodedthemes', 'woocommerce', 'cart', 'quick view', 'quickview', 'points', 'rewards', 'swatches', 'attributes', 'variation', 'variations');
+            return array('xplodedthemes', 'woo', 'woocommerce', 'cart', 'quick view', 'quickview', 'points', 'rewards', 'swatches', 'attributes', 'variation', 'variations');
         }
 
         public function alter_query_plugins( $res, $action, $args ) {
@@ -327,6 +348,25 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
             }
 
             return $this->get_plugins();
+        }
+
+        function is_plugin_active($slug) {
+
+            $slug = str_replace('-lite', '', $slug);
+
+            $active_plugins = wp_cache_get('active_plugins');
+            if($active_plugins === false) {
+                $active_plugins = apply_filters('active_plugins', get_option('active_plugins'));
+                wp_cache_set('active_plugins', $active_plugins);
+            }
+
+            foreach ( $active_plugins as $plugin ) {
+
+                if ( strpos( $plugin, $slug ) !== false ) {
+                    return true;
+                }
+            }
+            return false;
         }
 
         public function alter_plugin_results( $plugins ) {
@@ -360,8 +400,26 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
                     return $plugin;
                 }
 
-                return empty($plugin['duplicated']);
+                if(!empty($plugin['duplicated'])) {
+                    return false;
+                }
+
+                if(strpos($plugin['slug'], 'woo-') === false) {
+                    return false;
+                }
+
+                if($this->is_plugin_install_page_xt_tabs() && $this->is_plugin_active($plugin['slug'])) {
+                    return false;
+                }
+
+                return true;
             });
+
+            if($this->is_plugin_install_page_xt_tabs()) {
+                shuffle($plugins);
+                $count = $this->is_plugin_install_page_xt_tabs('search') ? 5 : 3;
+                $plugins = array_slice($plugins, 0 , $count);
+            }
 
             return $plugins;
         }

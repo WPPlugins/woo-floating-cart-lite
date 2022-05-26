@@ -812,8 +812,6 @@
 
 					$(document.body).trigger('xt_woofc_on_opened');
 
-					$(window).trigger('resize');
-
 				} else {
 
 					if(cart.modalMode) {
