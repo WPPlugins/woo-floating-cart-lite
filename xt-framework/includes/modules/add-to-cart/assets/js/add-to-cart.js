@@ -166,13 +166,14 @@
 
             // validate required options from multiple plugins
             var errors = 0;
+            var is_grouped = form.hasClass('grouped_form');
 
             // Check if has quantity
             var $qty_input = form.find('.quantity input.qty:visible');
 
             if ($qty_input.length) {
 
-                $qty_input.each(function() {
+                $qty_input.each(function () {
 
                     $(this).removeClass('xt_atc-error');
 
@@ -180,13 +181,31 @@
                     var has_min = $(this).get(0).hasAttribute("min");
                     var min = has_min ? parseInt($(this).attr('min')) : 1;
 
-                    if (value < min || value <= 0) {
+                    if (value < min || (!is_grouped && value <= 0)) {
 
                         $(this).addClass('xt_atc-error');
                         errors++;
                     }
                 });
+
+                // Allow empty quantities in grouped products, however, at least 1 product requires a quantity > 0
+                if(is_grouped) {
+                    var total_empty = 0;
+                    $qty_input.each(function () {
+                        var value = $(this).val() !== '' ? parseInt($(this).val()) : 0;
+                        if (value <= 0) {
+                            total_empty++;
+                        }
+                    });
+
+                    if(total_empty > 0 && $qty_input.length === total_empty) {
+                        $qty_input.addClass('xt_atc-error');
+                        errors++;
+                    }
+                }
+
             }
+
 
             // https://woocommerce.com/products/product-add-ons/
             var $elements = form.find('.wc-pao-required-addon, .required-product-addon');
@@ -251,6 +270,8 @@
             if(
                 trigger.closest('.wc-product-table').length ||
                 trigger.closest('.product').hasClass('product-type-external') ||
+                // skip WP Swing Upsell Order Bump Offer plugin
+                trigger.hasClass('wps_ubo_bump_add_to_cart_button') ||
                 hasClassRegEx(trigger, [
                     /buy-now/,
                     /buy_now/,
@@ -444,8 +465,8 @@
                 }
             });
 
-            //If no add-to-cart / product_id found, look for the form action URL
-            if( !formData.has('add-to-cart') && !formData.has('product_id')){
+            //If no add-to-cart / product_id found and has form action attr, look for the form action URL
+            if( !formData.has('add-to-cart') && !formData.has('product_id') && form.attr('action')){
                 var is_url = form.attr('action').match(/add-to-cart=([0-9]+)/);
                 var productID = is_url ? is_url[1] : false;
 

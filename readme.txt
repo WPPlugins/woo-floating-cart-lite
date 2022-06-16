@@ -6,8 +6,8 @@ Author: XplodedThemes
 Author URI: https://www.xplodedthemes.com
 Tags: woocommerce cart, side cart, fly to cart, fly cart, woocommerce side cart, mini cart, floating cart, cart, ajax cart, ajax add to cart, related products, upsell, cross-sell
 Requires at least: 4.6
-Tested up to: 5.9
-Stable tag: 2.6.5
+Tested up to: 6.0
+Stable tag: 2.6.6
 Requires PHP: 5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -103,6 +103,13 @@ Installing "Floating Cart for WooCommerce" can be done by following these steps:
 3. Activate the plugin through the 'Plugins' menu in WordPress
 
 == Changelog ==
+
+#### V.2.6.6 - 15.06.2022
+- **fix**: Shipping calculator will now be visible only if the native woocommerce option "Enable the shipping calculator on the cart page" is enabled. **https://d.pr/i/UhmUeZ**
+- **fix**: Fixed issue with grouped products forcing users to select all products. Allow adding 1 or more products to the cart instead.
+- **fix**: When using the "Upsell Order Bump Offer for WooCommerce" plugin, skip Floating Cart single ajax add to cart action and let the plugin do its job instead.
+- **fix**: Minor css fixes
+- **update**: XT Framework update
 
 #### V.2.6.5 - 19.05.2022
 - **fix**: When Checkout Form is enabled and Terms and conditions page is set within Customizer -> WooCommerce -> Checkout, the terms text and required checkbox are not visible, making it impossible to complete the checkout. Now fixed: **https://d.pr/i/3Tkwdo**
