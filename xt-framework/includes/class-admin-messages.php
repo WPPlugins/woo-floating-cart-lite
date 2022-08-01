@@ -30,7 +30,7 @@ if ( !class_exists( 'XT_Framework_Admin_Messages' ) ) {
         public function premium_required( $scope = 'this section', $classes = array(), $tag = 'p' )
         {
             $classes = array_merge( array( 'xt-framework-premium-required' ), $classes );
-            $classes = implode( $classes, " " );
+            $classes = implode( " ", $classes );
             ?>
             <<?php 
             echo  esc_attr( $tag ) ;
@@ -49,7 +49,7 @@ if ( !class_exists( 'XT_Framework_Admin_Messages' ) ) {
         public function premium_required_table_row( $scope = 'this section', $classes = array(), $colspan = 2 )
         {
             $classes = array_merge( array( 'xt-framework-premium-required' ), $classes );
-            $classes = implode( $classes, " " );
+            $classes = implode( " ", $classes );
             ?>
             <tr class="<?php 
             echo  esc_attr( $classes ) ;
@@ -68,7 +68,7 @@ if ( !class_exists( 'XT_Framework_Admin_Messages' ) ) {
         public function premium_required_big( $scope = 'this section', $classes = array(), $tag = 'div' )
         {
             $classes = array_merge( array( 'xt-framework-premium-required-big' ), $classes );
-            $classes = implode( $classes, " " );
+            $classes = implode( " ", $classes );
             ?>
             <<?php 
             echo  esc_attr( $tag ) ;

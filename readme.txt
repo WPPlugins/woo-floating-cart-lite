@@ -6,8 +6,8 @@ Author: XplodedThemes
 Author URI: https://www.xplodedthemes.com
 Tags: woocommerce cart, side cart, fly to cart, fly cart, woocommerce side cart, mini cart, floating cart, cart, ajax cart, ajax add to cart, related products, upsell, cross-sell
 Requires at least: 4.6
-Tested up to: 6.0
-Stable tag: 2.6.6
+Tested up to: 6.0.1
+Stable tag: 2.6.7
 Requires PHP: 5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -103,6 +103,11 @@ Installing "Floating Cart for WooCommerce" can be done by following these steps:
 3. Activate the plugin through the 'Plugins' menu in WordPress
 
 == Changelog ==
+
+#### V.2.6.7 - 01.08.2022
+- **fix**: Fixed Deprecated Message: implode(): Passing glue string after array is deprecated.
+- **update**: XT Framework update
+- **update**: Freemius SDK update
 
 #### V.2.6.6 - 15.06.2022
 - **fix**: Shipping calculator will now be visible only if the native woocommerce option "Enable the shipping calculator on the cart page" is enabled. **https://d.pr/i/UhmUeZ**

@@ -712,14 +712,15 @@ abstract class XT_Framework
             );
             $this->access_manager->add_filter( 'checkout/purchaseCompleted', array( $this, 'after_purchase_js' ) );
             $this->access_manager->add_filter( 'templates/checkout.php', array( $this, 'checkout_gtm_script' ) );
+            $this->access_manager->add_filter( 'freemius_pricing_js_path', array( $this, 'pricing_js_path' ) );
             $this->access_manager->add_filter( 'hide_freemius_powered_by', '__return_true' );
             $this->access_manager->add_filter( 'hide_billing_and_payments_info', '__return_true' );
             $this->access_manager->add_filter( 'plugin_icon', function () {
                 return dirname( $this->plugin->file ) . '/admin/assets/images/icon.png';
             } );
-            $this->access_manager->add_filter( 'default_currency', function () {
-                return 'auto';
-            } );
+            //            $this->access_manager->add_filter('default_currency', function() {
+            //                return 'auto';
+            //            });
             $this->access_manager->override_i18n( array(
                 'contact-us' => esc_html__( "Support", 'xt-framework' ),
             ) );
@@ -796,6 +797,11 @@ abstract class XT_Framework
     public function checkout_gtm_script( $html )
     {
         return "\n        <script>window.dataLayer = window.dataLayer || [];</script>\n        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\n        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\n        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n        })(window,document,'script','dataLayer', '" . XTFW_GTM_ID . "');</script>\n        " . $html;
+    }
+    
+    public function pricing_js_path()
+    {
+        return XTFW_DIR . '/dist/pricing/freemius-pricing.js';
     }
     
     /**

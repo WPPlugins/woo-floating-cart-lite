@@ -404,10 +404,6 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
                     return false;
                 }
 
-                if(strpos($plugin['slug'], 'woo-') === false) {
-                    return false;
-                }
-
                 if($this->is_plugin_install_page_xt_tabs() && $this->is_plugin_active($plugin['slug'])) {
                     return false;
                 }
