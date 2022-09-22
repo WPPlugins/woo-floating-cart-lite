@@ -16,6 +16,9 @@ It takes care of basic plugin hooks, admin tabs, customizer fields, plugin setti
 
 == Changelog ==
 
+#### V.2.1.1 - 03.09.2022
+- **fix**: Minor fixes
+
 #### V.2.1.0 - 01.08.2022
 - **fix**: Fixed Deprecated Message: implode(): Passing glue string after array is deprecated.
 - **update**: Freemius SDK update

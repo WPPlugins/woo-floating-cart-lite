@@ -533,17 +533,35 @@ function xt_woofc_quantity_input(
 }
 
 /**
- * @param $car_item_key
+ * @param $cart_item_key
  *
  * @return mixed|null
  */
-function xt_woofc_get_cart_item( $car_item_key )
+function xt_woofc_get_cart_item( $cart_item_key )
 {
     $cart_content = WC()->cart->get_cart();
-    if ( !empty($cart_content[$car_item_key]) ) {
-        return $cart_content[$car_item_key];
+    if ( !empty($cart_content[$cart_item_key]) ) {
+        return $cart_content[$cart_item_key];
     }
     return null;
+}
+
+/**
+ * @param $cart_item
+ * @return bool
+ */
+function xt_woofc_is_bundled_item( &$cart_item )
+{
+    return function_exists( 'wc_pb_is_bundled_cart_item' ) && wc_pb_is_bundled_cart_item( $cart_item ) || class_exists( 'YITH_WCPB_Frontend' ) && !empty($cart_item['bundled_by']);
+}
+
+/**
+ * @param $cart_item
+ * @return bool
+ */
+function xt_woofc_is_composite_item( &$cart_item )
+{
+    return !empty($cart_item['composite_parent']);
 }
 
 /**

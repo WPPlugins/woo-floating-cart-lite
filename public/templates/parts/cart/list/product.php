@@ -35,17 +35,20 @@ $classes   = array();
 $classes[] = 'xt_woofc-product';
 $classes[] = 'xt_woofc-' . $product->get_type();
 
-$attributes = array();
-
-if ( ! empty( $is_variable ) ) {
-	$classes[] = 'xt_woofc-variable-product';
+if($product->get_type() === 'yith_bundle') {
+    $classes[] = 'xt_woofc-bundle';
 }
 
+if ( ! empty( $is_variable ) ) {
+    $classes[] = 'xt_woofc-variable-product';
+}
+
+$attributes = array();
 $hide_product = false;
 
-$bundled_product = function_exists( 'wc_pb_is_bundled_cart_item' ) && wc_pb_is_bundled_cart_item( $cart_item );
+$bundled_product_item = xt_woofc_is_bundled_item($cart_item);
 
-if ( $bundled_product ) {
+if ( $bundled_product_item ) {
 
 	$classes[] = 'xt_woofc-bundled-item';
 
@@ -62,7 +65,7 @@ if ( $bundled_product ) {
 
 			if ( ! empty( $bundled_by_item['composite_parent'] ) ) {
 
-				$composite_product = true;
+				$composite_product_item = true;
 
 				$attributes['data-group'] = $bundled_by_item['composite_parent'];
 				$classes[]  = 'xt_woofc-composite-item';
@@ -83,9 +86,10 @@ if ( $bundled_product ) {
 
 }
 
-$composite_product = !empty( $cart_item['composite_parent'] );
-if ( $composite_product ) {
-	$classes[]         = 'xt_woofc-composite-item';
+$composite_product_item = xt_woofc_is_composite_item($cart_item);
+
+if ( $composite_product_item ) {
+	$classes[] = 'xt_woofc-composite-item';
     $attributes['data-group'] = $cart_item['composite_parent'];
 
 	$show_composite_product = xt_woofc_option_bool( 'cart_product_show_composite_products', true );
@@ -106,8 +110,8 @@ $vars = array(
 	'product'       => $product,
 	'cart_item'     => $cart_item,
 	'cart_item_key' => $cart_item_key,
-    'is_bundle_item'     => $bundled_product,
-    'is_composite_item'  => $composite_product
+    'is_bundle_item'     => $bundled_product_item,
+    'is_composite_item'  => $composite_product_item
 );
 ?>
 
@@ -157,7 +161,7 @@ $vars = array(
             <div class="xt_woofc-product-footer">
 	            <?php
 	            xt_woo_floating_cart()->get_template( 'parts/cart/list/product/quantity', $vars );
-	            if ( ! $bundled_product && ! $composite_product ) {
+	            if ( ! $bundled_product_item && ! $composite_product_item ) {
 		            xt_woo_floating_cart()->get_template( 'parts/cart/list/product/actions', $vars );
 	            }
 	            ?>

@@ -22,5 +22,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 
 <li class="xt_woofc-no-product">
-	<?php esc_html_e( 'No products in the cart.', 'woo-floating-cart' ); ?>
+	<?php esc_html_e( 'Your cart is empty!', 'woo-floating-cart' ); ?>
+    <a href="<?php echo esc_url(get_permalink( wc_get_page_id( 'shop' ) )); ?>">
+        <?php esc_html_e( 'Return to shop', 'woo-floating-cart' ); ?>
+    </a>
 </li>

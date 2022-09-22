@@ -151,14 +151,14 @@ class XT_Woo_Floating_Cart_Ajax
                     $cart_item,
                     $cart_item_key
                 ) ) {
-                    $bundled_product = function_exists( 'wc_pb_is_bundled_cart_item' ) && wc_pb_is_bundled_cart_item( $cart_item );
-                    $composite_product = !empty($cart_item['composite_parent']);
+                    $bundled_product_item = xt_woofc_is_bundled_item( $cart_item );
+                    $composite_product_item = xt_woofc_is_composite_item( $cart_item );
                     $vars = array(
                         'product'           => $product,
                         'cart_item'         => $cart_item,
                         'cart_item_key'     => $cart_item_key,
-                        'is_bundle_item'    => $bundled_product,
-                        'is_composite_item' => $composite_product,
+                        'is_bundle_item'    => $bundled_product_item,
+                        'is_composite_item' => $composite_product_item,
                     );
                     $fragments['li[data-key="' . $cart_item_key . '"] .xt_woofc-price'] = $this->core->get_template( 'parts/cart/list/product/price', $vars, true );
                     $fragments['li[data-key="' . $cart_item_key . '"] .xt_woofc-quantity'] = $this->core->get_template( 'parts/cart/list/product/quantity', $vars, true );
@@ -349,11 +349,11 @@ class XT_Woo_Floating_Cart_Ajax
     
     public function cart_item_restored( $cart_item_key, $cart )
     {
-        $bundled_product = function_exists( 'wc_pb_is_bundled_cart_item' );
+        $restored_item = $cart->cart_contents[$cart_item_key];
+        $bundled_product_item = xt_woofc_is_bundled_item( $restored_item );
         
-        if ( !$bundled_product ) {
+        if ( !$bundled_product_item ) {
             $position = WC()->session->get( 'xt_woofc_removed_position' );
-            $restored_item = $cart->cart_contents[$cart_item_key];
             array_splice(
                 $cart->cart_contents,
                 $position,

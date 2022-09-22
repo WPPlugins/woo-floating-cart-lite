@@ -274,7 +274,7 @@ function xtfw_wp_select2( $field = array() ) {
         <?php echo ! empty( $args['data-action'] ) ? 'data-action="' . esc_attr( $args['data-action'] ) . '"' : ''; ?>
         <?php echo ! empty( $args['data-multiple'] ) ? 'multiple="multiple"' : ''; ?>
         style="<?php echo esc_attr( $args['style'] ); ?>"
-        <?php yith_plugin_fw_html_attributes_to_string( $custom_attributes, true ); ?>
+        <?php xtfw_implode_html_attributes( $custom_attributes, true ); ?>
     >
         <?php if ( ! empty( $args['value'] ) ) : ?>
             <?php
