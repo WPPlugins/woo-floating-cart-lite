@@ -442,7 +442,7 @@ if ( ! class_exists( 'XT_Framework_Notices' ) ) {
 
             if (!is_admin() && $this->frontend) {
 
-                $rendered = array();
+                self::$frontend_rendered = array();
 
                 $classes = implode(" ", array_merge(array("xt-framework-notices"), $classes));
 

@@ -263,10 +263,10 @@ if(!class_exists('XT_Framework_Customizer')) {
 		    $default_breakpoints = array(
 			    'small_mobile' => array(
 				    'min' => null,
-				    'max' => 300,
+				    'max' => 350,
 			    ),
 			    'mobile' => array(
-			        'min' => 301,
+			        'min' => 351,
                     'max' => 480, // Should be minimum 480
                 ),
 			    'tablet' => array(

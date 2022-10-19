@@ -30,35 +30,36 @@ if ( ! defined( 'ABSPATH' ) ) {
 $quantityFormEnabled = xt_woofc_option_bool( 'cart_product_qty_enabled', true );
 $quantityFormTemplate = xt_woofc_option( 'cart_product_qty_template', ['input', 'minus', 'plus'] );
 
-if($quantityFormEnabled && !empty($quantityFormTemplate) && !$is_bundle_item) {
+if($quantityFormEnabled && !empty($quantityFormTemplate)) {
 
     $args = array(
-        'input_name'   => "cart[{$cart_item_key}][qty]",
-        'input_value'  => $cart_item['quantity'],
-        'input_width'  => (25 * ( xt_woofc_digits_count( intval( $cart_item['quantity'] ) ) / 2 ) . 'px'),
-        'min_value'    => $product->get_min_purchase_quantity(),
-        'max_value'    => $product->get_max_purchase_quantity(),
+        'input_name' => "cart[{$cart_item_key}][qty]",
+        'input_value' => $cart_item['quantity'],
+        'input_width' => (25 * (xt_woofc_digits_count(intval($cart_item['quantity'])) / 2) . 'px'),
+        'min_value' => $product->get_min_purchase_quantity(),
+        'max_value' => $product->get_max_purchase_quantity(),
         'product_name' => $product->get_name(),
     );
 
-    $product_quantity = xt_woofc_quantity_input($args, $product, $cart_item_key, $cart_item);
-    $is_hidden = empty($product_quantity) || strpos($product_quantity, 'type="hidden"') !== false || is_numeric($product_quantity);
-    $product_quantity = is_numeric($product_quantity) ? 'x '.$product_quantity : $product_quantity;
+    $product_quantity = $is_bundle_item ? $cart_item['quantity'] : xt_woofc_quantity_input($args, $product, $cart_item_key, $cart_item);
+    $read_only = is_numeric($product_quantity);
+    $is_hidden = empty($product_quantity) || strpos($product_quantity, 'type="hidden"') !== false || $read_only;
+    $product_quantity = $read_only ? 'x ' . $product_quantity : $product_quantity;
 
     $parts = array();
     $output = '';
 
-    if(!$is_hidden) {
-        $parts['input'] = '<span class="xt_woofc-quantity-col xt_woofc-quantity-col-input">'.$product_quantity.'</span>';
+    if (!$is_hidden) {
+        $parts['input'] = '<span class="xt_woofc-quantity-col xt_woofc-quantity-col-input">' . $product_quantity . '</span>';
         $parts['minus'] = '<span class="xt_woofc-quantity-col xt_woofc-quantity-col-minus xt_woofc-quantity-button"><i class="xt_woofcicon-flat-minus"></i></span>';
         $parts['plus'] = '<span class="xt_woofc-quantity-col xt_woofc-quantity-col-plus xt_woofc-quantity-button"><i class="xt_woofcicon-flat-plus"></i></span>';
-    }else{
-        $parts['input'] = '<span class="xt_woofc-quantity-col xt_woofc-quantity-col-input xt_woofc-quantity-hidden">'.$product_quantity.'</span>';
+    } else {
+        $parts['input'] = '<span class="xt_woofc-quantity-col xt_woofc-quantity-col-input xt_woofc-quantity-hidden">' . $product_quantity . '</span>';
     }
 
-    foreach ( $quantityFormTemplate as $part_id ) {
+    foreach ($quantityFormTemplate as $part_id) {
 
-        if(isset($parts[ $part_id ])) {
+        if (isset($parts[$part_id])) {
             $output .= $parts[$part_id];
         }
     }

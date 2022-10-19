@@ -21,7 +21,7 @@ if ( ! class_exists( 'XT_Framework_Transient' ) ) {
             $this->prefix = $prefix.'_';
 		}
 
-        public function set($key, $val, $expiration = YEAR_IN_SECONDS) {
+        public function set($key, $val, $expiration = MONTH_IN_SECONDS) {
 
             return set_transient( $this->prefix.$key, $val, $expiration );
         }

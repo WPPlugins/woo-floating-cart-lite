@@ -7,7 +7,7 @@ Author URI: https://www.xplodedthemes.com
 Tags: woocommerce cart, side cart, fly to cart, fly cart, woocommerce side cart, mini cart, floating cart, cart, ajax cart, ajax add to cart, related products, upsell, cross-sell
 Requires at least: 4.6
 Tested up to: 6.0.1
-Stable tag: 2.6.8
+Stable tag: 2.6.9
 Requires PHP: 5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -30,9 +30,11 @@ Your site will look more attractive, a cart icon with item count will always be 
 
 **Video Overview**
 
-[youtube https://www.youtube.com/watch?v=_1cRp4E7iEQ]
+[youtube https://www.youtube.com/watch?v=kDYMfqPkuCU]
 
-<a target="_blank" href="https://www.youtube.com/watch?v=_1cRp4E7iEQ">https://www.youtube.com/watch?v=_1cRp4E7iEQ</a>
+**Video Demo**
+
+[youtube https://www.youtube.com/watch?v=_1cRp4E7iEQ]
 
 **Demo**
 
@@ -103,6 +105,15 @@ Installing "Floating Cart for WooCommerce" can be done by following these steps:
 3. Activate the plugin through the 'Plugins' menu in WordPress
 
 == Changelog ==
+
+#### V.2.6.9 - 17.10.2022
+- **fix**: Fixed shipping bar amount left calculation in cases where prices are shown including taxes and a coupon is set.
+- **new**: Added **Amount Left Display** option for the shipping bar. By default, the amount left will be displayed Including or Excluding taxes based on the native WooCommerce option: **"Display prices during cart and checkout."** You can however choose to override it with this option. **https://d.pr/i/g6PSvB**
+- **support**: Make the plugin work with **Disable Cart Fragments** plugin **https://github.com/littlebizzy/disable-cart-fragments**
+- **enhance**: Better look on small screens, 350px width and less
+- **fix**: Show quantity on bundled items without allowing update.
+- **fix**: Minor fixes
+- **update**: XT Framework update
 
 #### V.2.6.8 - 03.08.2022
 - **new**: Added a return to shop button when the cart is empty.

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "Project-Id-Version: XT Floating Cart for WooCommerce\n"
-"POT-Creation-Date: 2022-08-03 15:34-0400\n"
+"POT-Creation-Date: 2022-10-13 14:36-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -272,7 +272,7 @@ msgstr ""
 #: admin/customizer/fields/extras.php:19 admin/customizer/fields/header.php:141
 #: admin/customizer/fields/header.php:210
 #: admin/customizer/fields/header.php:302
-#: admin/customizer/fields/header.php:488 admin/customizer/fields/notices.php:9
+#: admin/customizer/fields/header.php:518 admin/customizer/fields/notices.php:9
 #: admin/customizer/fields/sp.php:10 admin/customizer/fields/sp.php:22
 msgid "Enable"
 msgstr ""
@@ -281,7 +281,7 @@ msgstr ""
 #: admin/customizer/fields/extras.php:18 admin/customizer/fields/header.php:142
 #: admin/customizer/fields/header.php:211
 #: admin/customizer/fields/header.php:303
-#: admin/customizer/fields/header.php:489
+#: admin/customizer/fields/header.php:519
 #: admin/customizer/fields/notices.php:10 admin/customizer/fields/sp.php:11
 #: admin/customizer/fields/sp.php:23
 msgid "Disable"
@@ -370,7 +370,7 @@ msgstr ""
 #: admin/customizer/fields/shortcode.php:331 admin/customizer/fields/sp.php:243
 #: admin/customizer/fields/totals.php:17 admin/customizer/fields/totals.php:71
 #: admin/customizer/fields/trigger.php:34
-#: admin/customizer/fields/visibility.php:90 public/class-public-pro.php:389
+#: admin/customizer/fields/visibility.php:90 public/class-public-pro.php:396
 msgid "No"
 msgstr ""
 
@@ -399,7 +399,7 @@ msgstr ""
 #: admin/customizer/fields/shortcode.php:332 admin/customizer/fields/sp.php:244
 #: admin/customizer/fields/totals.php:18 admin/customizer/fields/totals.php:72
 #: admin/customizer/fields/trigger.php:35
-#: admin/customizer/fields/visibility.php:91 public/class-public-pro.php:389
+#: admin/customizer/fields/visibility.php:91 public/class-public-pro.php:396
 msgid "Yes"
 msgstr ""
 
@@ -696,66 +696,82 @@ msgid "Shipping Bar Enabled"
 msgstr ""
 
 #: admin/customizer/fields/header.php:311
+msgid "Amount Left Display"
+msgstr ""
+
+#: admin/customizer/fields/header.php:315
+msgid "Based on WooCommerce Settings"
+msgstr ""
+
+#: admin/customizer/fields/header.php:316
+msgid "Excluding Tax"
+msgstr ""
+
+#: admin/customizer/fields/header.php:317
+msgid "Including Tax"
+msgstr ""
+
+#: admin/customizer/fields/header.php:341
 msgid "Free Shipping Text"
 msgstr ""
 
-#: admin/customizer/fields/header.php:329 public/class-public-pro.php:504
+#: admin/customizer/fields/header.php:359 public/class-public-pro.php:511
 msgid "Congrats! You get free shipping."
 msgstr ""
 
-#: admin/customizer/fields/header.php:335
+#: admin/customizer/fields/header.php:365
 msgid "Amount Left for Free Shipping Text"
 msgstr ""
 
-#: admin/customizer/fields/header.php:336
+#: admin/customizer/fields/header.php:366
 #, php-format
 msgid ""
 "Make sure sure to keep the \"%s\" variable within the text. It will be "
 "replaced by the remaining amount."
 msgstr ""
 
-#: admin/customizer/fields/header.php:354 public/class-public-pro.php:506
+#: admin/customizer/fields/header.php:384 public/class-public-pro.php:513
 #, php-format
 msgid "You're %s away from free shipping."
 msgstr ""
 
-#: admin/customizer/fields/header.php:360
+#: admin/customizer/fields/header.php:390
 msgid "Shipping Bar Bg Color"
 msgstr ""
 
-#: admin/customizer/fields/header.php:383
+#: admin/customizer/fields/header.php:413
 msgid "Shipping Bar Text Color"
 msgstr ""
 
-#: admin/customizer/fields/header.php:406
+#: admin/customizer/fields/header.php:436
 msgid "Shipping Bar Progress Inactive Color"
 msgstr ""
 
-#: admin/customizer/fields/header.php:429
+#: admin/customizer/fields/header.php:459
 msgid "Shipping Bar Progress Active Color"
 msgstr ""
 
-#: admin/customizer/fields/header.php:452
+#: admin/customizer/fields/header.php:482
 msgid "Shipping Bar Progress Completed Color"
 msgstr ""
 
-#: admin/customizer/fields/header.php:478
+#: admin/customizer/fields/header.php:508
 msgid "Header Message"
 msgstr ""
 
-#: admin/customizer/fields/header.php:485
+#: admin/customizer/fields/header.php:515
 msgid "Cart Header Message Enabled"
 msgstr ""
 
-#: admin/customizer/fields/header.php:497
+#: admin/customizer/fields/header.php:527
 msgid "Cart Header Message"
 msgstr ""
 
-#: admin/customizer/fields/header.php:521
+#: admin/customizer/fields/header.php:551
 msgid "Cart Header Message Bg Color"
 msgstr ""
 
-#: admin/customizer/fields/header.php:544
+#: admin/customizer/fields/header.php:574
 msgid "Cart Header Message Text Color"
 msgstr ""
 
@@ -1696,11 +1712,11 @@ msgstr ""
 msgid "Shipping info updated"
 msgstr ""
 
-#: public/class-ajax.php:472
+#: public/class-ajax.php:473
 msgid "Item added to cart."
 msgstr ""
 
-#: public/class-checkout.php:77 public/class-public-pro.php:388
+#: public/class-checkout.php:77 public/class-public-pro.php:395
 msgid "Back to cart"
 msgstr ""
 
@@ -1737,24 +1753,24 @@ msgstr[1] ""
 msgid "Cart"
 msgstr ""
 
-#: public/class-public-pro.php:266 public/class-public-pro.php:267
+#: public/class-public-pro.php:273 public/class-public-pro.php:274
 msgid "Total savings"
 msgstr ""
 
-#: public/class-public-pro.php:387
+#: public/class-public-pro.php:394
 msgid "Coupons"
 msgstr ""
 
-#: public/class-public-pro.php:389
+#: public/class-public-pro.php:396
 #, php-format
 msgid "Want to clear the cart? %s"
 msgstr ""
 
-#: public/class-public-pro.php:402
+#: public/class-public-pro.php:409
 msgid "OR"
 msgstr ""
 
-#: public/class-public-pro.php:656
+#: public/class-public-pro.php:689
 msgid "Products you may like"
 msgstr ""
 

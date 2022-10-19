@@ -281,6 +281,10 @@
                 return true;
             }
 
+            if(!XT_ATC.ajaxAddToCart && !isSingleProductPage(trigger)) {
+                return true;
+            }
+
             if(!XT_ATC.ajaxSinglePageAddToCart && isSingleProductPage(trigger)) {
                 return true;
             }
@@ -584,7 +588,9 @@
         function maybeInProductList(trigger) {
 
             var maybeProductListContainer = trigger.closest('.products');
-            return maybeProductListContainer.length > 0;
+            var maybeVariableProductOnArchivePage = trigger.closest('.xt_woovs-archives-product');
+
+            return maybeProductListContainer.length > 0 || maybeVariableProductOnArchivePage.length > 0;
         }
 
         function isSingleProductPage(trigger) {

@@ -143,13 +143,12 @@ if ( ! class_exists( 'XT_Module_Add_To_Cart' ) ) {
 
             $deps = array(
                 'jquery',
-                'wc-cart-fragments',
                 'xt-jquery-ajaxqueue',
                 'xt-observers-polyfill'
             );
 
 
-            if(get_site_option('woocommerce_enable_ajax_add_to_cart') === 'yes' || $this->customizer()->get_option_bool('single_ajax_add_to_cart', true)) {
+            if(get_site_option('woocommerce_enable_ajax_add_to_cart') === 'yes') {
                 $deps[] = 'wc-add-to-cart';
             }
 

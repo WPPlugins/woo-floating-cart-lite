@@ -64,6 +64,9 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
             add_action('network_install_plugins_'.$this->tab,  array( $this, 'browse_plugins') );
             add_filter('plugins_api_result', array( $this, 'plugin_results' ), 1, 3 );
 
+            foreach(XT_Framework::instances() as $instance) {
+                add_action($instance->plugin_prefix('migration_complete'), array($this, 'flush_transients'), 10, 1);
+            }
         }
 
         public function is_plugin_install_page() {
@@ -479,6 +482,11 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
             }
 
             return $plugin;
+        }
+
+        public function flush_transients($instance) {
+
+            $instance->transient()->delete('get_total_plugins');
         }
 
         /**

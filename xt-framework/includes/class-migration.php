@@ -122,7 +122,7 @@ if ( ! class_exists( 'XT_Framework_Migration' ) ) {
 
             $this->set_changelog_viewed(false);
 
-			do_action( $this->core->plugin_prefix( 'migration_complete' ) );
+			do_action( $this->core->plugin_prefix( 'migration_complete' ), $this->core );
 		}
 
         function has_unviewed_changelog() {
