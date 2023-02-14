@@ -499,6 +499,14 @@ if ( ! class_exists( 'XT_Framework_System_Status' ) ) {
                                 <strong><?php echo esc_html($this->core->framework_version()); ?></strong>
                             </td>
                         </tr>
+                        <tr>
+                            <th>
+                                <?php esc_html_e( 'Freemius SDK Active Version', 'xt-framework' ); ?>
+                            </th>
+                            <td class="requirement-value success">
+                                <strong><?php echo esc_html($this->core->access_manager()->get_sdk_version()); ?></strong>
+                            </td>
+                        </tr>
                     </table>
 
                     <h3><?php echo esc_html__( 'Active XT Plugins', 'xt-framework' ); ?><?php echo (is_network_admin() ? ' <span class="xtfw-heading-badge">'.esc_html__('Network Activated').'</span>' : ''); ?></h3>

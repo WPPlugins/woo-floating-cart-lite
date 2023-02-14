@@ -192,7 +192,6 @@
 
 	.form-table {
 
-		max-width: 790px;
 		font-family: Verdana,Arial,sans-serif;
 		margin-top: 0;
 
@@ -225,7 +224,12 @@
 		}
 
 		th {
-			width: 40%;
+			width:40%;
+
+			&.fullwidth {
+				width:100%;
+				padding:0;
+			}
 
 			label {
 				position: relative;
@@ -541,7 +545,7 @@
 
 			.xtfw-settings-image{
 				display:block;
-				max-width: 1065px;
+				max-width: 1000px;
 			}
 			.xtfw-settings-image-mobile{
 				display:none;
@@ -589,7 +593,7 @@
 		position: relative;
 
 		&.processing{
-			color: transparent;
+			color: transparent!important;
 		}
 	}
 

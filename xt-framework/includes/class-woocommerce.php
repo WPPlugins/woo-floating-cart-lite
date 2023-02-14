@@ -57,5 +57,33 @@ if ( ! class_exists( 'XT_Framework_Woocommerce' ) ) {
             ');
         }
 
+
+        // @email - Email address of the receiver
+        // @subject - Subject of the email
+        // @heading - Heading to place inside the woocommerce template
+        // @message - Body content (can be HTML)
+        public static function send_email($email, $subject, $heading, $message) {
+
+            if(!function_exists('WC')) {
+                return new WP_Error( '422', __( "WooCommerce is not installed", "xt-framework" ) );
+            }
+
+            // Get woocommerce mailer from instance
+            $mailer = WC()->mailer();
+
+            // Wrap message using woocommerce html email template
+            $wrapped_message = $mailer->wrap_message($heading, $message);
+
+            // Create new WC_Email instance
+            $wc_email = new WC_Email;
+
+            // Style the wrapped message with woocommerce inline styles
+            $html_message = $wc_email->style_inline($wrapped_message);
+
+            // Send the email using wordpress mail function
+            return $mailer->send( $email, $subject, $html_message, array('Content-Type: text/html; charset=UTF-8') );
+
+        }
+
     }
 }

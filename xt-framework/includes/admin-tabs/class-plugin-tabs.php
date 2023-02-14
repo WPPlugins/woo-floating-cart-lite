@@ -281,7 +281,7 @@ if ( !class_exists( 'XT_Framework_Plugin_Tabs' ) ) {
                             continue;
                         }
                         $title = $module->menu_name();
-                        $parent_slug = ( $module->show_in_menu() ? $this->core->framework_slug() : null );
+                        $parent_slug = ( $module->show_in_menu() ? $this->core->framework_slug() : '' );
                         add_submenu_page(
                             $parent_slug,
                             $title,
@@ -336,7 +336,7 @@ if ( !class_exists( 'XT_Framework_Plugin_Tabs' ) ) {
                 $redirect = ( !empty($tab['external']) ? $tab['external'] : '' );
                 $redirect = ( !empty($tab['redirect']) ? $tab['redirect'] : $redirect );
                 $show_menu = !empty($tab['show_menu']);
-                $parent_menu = ( $show_menu && $this->core->plugin()->top_menu ? $this->core->plugin_slug() : null );
+                $parent_menu = ( $show_menu && $this->core->plugin()->top_menu ? $this->core->plugin_slug() : '' );
                 
                 if ( $this->is_default_tab( $id ) ) {
                     $this->page_hooks[$id] = add_submenu_page(

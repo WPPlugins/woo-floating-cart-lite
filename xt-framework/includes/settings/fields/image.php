@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 if ( ! empty( $field['image'] ) ) {
 ?>
     <tr>
-        <th scope="row" colspan="2">
+        <th class="fullwidth" scope="row" colspan="2">
 
 			<?php if(!empty($field['link'])): ?>
             <a href="<?php echo esc_url($field['link']);?>">

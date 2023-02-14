@@ -186,7 +186,6 @@ class XT_Woo_Floating_Cart_Ajax
         
         if ( !empty($cart_item_key) ) {
             $cart_item = xt_woofc_get_cart_item( $cart_item_key );
-            $_product = xt_woofc_item_product( $cart_item, $cart_item_key );
             $cart_item_qty = intval( $_POST['cart_item_qty'] );
             // Update cart validation
             $passed_validation = apply_filters(
@@ -196,8 +195,9 @@ class XT_Woo_Floating_Cart_Ajax
                 $cart_item,
                 $cart_item_qty
             );
+            $_product = xt_woofc_item_product( $cart_item, $cart_item_key );
             // is_sold_individually
-            if ( $_product->is_sold_individually() && $cart_item_qty > 1 ) {
+            if ( !empty($_product) && $_product->is_sold_individually() && $cart_item_qty > 1 ) {
                 $passed_validation = false;
             }
             if ( $passed_validation ) {

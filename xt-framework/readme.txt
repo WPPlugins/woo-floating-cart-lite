@@ -16,6 +16,25 @@ It takes care of basic plugin hooks, admin tabs, customizer fields, plugin setti
 
 == Changelog ==
 
+#### V.2.1.8 - 30.01.2023
+- **support**: Add To Cart module | Better theme support
+
+#### V.2.1.7 - 17.01.2023
+- **fix**: Minor CSS fix
+
+#### V.2.1.6 - 23.12.2022
+- **new**: Fixed issue with base plugin hooks (activate, deactivate, uninstall) not being fired.
+
+#### V.2.1.5 - 22.12.2022
+- **new**: Added new send mail function wrapped from WooCommerce mailer.
+- **fix**: Fix total XT plugins count badge
+- **fix**: Minor fixes
+- **update**: Freemius SDK update
+- **support**: Better PHP 8 Support
+
+#### V.2.1.4 - 24.11.2022
+- **update**: Freemius SDK update
+
 #### V.2.1.3 - 17.10.2022
 - **support**: Added support for **Disable Cart Fragments** plugin **https://github.com/littlebizzy/disable-cart-fragments**
 - **new**: Flush cache after plugin update

@@ -5,7 +5,7 @@
 
     $(function() {
 
-        var supportStorage = ( 'sessionStorage' in window && window.sessionStorage !== null );
+        // var supportStorage = ( 'sessionStorage' in window && window.sessionStorage !== null );
         var startButtonLoaderTimeout;
         var stopButtonLoaderTimeout;
         var singleAddedParams;
@@ -565,9 +565,9 @@
             // Trigger event so themes can refresh other areas.
             $(document.body).trigger('added_to_cart', [fragments, cart_hash, trigger]);
 
-            if(supportStorage) {
-                sessionStorage.removeItem('wc_cart_created');
-            }
+            // if(supportStorage) {
+            //     sessionStorage.removeItem('wc_cart_created');
+            // }
 
             maybeScrollToNotice(trigger);
         }

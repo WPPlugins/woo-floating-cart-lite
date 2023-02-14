@@ -137,7 +137,7 @@ if(!class_exists('XT_Framework_Framework_Tabs')) {
                 $redirect  = ! empty( $tab['redirect'] ) ? $tab['redirect'] : $redirect;
                 $show_menu = ! empty( $tab['show_menu'] );
 
-                $parent_menu = $show_menu ? $this->core->framework_slug() : null;
+                $parent_menu = $show_menu ? $this->core->framework_slug() : '';
 
                 $this->page_hooks[ $id ] = add_submenu_page( $parent_menu, $title, $title, $this->capability, $this->core->framework_slug( $id ), function () use ( $id, $redirect ) {
                     if ( ! $redirect ) {

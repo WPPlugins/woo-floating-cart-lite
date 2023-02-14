@@ -2,7 +2,8 @@
 	display:none;
 }
 
-#wpbody-content .fs-notice {
+.fs-notice[class*=fs-slug-woo-floating-cart],
+.fs-notice[class*=fs-slug-xt-] {
 
 	font-size: 13px;
 	box-sizing: border-box;
@@ -55,16 +56,8 @@
 	}
 }
 
-
-
-#fs_connect {
-	margin: 50px auto!important;
-	border-radius: 5px;
-	overflow: hidden;
-}
-
 /* Account */
-.fs-section {
+.xtfw-admin-tabs-page .fs-section {
 	#fs_account {
 
 		@media screen and (max-width: 668px) {
@@ -86,7 +79,7 @@
 			max-width: inherit;
 			background: transparent;
 			box-shadow: none;
-
+			position: relative;
 			th,
 			td{
 				width:initial!important;

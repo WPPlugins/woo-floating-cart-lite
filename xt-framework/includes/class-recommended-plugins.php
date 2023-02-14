@@ -186,11 +186,10 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
 
         public function get_badges() {
 
-            $total = $this->core->transient()->result('get_total_plugins', function() {
+            $total = $this->core->transient()->result('total_plugins', function() {
 
-                $table = $this->get_plugins_table();
-                $items = !empty($table) ? $table->items : array();
-                return !empty($items) && is_array($items) ? count($items) : 0;
+                $data = $this->get_plugins();
+                return !empty($data) ? $data->info['results'] : 0;
 
             }, WEEK_IN_SECONDS);
 
@@ -217,6 +216,8 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
         public function get_plugins() {
 
             return $this->core->cache()->result('get_plugins', function() {
+
+                require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
 
                 $result = plugins_api('query_plugins', array(
                     'page'     => $this->get_pagenum(),
@@ -486,7 +487,7 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
 
         public function flush_transients($instance) {
 
-            $instance->transient()->delete('get_total_plugins');
+            $instance->transient()->delete('total_plugins');
         }
 
         /**

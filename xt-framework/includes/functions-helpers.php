@@ -111,12 +111,14 @@ function xtfw_changelog_html($readme_file) {
 				array(
 					'/\<strong\>(.+?)\<\/strong>\:(.+?)\n/i',
 					'/\<p\>/',
-					'/\<\/p\>/'
+					'/\<\/p\>/',
+                    '/\<a/',
 				),
 				array(
 					'<span class="update-type $1">$1</span><span class="update-txt">$2</span>',
 					'',
-					''
+					'',
+                    '<a target="_blank"',
 				),
 				$changelog
 			);

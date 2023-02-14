@@ -327,6 +327,7 @@ abstract class XT_Framework
             $this->plugin = new XT_Framework_Plugin( $params );
             // Register the plugin globally
             self::register_instance( $this->plugin->slug, $this );
+            $this->init_base_hooks();
         }
     
     }
@@ -414,7 +415,6 @@ abstract class XT_Framework
         $this->init_transient();
         $this->init_plugin_frontend_notices();
         $this->init_access_manager();
-        $this->init_base_hooks();
         $this->init_plugin_locale();
         $this->require_functions();
         $this->require_classes();
