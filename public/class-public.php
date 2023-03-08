@@ -167,8 +167,7 @@ class XT_Woo_Floating_Cart_Public
             array(
                 'jquery',
                 'xt-jquery-touch',
-                'xt-jquery-ajaxqueue',
-                'xt-observers-polyfill'
+                'xt-jquery-ajaxqueue'
             ),
             $this->core->plugin_version(),
             true

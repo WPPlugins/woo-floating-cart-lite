@@ -16,6 +16,10 @@ It takes care of basic plugin hooks, admin tabs, customizer fields, plugin setti
 
 == Changelog ==
 
+#### V.2.1.9 - 08.03.2023
+- **support**: Removed xt-observers-polyfill script, since the plugin does not support old browsers anymore.
+- **update**: Freemius SDK update
+
 #### V.2.1.8 - 30.01.2023
 - **support**: Add To Cart module | Better theme support
 

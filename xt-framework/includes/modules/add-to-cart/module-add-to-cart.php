@@ -143,8 +143,7 @@ if ( ! class_exists( 'XT_Module_Add_To_Cart' ) ) {
 
             $deps = array(
                 'jquery',
-                'xt-jquery-ajaxqueue',
-                'xt-observers-polyfill'
+                'xt-jquery-ajaxqueue'
             );
 
 

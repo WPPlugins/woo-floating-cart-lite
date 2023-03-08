@@ -492,12 +492,6 @@ abstract class XT_Framework
         );
         // Register common scripts for on demand plugin use
         wp_register_script(
-            'xt-observers-polyfill',
-            'https://polyfill.io/v3/polyfill.min.js?features=ResizeObserver%2CMutationObserver',
-            array(),
-            XTFW_VERSION
-        );
-        wp_register_script(
             'xt-jquery-ajaxqueue',
             xtfw_dir_url( XTFW_DIR_ASSETS ) . '/js/jquery.ajaxqueue-min.js',
             array( 'jquery' ),
