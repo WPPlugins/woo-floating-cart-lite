@@ -20,6 +20,7 @@ function xt_woofc_class()
     $counter_tablet_position = xt_woofc_option( 'counter_position_tablet', 'top-left' );
     $counter_mobile_position = xt_woofc_option( 'counter_position_mobile', 'top-left' );
     $visibility = xt_woofc_option( 'visibility', 'show-on-all' );
+    $keep_visible_on_empty = xt_woofc_option_bool( 'visible_on_empty', false );
     if ( $override_woo_notices ) {
         $classes[] = 'xt_woofc-override-woo-notices';
     }
@@ -61,6 +62,9 @@ function xt_woofc_class()
     }
     if ( WC()->cart && WC()->cart->is_empty() ) {
         $classes[] = 'xt_woofc-empty';
+    }
+    if ( $keep_visible_on_empty ) {
+        $classes[] = 'xt_woofc-force-visible';
     }
     $classes = apply_filters( 'xt_woofc_container_class', $classes );
     return implode( ' ', $classes );

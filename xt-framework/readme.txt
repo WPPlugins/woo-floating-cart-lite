@@ -16,6 +16,9 @@ It takes care of basic plugin hooks, admin tabs, customizer fields, plugin setti
 
 == Changelog ==
 
+#### V.2.2.0 - 18.04.2023
+- **update**: Freemius SDK update v2.5.6
+
 #### V.2.1.9 - 08.03.2023
 - **support**: Removed xt-observers-polyfill script, since the plugin does not support old browsers anymore.
 - **update**: Freemius SDK update
