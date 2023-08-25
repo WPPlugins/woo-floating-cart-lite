@@ -53,6 +53,7 @@ if ( !defined( 'ABSPATH' ) ) {
  *      ),
  *      ...
  *   ),
+ *   'wc_hpos'      => false // true by default, only applies if plugin depends on WooCommerce
  *   'top_menu'     => false
  *   'file'         => __FILE__
  * );
@@ -345,6 +346,9 @@ abstract class XT_Framework
         $this->init_dependencies_check();
         
         if ( $this->plugin_dependencies()->passed() ) {
+            if ( $this->plugin_dependencies()->depends_on( 'WooCommerce' ) ) {
+                add_action( 'before_woocommerce_init', array( $this, 'wc_declare_compatibility' ) );
+            }
             $this->load_framework();
             $this->load_plugin();
         }
@@ -2223,6 +2227,21 @@ abstract class XT_Framework
         }
         
         return $url;
+    }
+    
+    /**
+     * wc_declare_compatibility.
+     *
+     * @version 1.3.0
+     * @since   1.3.0
+     *
+     * @see     https://github.com/woocommerce/woocommerce/wiki/High-Performance-Order-Storage-Upgrade-Recipe-Book#declaring-extension-incompatibility
+     */
+    function wc_declare_compatibility()
+    {
+        if ( class_exists( '\\Automattic\\WooCommerce\\Utilities\\FeaturesUtil' ) ) {
+            \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', $this->plugin_file(), $this->plugin()->wc_hpos() );
+        }
     }
     
     /**

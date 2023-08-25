@@ -16,6 +16,9 @@ It takes care of basic plugin hooks, admin tabs, customizer fields, plugin setti
 
 == Changelog ==
 
+#### V.2.4.0 - 25.08.2023
+- **update**: Added WooCommerce HPOS Support
+
 #### V.2.3.0 - 24.07.2023
 - **update**: Freemius SDK update v2.5.10
 

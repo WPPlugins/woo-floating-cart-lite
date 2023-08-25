@@ -20,6 +20,7 @@ if ( ! class_exists( 'XT_Framework_Plugin' ) ) {
 		public $market_product;
 		public $dependencies = array();
 		public $conflicts = array();
+        public $wc_hpos = true;
 		public $top_menu = false;
         public $premium_only = false;
         public $trial_days = 14;
@@ -96,6 +97,10 @@ if ( ! class_exists( 'XT_Framework_Plugin' ) ) {
 		public function conflicts() {
 			return $this->conflicts;
 		}
+
+        public function wc_hpos() {
+            return $this->wc_hpos;
+        }
 
 		public function top_menu() {
 			return $this->top_menu;
