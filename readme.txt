@@ -7,7 +7,7 @@ Author URI: https://www.xplodedthemes.com
 Tags: woocommerce cart, side cart, fly to cart, fly cart, woocommerce side cart, mini cart, floating cart, cart, ajax cart, ajax add to cart, related products, upsell, cross-sell
 Requires at least: 4.6
 Tested up to: 6.5
-Stable tag: 2.7.8
+Stable tag: 2.7.9
 Requires PHP: 5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -106,7 +106,7 @@ Installing "Floating Cart for WooCommerce" can be done by following these steps:
 
 == Changelog ==
 
-#### V.2.7.8 - 16.04.2024
+#### V.2.7.9 - 16.04.2024
 - **update**: Freemius SDK update v2.7.0
 - **fix**: Fix issue with the fly to cart animation image being the wrong one on some themes.
 - **fix**: Minor CSS fixes

@@ -408,7 +408,7 @@ if ( ! class_exists( 'XT_Framework_Recommended_Plugins' ) ) {
                     return false;
                 }
 
-                if($this->is_plugin_install_page_xt_tabs() && $this->is_plugin_active($plugin['slug'])) {
+                if(strpos($plugin['author'], $this->author) && $this->is_plugin_install_page_xt_tabs() && $this->is_plugin_active($plugin['slug'])) {
                     return false;
                 }
 
