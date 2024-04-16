@@ -15,10 +15,10 @@ $fields[] = array(
     'priority'  => 10,
     'default'   => '',
     'transport' => 'auto',
-    'output'    => array( array(
-    'element'  => ':root',
-    'property' => '--xt-woofc-header-bg-color',
-) ),
+    'output'    => array(array(
+        'element'  => ':root',
+        'property' => '--xt-woofc-header-bg-color',
+    )),
 );
 $fields[] = array(
     'id'        => 'cart_header_bottom_border_color',
@@ -28,10 +28,10 @@ $fields[] = array(
     'priority'  => 10,
     'default'   => '',
     'transport' => 'auto',
-    'output'    => array( array(
-    'element'  => ':root',
-    'property' => '--xt-woofc-header-border-color',
-) ),
+    'output'    => array(array(
+        'element'  => ':root',
+        'property' => '--xt-woofc-header-border-color',
+    )),
 );
 $fields[] = array(
     'id'        => 'cart_header_title_color',
@@ -41,10 +41,10 @@ $fields[] = array(
     'priority'  => 10,
     'default'   => '',
     'transport' => 'auto',
-    'output'    => array( array(
-    'element'  => ':root',
-    'property' => '--xt-woofc-header-title-color',
-) ),
+    'output'    => array(array(
+        'element'  => ':root',
+        'property' => '--xt-woofc-header-title-color',
+    )),
 );
 $fields[] = array(
     'id'        => 'cart_header_color',
@@ -54,10 +54,10 @@ $fields[] = array(
     'priority'  => 10,
     'default'   => '',
     'transport' => 'auto',
-    'output'    => array( array(
-    'element'  => ':root',
-    'property' => '--xt-woofc-header-color',
-) ),
+    'output'    => array(array(
+        'element'  => ':root',
+        'property' => '--xt-woofc-header-color',
+    )),
 );
 $fields[] = array(
     'id'        => 'cart_header_link_color',
@@ -67,10 +67,10 @@ $fields[] = array(
     'priority'  => 10,
     'default'   => '',
     'transport' => 'auto',
-    'output'    => array( array(
-    'element'  => ':root',
-    'property' => '--xt-woofc-header-link-color',
-) ),
+    'output'    => array(array(
+        'element'  => ':root',
+        'property' => '--xt-woofc-header-link-color',
+    )),
 );
 $fields[] = array(
     'id'        => 'cart_header_link_hover_color',
@@ -80,10 +80,10 @@ $fields[] = array(
     'priority'  => 10,
     'default'   => '',
     'transport' => 'auto',
-    'output'    => array( array(
-    'element'  => ':root',
-    'property' => '--xt-woofc-header-link-hover-color',
-) ),
+    'output'    => array(array(
+        'element'  => ':root',
+        'property' => '--xt-woofc-header-link-hover-color',
+    )),
 );
 $fields[] = array(
     'id'        => 'cart_header_error_color',
@@ -93,18 +93,18 @@ $fields[] = array(
     'priority'  => 10,
     'default'   => '',
     'transport' => 'auto',
-    'output'    => array( array(
-    'element'  => ':root',
-    'property' => '--xt-woofc-header-error-color',
-) ),
+    'output'    => array(array(
+        'element'  => ':root',
+        'property' => '--xt-woofc-header-error-color',
+    )),
 );
 $fields[] = array(
     'id'      => 'header_features',
     'section' => 'header',
     'type'    => 'xt-premium',
     'default' => array(
-    'type'  => 'image',
-    'value' => $this->core->plugin_url() . 'admin/customizer/assets/images/header.png',
-    'link'  => $this->core->plugin_upgrade_url(),
-),
+        'type'  => 'image',
+        'value' => $this->core->plugin_url() . 'admin/customizer/assets/images/header.png',
+        'link'  => $this->core->plugin_upgrade_url(),
+    ),
 );

@@ -12,8 +12,7 @@ if ( !class_exists( 'XT_Framework_Admin_Messages' ) ) {
      * @subpackage XT_Framework/includes
      * @author     XplodedThemes
      */
-    class XT_Framework_Admin_Messages
-    {
+    class XT_Framework_Admin_Messages {
         /**
          * Core class reference.
          *
@@ -21,81 +20,79 @@ if ( !class_exists( 'XT_Framework_Admin_Messages' ) ) {
          * @access   private
          * @var      XT_Framework    core    Core Class
          */
-        private  $core ;
-        public function __construct( $core )
-        {
+        private $core;
+
+        public function __construct( $core ) {
             $this->core = $core;
         }
-        
-        public function premium_required( $scope = 'this section', $classes = array(), $tag = 'p' )
-        {
-            $classes = array_merge( array( 'xt-framework-premium-required' ), $classes );
+
+        public function premium_required( $scope = 'this section', $classes = array(), $tag = 'p' ) {
+            $classes = array_merge( array('xt-framework-premium-required'), $classes );
             $classes = implode( " ", $classes );
             ?>
             <<?php 
-            echo  esc_attr( $tag ) ;
+            echo esc_attr( $tag );
             ?> class="<?php 
-            echo  esc_attr( $classes ) ;
+            echo esc_attr( $classes );
             ?>">
 			<?php 
-            echo  sprintf( wp_kses_post( __( 'You can <a href="%s">Upgrade</a> your license to unlock access to %s.', 'xt-framework' ) ), esc_url( $this->core->access_manager()->get_upgrade_url() ), $scope ) ;
+            echo sprintf( wp_kses_post( __( 'You can <a href="%s">Upgrade</a> your license to unlock access to %s.', 'xt-framework' ) ), esc_url( $this->core->access_manager()->get_upgrade_url() ), $scope );
             ?>
             </<?php 
-            echo  esc_attr( $tag ) ;
+            echo esc_attr( $tag );
             ?>>
 			<?php 
         }
-        
-        public function premium_required_table_row( $scope = 'this section', $classes = array(), $colspan = 2 )
-        {
-            $classes = array_merge( array( 'xt-framework-premium-required' ), $classes );
+
+        public function premium_required_table_row( $scope = 'this section', $classes = array(), $colspan = 2 ) {
+            $classes = array_merge( array('xt-framework-premium-required'), $classes );
             $classes = implode( " ", $classes );
             ?>
             <tr class="<?php 
-            echo  esc_attr( $classes ) ;
+            echo esc_attr( $classes );
             ?>">
                 <th colspan="<?php 
-            echo  esc_attr( $colspan ) ;
+            echo esc_attr( $colspan );
             ?>">
 					<?php 
-            echo  sprintf( wp_kses_post( __( 'You can <a href="%s">Upgrade</a> your license to unlock access to %s.', 'xt-framework' ) ), esc_url( $this->core->access_manager()->get_upgrade_url() ), $scope ) ;
+            echo sprintf( wp_kses_post( __( 'You can <a href="%s">Upgrade</a> your license to unlock access to %s.', 'xt-framework' ) ), esc_url( $this->core->access_manager()->get_upgrade_url() ), $scope );
             ?>
                 </th>
             </tr>
 			<?php 
         }
-        
-        public function premium_required_big( $scope = 'this section', $classes = array(), $tag = 'div' )
-        {
-            $classes = array_merge( array( 'xt-framework-premium-required-big' ), $classes );
+
+        public function premium_required_big( $scope = 'this section', $classes = array(), $tag = 'div' ) {
+            $classes = array_merge( array('xt-framework-premium-required-big'), $classes );
             $classes = implode( " ", $classes );
             ?>
             <<?php 
-            echo  esc_attr( $tag ) ;
+            echo esc_attr( $tag );
             ?> class="<?php 
-            echo  esc_attr( $classes ) ;
+            echo esc_attr( $classes );
             ?>">
                 <p>
                     <?php 
-            echo  sprintf( esc_html__( 'The %s will unlock access to %s.', 'xt-framework' ), wp_kses_post( '<strong>' . esc_html__( 'Premium Version', 'xt-framework' ) . '</strong>' ), $scope ) ;
+            echo sprintf( esc_html__( 'The %s will unlock access to %s.', 'xt-framework' ), wp_kses_post( '<strong>' . esc_html__( 'Premium Version', 'xt-framework' ) . '</strong>' ), $scope );
             ?>
                 </p>
                 <p>
                     <a href="<?php 
-            echo  esc_url( $this->core->access_manager()->get_upgrade_url() ) ;
+            echo esc_url( $this->core->access_manager()->get_upgrade_url() );
             ?>" class="button button-primary button-hero">
                         <?php 
-            echo  esc_html__( 'Upgrade License', 'xt-framework' ) ;
+            echo esc_html__( 'Upgrade License', 'xt-framework' );
             ?>
                     </a>
 			        <?php 
             ?>
                 </p>
             </<?php 
-            echo  esc_attr( $tag ) ;
+            echo esc_attr( $tag );
             ?>>
 			<?php 
         }
-    
+
     }
+
 }

@@ -15,15 +15,15 @@
 if ( !defined( 'WPINC' ) ) {
     die;
 }
-class XT_Woo_Floating_Cart extends XT_Framework
-{
+class XT_Woo_Floating_Cart extends XT_Framework {
     /**
      * The single instance of XT_Woo_Floating_Cart.
      * @var    object
      * @access  private
      * @since    1.0.0
      */
-    private static  $_instance = null ;
+    private static $_instance = null;
+
     /**
      * Bootstrap plugin
      *
@@ -37,11 +37,10 @@ class XT_Woo_Floating_Cart extends XT_Framework
      * @since    1.0.0
      * @access   public
      */
-    public function bootstrap()
-    {
+    public function bootstrap() {
         parent::bootstrap();
     }
-    
+
     /**
      * Load Freemius License Manager
      *
@@ -54,8 +53,7 @@ class XT_Woo_Floating_Cart extends XT_Framework
      * @return mixed
      * @since    1.0.0
      */
-    protected function freemius_access_manager()
-    {
+    protected function freemius_access_manager() {
         // Activate multisite network integration.
         if ( !defined( 'WP_FS__PRODUCT_' . $this->market_product()->id . '_MULTISITE' ) ) {
             define( 'WP_FS__PRODUCT_' . $this->market_product()->id . '_MULTISITE', true );
@@ -73,7 +71,7 @@ class XT_Woo_Floating_Cart extends XT_Framework
                 'slug' => $this->framework_slug(),
             );
         }
-        $has_premium = !empty($this->market_product()->premium_slug);
+        $has_premium = !empty( $this->market_product()->premium_slug );
         return fs_dynamic_init( array(
             'id'               => $this->market_product()->id,
             'slug'             => $this->market_product()->freemium_slug,
@@ -88,37 +86,35 @@ class XT_Woo_Floating_Cart extends XT_Framework
             'is_org_compliant' => !$this->plugin()->premium_only(),
             'has_affiliation'  => ( $has_premium ? 'all' : null ),
             'trial'            => ( $has_premium ? array(
-            'days'               => !$this->plugin()->trial_days(),
-            'is_require_payment' => true,
-        ) : null ),
+                'days'               => !$this->plugin()->trial_days(),
+                'is_require_payment' => true,
+            ) : null ),
             'menu'             => $menu,
             'navigation'       => 'menu',
             'is_live'          => true,
         ) );
     }
-    
+
     /**
      * The reference to the class that manages the frontend side of the plugin.
      *
      * @return   XT_Woo_Floating_Cart_Public $frontend
      * @since    1.0.0
      */
-    public function frontend()
-    {
+    public function frontend() {
         return parent::frontend();
     }
-    
+
     /**
      * The reference to the class that manages the backend side of the plugin.
      *
      * @return   XT_Woo_Floating_Cart_Admin $backend
      * @since    1.0.0
      */
-    public function backend()
-    {
+    public function backend() {
         return parent::backend();
     }
-    
+
     /**
      * Main XT_Woo_Floating_Cart Instance
      *
@@ -129,12 +125,12 @@ class XT_Woo_Floating_Cart extends XT_Framework
      * @since 1.0.0
      * @static
      */
-    public static function instance( $params )
-    {
+    public static function instance( $params ) {
         if ( is_null( self::$_instance ) ) {
-            self::$_instance = new self( $params );
+            self::$_instance = new self($params);
         }
         return self::$_instance;
     }
 
+    // End instance()
 }

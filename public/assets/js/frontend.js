@@ -932,7 +932,7 @@
 				}
 			}
 
-			if(!imageData && product.length) {
+			if(!imageData && product.length && !product.closest('.products')) {
 
 				fromElem = product.find('.xtfw-wc-product-image img');
 

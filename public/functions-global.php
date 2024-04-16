@@ -3,9 +3,8 @@
 /**
  * @return string
  */
-function xt_woofc_class()
-{
-    $classes = array( 'xt_woofc', 'woocommerce' );
+function xt_woofc_class() {
+    $classes = array('xt_woofc', 'woocommerce');
     $override_woo_notices = xt_woofc_option_bool( 'override_woo_notices', false );
     $woo_success_hide = xt_woofc_option_bool( 'woo_success_notice_hide', false );
     $woo_info_hide = xt_woofc_option_bool( 'woo_info_notice_hide', false );
@@ -33,31 +32,31 @@ function xt_woofc_class()
     if ( $trigger_hidden ) {
         $classes[] = 'xt_woofc-hide-trigger';
     }
-    if ( !empty($animation_type) ) {
+    if ( !empty( $animation_type ) ) {
         $classes[] = 'xt_woofc-animation-' . $animation_type;
     }
-    if ( !empty($dimensions_unit) ) {
+    if ( !empty( $dimensions_unit ) ) {
         $classes[] = 'xt_woofc-dimensions-' . $dimensions_unit;
     }
-    if ( !empty($position) ) {
+    if ( !empty( $position ) ) {
         $classes[] = 'xt_woofc-pos-' . $position;
     }
-    if ( !empty($tablet_position) ) {
+    if ( !empty( $tablet_position ) ) {
         $classes[] = 'xt_woofc-tablet-pos-' . $tablet_position;
     }
-    if ( !empty($mobile_position) ) {
+    if ( !empty( $mobile_position ) ) {
         $classes[] = 'xt_woofc-mobile-pos-' . $mobile_position;
     }
-    if ( !empty($counter_position) ) {
+    if ( !empty( $counter_position ) ) {
         $classes[] = 'xt_woofc-counter-pos-' . $counter_position;
     }
-    if ( !empty($counter_tablet_position) ) {
+    if ( !empty( $counter_tablet_position ) ) {
         $classes[] = 'xt_woofc-counter-tablet-pos-' . $counter_tablet_position;
     }
-    if ( !empty($counter_mobile_position) ) {
+    if ( !empty( $counter_mobile_position ) ) {
         $classes[] = 'xt_woofc-counter-mobile-pos-' . $counter_mobile_position;
     }
-    if ( !empty($visibility) ) {
+    if ( !empty( $visibility ) ) {
         $classes[] = 'xt_woofc-' . $visibility;
     }
     if ( WC()->cart && WC()->cart->is_empty() ) {
@@ -73,8 +72,7 @@ function xt_woofc_class()
 /**
  *
  */
-function xt_woofc_attributes()
-{
+function xt_woofc_attributes() {
     $attributes = array(
         'data-ajax-init'       => xt_woofc_option_bool( 'ajax_init', false ),
         'data-position'        => xt_woofc_option( 'position', 'bottom-right' ),
@@ -86,25 +84,22 @@ function xt_woofc_attributes()
     );
     $attributes = apply_filters( 'xt_woofc_container_attributes', $attributes );
     foreach ( $attributes as $key => $value ) {
-        echo  ' ' . esc_attr( $key ) . '="' . esc_attr( $value ) . '"' ;
+        echo ' ' . esc_attr( $key ) . '="' . esc_attr( $value ) . '"';
     }
 }
 
 /**
  * @return string
  */
-function xt_woofc_trigger_cart_icon_class()
-{
-    $classes = array( 'xt_woofc-trigger-cart-icon' );
+function xt_woofc_trigger_cart_icon_class() {
+    $classes = array('xt_woofc-trigger-cart-icon');
     $icon_type = xt_woofc_option( 'trigger_icon_type', 'image' );
-    
     if ( $icon_type == 'font' ) {
         $icon = xt_woofc_option( 'cart_trigger_icon' );
-        if ( !empty($icon) ) {
+        if ( !empty( $icon ) ) {
             $classes[] = $icon;
         }
     }
-    
     $classes = apply_filters( 'xt_woofc_trigger_cart_icon_class', $classes );
     return implode( ' ', $classes );
 }
@@ -112,18 +107,15 @@ function xt_woofc_trigger_cart_icon_class()
 /**
  * @return string
  */
-function xt_woofc_trigger_close_icon_class()
-{
-    $classes = array( 'xt_woofc-trigger-close-icon' );
+function xt_woofc_trigger_close_icon_class() {
+    $classes = array('xt_woofc-trigger-close-icon');
     $icon_type = xt_woofc_option( 'trigger_icon_type', 'image' );
-    
     if ( $icon_type == 'font' ) {
         $icon = xt_woofc_option( 'cart_trigger_close_icon' );
-        if ( !empty($icon) ) {
+        if ( !empty( $icon ) ) {
             $classes[] = $icon;
         }
     }
-    
     $classes = apply_filters( 'xt_woofc_trigger_close_icon_class', $classes );
     return implode( ' ', $classes );
 }
@@ -131,11 +123,10 @@ function xt_woofc_trigger_close_icon_class()
 /**
  * @return string
  */
-function xt_woofc_header_clear_icon_class()
-{
-    $classes = array( 'xt_woofc-header-action', 'xt_woofc-header-clear' );
+function xt_woofc_header_clear_icon_class() {
+    $classes = array('xt_woofc-header-action', 'xt_woofc-header-clear');
     $icon = xt_woofc_option( 'cart_header_clear_icon' );
-    if ( !empty($icon) ) {
+    if ( !empty( $icon ) ) {
         $classes[] = $icon;
     }
     $classes = apply_filters( 'xt_woofc_header_clear_icon_class', $classes );
@@ -145,11 +136,10 @@ function xt_woofc_header_clear_icon_class()
 /**
  * @return string
  */
-function xt_woofc_header_close_icon_class()
-{
-    $classes = array( 'xt_woofc-header-action', 'xt_woofc-header-close' );
+function xt_woofc_header_close_icon_class() {
+    $classes = array('xt_woofc-header-action', 'xt_woofc-header-close');
     $icon = xt_woofc_option( 'cart_header_close_icon' );
-    if ( !empty($icon) ) {
+    if ( !empty( $icon ) ) {
         $classes[] = $icon;
     }
     $classes = apply_filters( 'xt_woofc_header_close_icon_class', $classes );
@@ -159,11 +149,10 @@ function xt_woofc_header_close_icon_class()
 /**
  * @return string
  */
-function xt_woofc_product_delete_icon_class()
-{
-    $classes = array( 'xt_woofc-delete-icon' );
+function xt_woofc_product_delete_icon_class() {
+    $classes = array('xt_woofc-delete-icon');
     $icon = xt_woofc_option( 'cart_product_delete_icon' );
-    if ( !empty($icon) ) {
+    if ( !empty( $icon ) ) {
         $classes[] = $icon;
     }
     $classes = apply_filters( 'xt_woofc_product_delete_icon_class', $classes );
@@ -173,8 +162,7 @@ function xt_woofc_product_delete_icon_class()
 /**
  * @return mixed
  */
-function xt_woofc_get_spinner()
-{
+function xt_woofc_get_spinner() {
     return xt_woofc_option( 'loading_spinner', '7-three-bounce' );
 }
 
@@ -184,11 +172,10 @@ function xt_woofc_get_spinner()
  *
  * @return string
  */
-function xt_woofc_spinner_html( $return = false, $wrapSpinner = true )
-{
+function xt_woofc_spinner_html(  $return = false, $wrapSpinner = true  ) {
     $spinner_class = 'xt_woofc-spinner';
     $spinner_type = xt_woofc_get_spinner();
-    if ( empty($spinner_type) ) {
+    if ( empty( $spinner_type ) ) {
         if ( $return ) {
             return "";
         }
@@ -308,65 +295,55 @@ function xt_woofc_spinner_html( $return = false, $wrapSpinner = true )
     if ( $return ) {
         return $spinner;
     }
-    echo  wp_kses( $spinner, array(
+    echo wp_kses( $spinner, array(
         'div' => array(
-        'class' => array(),
-    ),
-    ) ) ;
+            'class' => array(),
+        ),
+    ) );
 }
 
 /**
  * @return mixed|void
  */
-function xt_woofc_checkout_link()
-{
+function xt_woofc_checkout_link() {
     $checkout_link_type = xt_woofc_option( 'cart_checkout_link', 'checkout' );
-    
     if ( $checkout_link_type == 'checkout' ) {
         $link = wc_get_checkout_url();
     } else {
         $link = wc_get_cart_url();
     }
-    
     return apply_filters( 'xt_woofc_checkout_link', $link );
 }
 
 /**
  * @return mixed|void
  */
-function xt_woofc_checkout_label()
-{
+function xt_woofc_checkout_label() {
     $checkout_link_type = xt_woofc_option( 'cart_checkout_link', 'checkout' );
-    
     if ( $checkout_link_type == 'checkout' ) {
         $label = esc_html__( 'Checkout', 'woo-floating-cart' );
     } else {
         $label = esc_html__( 'Cart', 'woo-floating-cart' );
     }
-    
     return apply_filters( 'xt_woofc_checkout_label', $label );
 }
 
 /**
  * @return mixed|void
  */
-function xt_woofc_checkout_processing_label()
-{
+function xt_woofc_checkout_processing_label() {
     return esc_html__( 'Please Wait...', 'woo-floating-cart' );
 }
 
 /**
  * @return string
  */
-function xt_woofc_checkout_total()
-{
-    
+function xt_woofc_checkout_total() {
     if ( apply_filters( 'xt_woofc_checkout_btn_show_subtotal', '__return_true' ) ) {
         return strip_tags( apply_filters( 'xt_woofc_checkout_subtotal', WC()->cart->get_cart_subtotal() ) );
     } else {
         return strip_tags( apply_filters( 'xt_woofc_checkout_total', WC()->cart->get_total() ) );
     }
-
 }
 
 /**
@@ -375,8 +352,7 @@ function xt_woofc_checkout_total()
  *
  * @return WC_Product
  */
-function xt_woofc_item_product( $cart_item, $cart_item_key )
-{
+function xt_woofc_item_product(  $cart_item, $cart_item_key  ) {
     return apply_filters(
         'woocommerce_cart_item_product',
         $cart_item['data'],
@@ -392,8 +368,7 @@ function xt_woofc_item_product( $cart_item, $cart_item_key )
  *
  * @return string
  */
-function xt_woofc_item_permalink( $product, $cart_item, $cart_item_key )
-{
+function xt_woofc_item_permalink(  $product, $cart_item, $cart_item_key  ) {
     return esc_url( apply_filters(
         'woocommerce_cart_item_permalink',
         ( $product->is_visible() ? $product->get_permalink( $cart_item ) : '' ),
@@ -409,8 +384,7 @@ function xt_woofc_item_permalink( $product, $cart_item, $cart_item_key )
  *
  * @return string
  */
-function xt_woofc_item_title( $product, $cart_item, $cart_item_key )
-{
+function xt_woofc_item_title(  $product, $cart_item, $cart_item_key  ) {
     $product_permalink = apply_filters(
         'woocommerce_cart_item_permalink',
         ( $product->is_visible() && xt_woofc_option_bool( 'cart_product_link_to_single', true ) ? $product->get_permalink( $cart_item ) : '' ),
@@ -423,13 +397,11 @@ function xt_woofc_item_title( $product, $cart_item, $cart_item_key )
         $cart_item,
         $cart_item_key
     );
-    
     if ( !$product_permalink ) {
         return sprintf( '<span class="xt_woofc-product-title-inner">%s</span>', $product_title );
     } else {
         return sprintf( '<a class="xt_woofc-product-title-inner" href="%s">%s</a>', esc_url( $product_permalink ), $product_title );
     }
-
 }
 
 /**
@@ -439,8 +411,7 @@ function xt_woofc_item_title( $product, $cart_item, $cart_item_key )
  *
  * @return mixed|void
  */
-function xt_woofc_item_image( $product, $cart_item, $cart_item_key )
-{
+function xt_woofc_item_image(  $product, $cart_item, $cart_item_key  ) {
     return apply_filters(
         'woocommerce_cart_item_thumbnail',
         $product->get_image(),
@@ -456,10 +427,8 @@ function xt_woofc_item_image( $product, $cart_item, $cart_item_key )
  *
  * @return mixed|void
  */
-function xt_woofc_item_price( &$product, &$cart_item, $cart_item_key )
-{
+function xt_woofc_item_price(  &$product, &$cart_item, $cart_item_key  ) {
     $display = xt_woofc_option( 'cart_product_price_display', 'subtotal' );
-    
     if ( $display === 'subtotal' ) {
         $qty = xt_woofc_item_qty( $cart_item, $cart_item_key );
         return apply_filters(
@@ -476,7 +445,6 @@ function xt_woofc_item_price( &$product, &$cart_item, $cart_item_key )
             $cart_item_key
         );
     }
-
 }
 
 /**
@@ -485,8 +453,7 @@ function xt_woofc_item_price( &$product, &$cart_item, $cart_item_key )
  *
  * @return string
  */
-function xt_woofc_item_qty( &$cart_item, $cart_item_key )
-{
+function xt_woofc_item_qty(  &$cart_item, $cart_item_key  ) {
     return $cart_item['quantity'];
 }
 
@@ -506,14 +473,13 @@ function xt_woofc_quantity_input(
     $product,
     $cart_item_key,
     $cart_item
-)
-{
+) {
     xt_woo_floating_cart()->frontend()->define_cart_constant();
     $defaults = array(
         'input_id'     => uniqid( 'quantity_' ),
         'input_name'   => 'quantity',
         'input_value'  => '1',
-        'classes'      => apply_filters( 'woocommerce_quantity_input_classes', array( 'input-text', 'qty', 'text' ), $product ),
+        'classes'      => apply_filters( 'woocommerce_quantity_input_classes', array('input-text', 'qty', 'text'), $product ),
         'max_value'    => apply_filters( 'woocommerce_quantity_input_max', -1, $product ),
         'min_value'    => apply_filters( 'woocommerce_quantity_input_min', 0, $product ),
         'step'         => apply_filters( 'woocommerce_quantity_input_step', 1, $product ),
@@ -541,10 +507,9 @@ function xt_woofc_quantity_input(
  *
  * @return mixed|null
  */
-function xt_woofc_get_cart_item( $cart_item_key )
-{
+function xt_woofc_get_cart_item(  $cart_item_key  ) {
     $cart_content = WC()->cart->get_cart();
-    if ( !empty($cart_content[$cart_item_key]) ) {
+    if ( !empty( $cart_content[$cart_item_key] ) ) {
         return $cart_content[$cart_item_key];
     }
     return null;
@@ -554,18 +519,16 @@ function xt_woofc_get_cart_item( $cart_item_key )
  * @param $cart_item
  * @return bool
  */
-function xt_woofc_is_bundled_item( &$cart_item )
-{
-    return function_exists( 'wc_pb_is_bundled_cart_item' ) && wc_pb_is_bundled_cart_item( $cart_item ) || class_exists( 'YITH_WCPB_Frontend' ) && !empty($cart_item['bundled_by']);
+function xt_woofc_is_bundled_item(  &$cart_item  ) {
+    return function_exists( 'wc_pb_is_bundled_cart_item' ) && wc_pb_is_bundled_cart_item( $cart_item ) || class_exists( 'YITH_WCPB_Frontend' ) && !empty( $cart_item['bundled_by'] );
 }
 
 /**
  * @param $cart_item
  * @return bool
  */
-function xt_woofc_is_composite_item( &$cart_item )
-{
-    return !empty($cart_item['composite_parent']);
+function xt_woofc_is_composite_item(  &$cart_item  ) {
+    return !empty( $cart_item['composite_parent'] );
 }
 
 /**
@@ -573,11 +536,10 @@ function xt_woofc_is_composite_item( &$cart_item )
  *
  * @return mixed|void
  */
-function xt_woofc_item_attributes( &$cart_item )
-{
+function xt_woofc_item_attributes(  &$cart_item  ) {
     $display_type = xt_woofc_option( 'cart_product_attributes_display', 'list' );
     $hide_attribute_label = (bool) xt_woofc_option( 'cart_product_attributes_hide_label', 0 );
-    $class = array( 'xt_woofc-variation' );
+    $class = array('xt_woofc-variation');
     $class[] = 'xt_woofc-variation-' . $display_type;
     $class = implode( ' ', $class );
     $html = '';
@@ -589,7 +551,6 @@ function xt_woofc_item_attributes( &$cart_item )
             }
             $taxonomy = wc_attribute_taxonomy_name( str_replace( 'attribute_pa_', '', urldecode( $name ) ) );
             // If this is a term slug, get the term's nice name
-            
             if ( taxonomy_exists( $taxonomy ) ) {
                 $term = get_term_by( 'slug', $value, $taxonomy );
                 if ( !is_wp_error( $term ) && $term && $term->name ) {
@@ -601,7 +562,6 @@ function xt_woofc_item_attributes( &$cart_item )
                 $value = apply_filters( 'woocommerce_variation_option_name', $value );
                 $label = wc_attribute_label( str_replace( 'attribute_', '', $name ), $cart_item['data'] );
             }
-            
             // Check the nicename against the title.
             if ( '' === $value ) {
                 continue;
@@ -623,15 +583,13 @@ function xt_woofc_item_attributes( &$cart_item )
             continue;
         }
         $value = $cart_item['data']->get_attribute( $attribute );
-        
-        if ( !empty($value) ) {
+        if ( !empty( $value ) ) {
             $label = wc_attribute_label( $attribute, $cart_item['data'] );
             $item_data[] = array(
                 'key'   => $label,
                 'value' => $value,
             );
         }
-    
     }
     // Allow 3rd parties to append product meta fields by simply filling an array with meta field key / labels
     //
@@ -647,41 +605,35 @@ function xt_woofc_item_attributes( &$cart_item )
             $meta_key = $meta_label;
         }
         $value = get_post_meta( $cart_item['data']->get_id(), $meta_key, true );
-        
-        if ( !empty($value) ) {
-            $label = ucwords( str_replace( array( "_", "-" ), " ", $meta_label ) );
+        if ( !empty( $value ) ) {
+            $label = ucwords( str_replace( array("_", "-"), " ", $meta_label ) );
             $item_data[] = array(
                 'key'   => $label,
                 'value' => $value,
             );
         }
-    
     }
     // Filter item data to allow 3rd parties to add more to the array
     $item_data = apply_filters( 'woocommerce_get_item_data', $item_data, $cart_item );
     // Format item data ready to display
     foreach ( $item_data as $key => $data ) {
         // Set hidden to true to not display meta on cart.
-        
-        if ( !empty($data['hidden']) ) {
-            unset( $item_data[$key] );
+        if ( !empty( $data['hidden'] ) ) {
+            unset($item_data[$key]);
             continue;
         }
-        
-        $key = ( !empty($data['key']) ? $data['key'] : $data['name'] );
-        $display = ( !empty($data['display']) ? $data['display'] : $data['value'] );
+        $key = ( !empty( $data['key'] ) ? $data['key'] : $data['name'] );
+        $display = ( !empty( $data['display'] ) ? $data['display'] : $data['value'] );
         $display = strip_tags( $display );
         $html .= '<dl class="' . esc_attr( $class ) . '">';
-        
         if ( $hide_attribute_label ) {
             $html .= '	<dt>' . ucfirst( $display ) . '</dt>';
         } else {
-            if ( !empty($key) ) {
+            if ( !empty( $key ) ) {
                 $html .= '	<dt>' . $key . ':</dt>';
             }
             $html .= '<dd>' . ucfirst( $display ) . '</dd>';
         }
-        
         $html .= '</dl>';
     }
     return apply_filters( 'xt_woo_floating_cart_attributes', $html );
@@ -692,8 +644,7 @@ function xt_woofc_item_attributes( &$cart_item )
  *
  * @return int
  */
-function xt_woofc_digits_count( $n )
-{
+function xt_woofc_digits_count(  $n  ) {
     $count = 0;
     if ( $n >= 1 ) {
         ++$count;
@@ -710,9 +661,8 @@ function xt_woofc_digits_count( $n )
  *
  * @return array
  */
-function xt_woofc_get_variation_data_from_variation_id( $item_id )
-{
-    $_product = new WC_Product_Variation( $item_id );
+function xt_woofc_get_variation_data_from_variation_id(  $item_id  ) {
+    $_product = new WC_Product_Variation($item_id);
     $variation_data = $_product->get_variation_attributes();
     return $variation_data;
 }
@@ -730,8 +680,7 @@ function xt_woo_floating_cart_template(
     $vars = array(),
     $return = false,
     $locateOnly = false
-)
-{
+) {
     return xt_woo_floating_cart()->get_template(
         $slug,
         $vars,
@@ -746,8 +695,7 @@ function xt_woo_floating_cart_template(
  *
  * @return mixed
  */
-function xt_woofc_option( $id, $default = null )
-{
+function xt_woofc_option(  $id, $default = null  ) {
     return xt_woo_floating_cart()->customizer()->get_option( $id, $default );
 }
 
@@ -757,8 +705,7 @@ function xt_woofc_option( $id, $default = null )
  *
  * @return bool
  */
-function xt_woofc_option_bool( $id, $default = null )
-{
+function xt_woofc_option_bool(  $id, $default = null  ) {
     return xt_woo_floating_cart()->customizer()->get_option_bool( $id, $default );
 }
 
@@ -766,15 +713,13 @@ function xt_woofc_option_bool( $id, $default = null )
  * @param $id
  * @param $value
  */
-function xt_woofc_update_option( $id, $value )
-{
+function xt_woofc_update_option(  $id, $value  ) {
     xt_woo_floating_cart()->customizer()->update_option( $id, $value );
 }
 
 /**
  * @param $id
  */
-function xt_woofc_delete_option( $id )
-{
+function xt_woofc_delete_option(  $id  ) {
     xt_woo_floating_cart()->customizer()->delete_option( $id );
 }
