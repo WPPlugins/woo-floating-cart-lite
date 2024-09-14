@@ -16,6 +16,10 @@ It takes care of basic plugin hooks, admin tabs, customizer fields, plugin setti
 
 == Changelog ==
 
+#### V.2.5.2 - 14.09.2024
+- **update**: Freemius SDK update v2.8.0
+- **fix**: Security fixes
+
 #### V.2.5.1 - 29.07.2024
 - **update**: Freemius SDK update v2.7.3
 

@@ -784,7 +784,7 @@ if ( ! class_exists( 'XT_Framework_System_Status' ) ) {
                     <h3>
                         <?php echo esc_html__( 'System Info', 'xt-framework' ); ?>
                         <span class="action-link">
-                            <a href="<?php echo add_query_arg( array( 'xtfw-refresh-sysinfo' => 'true' ) ) ?>" title="<?php esc_attr_e( 'Refresh System Info', 'xt-framework'); ?>">
+                            <a href="<?php echo esc_url( add_query_arg( array( 'xtfw-refresh-sysinfo' => 'true' ) ) ) ?>" title="<?php esc_attr_e( 'Refresh System Info', 'xt-framework'); ?>">
                                 <span class="dashicons dashicons-image-rotate"></span>
                             </a>
                         </span>
@@ -906,11 +906,11 @@ if ( ! class_exists( 'XT_Framework_System_Status' ) ) {
                     </table>
                     <br>
                     <p>
-                        <a href="<?php echo add_query_arg( array( 'xtfw-phpinfo' => 'true' ) ) ?> "><?php esc_html_e( 'Show Full PHP Info', 'xt-framework' ) ?></a>
+                        <a href="<?php echo esc_url( add_query_arg( array( 'xtfw-phpinfo' => 'true' ) ) ) ?>"><?php esc_html_e( 'Show Full PHP Info', 'xt-framework' ) ?></a>
                     </p>
                 <?php else : ?>
                     <p>
-                        <a href="<?php echo add_query_arg( array( 'xtfw-phpinfo' => 'false' ) ) ?> "><?php esc_html_e( 'Back to System Status', 'xt-framework' ) ?></a>
+                        <a href="<?php echo esc_url( add_query_arg( array( 'xtfw-phpinfo' => 'false' ) ) ) ?>"><?php esc_html_e( 'Back to System Status', 'xt-framework' ) ?></a>
                     </p>
                     <?php
 
