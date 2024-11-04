@@ -106,9 +106,14 @@ Installing "Floating Cart for WooCommerce" can be done by following these steps:
 
 == Changelog ==
 
+#### V.2.8.4 - 04.11.2024
+- **security**: Removed SVG upload support for security reasons. To enable SVG uploads, please use a plugin like "Safe SVG" https://wordpress.org/plugins/safe-svg/
+- **update**: XT Framework update
+
 #### V.2.8.3 - 04.11.2024
 - **update**: Freemius SDK update v2.9.0
 - **support**: Fixed deprecated code causing "Creation of dynamic property" log errors in PHP 8.2
+- **update**: XT Framework update
 
 #### V.2.8.2 - 03.11.2024
 - **fix**: Fixed issue with Cart redirect button
