@@ -3,17 +3,17 @@
 if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
-if ( !class_exists( 'XT_Framework_Plugin_Tabs' ) ) {
+if ( !class_exists( 'XTFW_Plugin_Tabs' ) ) {
     /**
      * The admin-specific functionality of the plugin.
      *
      * Defines the plugin name, version, and two examples hooks for how to
      * enqueue the admin-specific stylesheet and JavaScript.
      *
-     * @package    XT_Framework_Plugin_Tabs
+     * @package    XTFW_Plugin_Tabs
      * @author     XplodedThemes
      */
-    class XT_Framework_Plugin_Tabs extends XT_Framework_Admin_Tabs {
+    class XTFW_Plugin_Tabs extends XTFW_Admin_Tabs {
         public $logo = '';
 
         public $description = '';
@@ -29,12 +29,31 @@ if ( !class_exists( 'XT_Framework_Plugin_Tabs' ) ) {
             }
             if ( $this->core->access_manager() && $this->is_admin_tabs_page() && $this->core->is_freemius() ) {
                 if ( $this->core->access_manager()->is_activation_mode() && !$this->core->access_manager()->is_activation_page() ) {
-                    wp_redirect( $this->get_tab_url() );
+                    wp_safe_redirect( $this->get_tab_url() );
                     exit;
                 } else {
                     if ( !$this->core->access_manager()->is_registered() && $this->is_network_active && is_network_admin() && !$this->core->access_manager()->is_activation_mode() ) {
+                        // phpcs:disable WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- Network admin can be on the main site's domain in multisite, which wp_safe_redirect() would block.
                         wp_redirect( network_admin_url() );
+                        // phpcs:enable WordPress.Security.SafeRedirect.wp_redirect_wp_redirect
                         exit;
+                    }
+                    if ( $this->core->v3() ) {
+                        // Framework 3: the SDK screens that stay (pricing, checkout, account actions) get the slim XT bar, not the 2.x tabs.
+                        foreach ( array(
+                            'templates/account.php',
+                            'templates/pricing.php',
+                            'templates/checkout.php',
+                            'templates/add-ons.php',
+                            'templates/contact.php',
+                            '/forms/affiliation.php'
+                        ) as $sdk_template ) {
+                            $this->core->access_manager()->add_filter( $sdk_template, array($this, 'wrap_fw3_sdk_page'), 10 );
+                        }
+                        // The bar's stylesheet, on this plugin's own screens only (scoped to a body class).
+                        add_action( 'admin_enqueue_scripts', array($this, 'enqueue_sdk_bar') );
+                        add_filter( 'admin_body_class', array($this, 'sdk_body_class') );
+                        return;
                     }
                     $this->core->access_manager()->add_filter( 'templates/account.php', array($this, 'wrap_freemius_admin_page'), 10 );
                     $this->core->access_manager()->add_filter( 'templates/pricing.php', array($this, 'wrap_freemius_minimal_admin_page'), 10 );
@@ -47,7 +66,10 @@ if ( !class_exists( 'XT_Framework_Plugin_Tabs' ) ) {
         }
 
         public function is_admin_tabs_page() {
-            return !empty( $_GET['page'] ) && strpos( $_GET['page'], $this->core->plugin_slug() ) !== false;
+            // phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only admin routing.
+            $current_page = ( isset( $_GET['page'] ) && is_scalar( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '' );
+            // phpcs:enable WordPress.Security.NonceVerification.Recommended
+            return !empty( $current_page ) && strpos( $current_page, $this->core->plugin_slug() ) !== false;
         }
 
         public function wrap_freemius_admin_page( $template ) {
@@ -56,7 +78,46 @@ if ( !class_exists( 'XT_Framework_Plugin_Tabs' ) ) {
                 echo '<p>&nbsp;</p>';
             }
             $this->tabs_admin_page( $template );
-            return ob_get_clean();
+            return $this->insert_sdk_template( ob_get_clean(), $template );
+        }
+
+        /**
+         * Framework 3 plugins: an SDK screen under a slim XT bar (mark, plugin name, back to the
+         * plugin's settings app) instead of the 2.x tab bar.
+         *
+         * @param string $template SDK template markup.
+         *
+         * @return string
+         */
+        public function wrap_fw3_sdk_page( $template ) {
+            $back = add_query_arg( 'page', $this->core->plugin_slug(), admin_url( 'admin.php' ) );
+            $mark = '<svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true" focusable="false"><path fill="#06090f" transform="translate(0 6.72)" d="M38.3 33.1 39.3 32.6 44.1 23.2 36.6 10.0 69.7 10.1 88.6 42.9 77.9 61.9 83.5 71.7 100.0 43.7 75.2 0.0 24.8 0.0 22.4 5.4Z M24.8 86.6 75.1 86.6 78.0 81.9 55.9 43.7 66.6 24.7 61.0 14.8 34.5 60.2 33.8 62.6 39.2 71.7 50.3 53.5 63.3 76.9 30.3 76.4 11.4 43.6 22.1 25.0 16.5 14.8 0.0 43.1Z"/></svg>';
+            $bar = '' . '<div class="xtfw-sdk-bar">' . $mark . '<b>' . esc_html( $this->core->plugin_name() ) . '</b><span class="grow"></span>' . '<a href="' . esc_url( $back ) . '"><span aria-hidden="true">&larr;</span> ' . esc_html__( 'Back to settings', 'xt-framework' ) . '</a></div>';
+            return $bar . '<div class="xtfw-sdk-page">' . $template . '</div>';
+        }
+
+        /**
+         * The slim SDK bar's stylesheet (this plugin's screens only).
+         *
+         * @return void
+         */
+        public function enqueue_sdk_bar() {
+            wp_enqueue_style(
+                'xtfw-sdk-bar',
+                xtfw_dir_url( XTFW_DIR_ASSETS ) . '/css/sdk-bar.css',
+                array(),
+                XTFW_VERSION
+            );
+        }
+
+        /**
+         * Body class that scopes the SDK bar's rules to this plugin's screens.
+         *
+         * @param string $classes Admin body classes.
+         * @return string
+         */
+        public function sdk_body_class( $classes ) {
+            return $classes . ' xtfw-sdk-screen';
         }
 
         public function wrap_freemius_minimal_admin_page( $template ) {
@@ -69,13 +130,36 @@ if ( !class_exists( 'XT_Framework_Plugin_Tabs' ) ) {
                 $hide_title = true;
             }
             $this->tabs_admin_page( $template, true, $hide_title );
-            return ob_get_clean();
+            return $this->insert_sdk_template( ob_get_clean(), $template );
+        }
+
+        /**
+         * Put the Freemius SDK template inside the rendered tabs wrapper.
+         *
+         * The result goes back to the SDK through its template filter; the SDK prints it.
+         *
+         * @param string $wrapper  Tabs wrapper markup containing the placeholder.
+         * @param string $template SDK template markup.
+         *
+         * @return string
+         */
+        protected function insert_sdk_template( $wrapper, $template ) {
+            if ( false === strpos( $wrapper, self::SDK_CONTENT_PLACEHOLDER ) ) {
+                return $wrapper . $template;
+            }
+            return str_replace( self::SDK_CONTENT_PLACEHOLDER, $template, $wrapper );
         }
 
         protected function apply_filters() {
+            // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Prefixed with the plugin's own prefix.
             $this->tabs = apply_filters( $this->core->plugin_prefix( 'admin_tabs' ), $this->tabs, $this );
+            // phpcs:enable WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
+            // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Prefixed with the plugin's own prefix.
             $this->logo = apply_filters( $this->core->plugin_prefix( 'admin_tabs_logo' ), $this->logo, $this );
+            // phpcs:enable WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
+            // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Prefixed with the plugin's own prefix.
             $this->description = apply_filters( $this->core->plugin_prefix( 'admin_tabs_description' ), $this->description, $this );
+            // phpcs:enable WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
             if ( $this->core->is_freemius() && $this->is_network_active && is_network_admin() ) {
                 if ( $this->core->access_manager()->is_registered() ) {
                     $this->tabs = array_filter( $this->tabs, function ( $tab ) {
@@ -95,16 +179,19 @@ if ( !class_exists( 'XT_Framework_Plugin_Tabs' ) ) {
             if ( !$this->is_admin_tabs_page() ) {
                 return;
             }
-            if ( !empty( $_GET['page'] ) && $_GET['page'] !== $this->core->plugin_slug() ) {
-                $page = sanitize_text_field( $_GET['page'] );
-                $tab_id = str_replace( $this->core->plugin_slug() . '-', '', $page );
+            // phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only admin routing.
+            $current_page = ( isset( $_GET['page'] ) && is_scalar( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '' );
+            $current_tab = ( isset( $_GET['tab'] ) && is_scalar( $_GET['tab'] ) ? sanitize_text_field( wp_unslash( $_GET['tab'] ) ) : '' );
+            // phpcs:enable WordPress.Security.NonceVerification.Recommended
+            if ( !empty( $current_page ) && $current_page !== $this->core->plugin_slug() ) {
+                $tab_id = str_replace( $this->core->plugin_slug() . '-', '', $current_page );
                 if ( $this->tab_exists( $tab_id ) ) {
                     $this->active_tab = $tab_id;
                 }
             }
-            if ( !empty( $_GET['page'] ) && $_GET['page'] === $this->core->plugin_slug() ) {
-                if ( !empty( $_GET['tab'] ) ) {
-                    $tab_id = sanitize_text_field( $_GET['tab'] );
+            if ( !empty( $current_page ) && $current_page === $this->core->plugin_slug() ) {
+                if ( !empty( $current_tab ) ) {
+                    $tab_id = $current_tab;
                     if ( $this->tab_exists( $tab_id ) ) {
                         $this->active_tab = $tab_id;
                     }
@@ -115,6 +202,11 @@ if ( !class_exists( 'XT_Framework_Plugin_Tabs' ) ) {
         }
 
         public function add_default_tabs() {
+            // Framework 3 plugins: Account, What's new, Affiliate, Support and Upgrade are app routes and
+            // header links (XTFW\Admin\Account); their old pages redirect there.
+            if ( $this->core->v3() ) {
+                return;
+            }
             if ( $this->core->is_freemius() ) {
                 if ( $this->core->access_manager()->is_pricing_page_visible() && $this->core->access_manager()->is_submenu_item_visible( 'pricing' ) ) {
                     $this->tabs[] = array(
@@ -264,12 +356,14 @@ if ( !class_exists( 'XT_Framework_Plugin_Tabs' ) ) {
                             $this->capability,
                             $module->id(),
                             function () use($module) {
-                                wp_redirect( $module->admin_url() );
+                                wp_safe_redirect( $module->admin_url() );
                                 exit;
                             },
                             0
                         );
+                        // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Prefixed with the plugin's own prefix.
                         do_action( $module->prefix( 'menu_loaded' ) );
+                        // phpcs:enable WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
                     }
                 }
                 if ( $this->core->is_freemius() && $this->core->access_manager()->is_activation_mode() && $this->is_network_active && !is_network_admin() ) {
@@ -280,7 +374,9 @@ if ( !class_exists( 'XT_Framework_Plugin_Tabs' ) ) {
                         $this->capability,
                         $this->core->plugin_slug(),
                         function () {
+                            // phpcs:disable WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- Can be the network admin, which is on the main site's domain in multisite.
                             wp_redirect( $this->get_tab_url( '', null, $this->is_network_active ) );
+                            // phpcs:enable WordPress.Security.SafeRedirect.wp_redirect_wp_redirect
                             exit;
                         },
                         0
@@ -300,7 +396,9 @@ if ( !class_exists( 'XT_Framework_Plugin_Tabs' ) ) {
             foreach ( $this->tabs as $tab ) {
                 $id = $tab['id'];
                 $title = ( !empty( $tab['menu_title'] ) ? $tab['menu_title'] : (( !empty( $tab['title'] ) ? $tab['title'] : '' )) );
+                // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Prefixed with the plugin's own prefix.
                 $title = apply_filters( $this->core->plugin_prefix( 'admin_tabs_tab_title' ), $title, $tab );
+                // phpcs:enable WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
                 if ( !empty( $tab['badges'] ) ) {
                     $title .= $this->get_badges_html( $tab['badges'] );
                 }
@@ -329,7 +427,9 @@ if ( !class_exists( 'XT_Framework_Plugin_Tabs' ) ) {
                             if ( !$redirect ) {
                                 $this->tabs_admin_page();
                             } else {
+                                // phpcs:disable WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- Opens the tab's link, which can be the network admin or an external page.
                                 wp_redirect( $redirect );
+                                // phpcs:enable WordPress.Security.SafeRedirect.wp_redirect_wp_redirect
                                 exit;
                             }
                         },
@@ -378,7 +478,9 @@ if ( !class_exists( 'XT_Framework_Plugin_Tabs' ) ) {
                         $this->capability,
                         $this->core->plugin_slug(),
                         function () {
+                            // phpcs:disable WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- Can be the network admin, which is on the main site's domain in multisite.
                             wp_redirect( $this->core->access_manager()->get_account_url() );
+                            // phpcs:enable WordPress.Security.SafeRedirect.wp_redirect_wp_redirect
                             exit;
                         },
                         0
@@ -474,9 +576,7 @@ if ( !class_exists( 'XT_Framework_Plugin_Tabs' ) ) {
 
                 </div>
 
-                <script type="text/javascript">
-                    XT_FOLLOW.init();
-                </script>
+                <div class="xtfw-follow-placeholder"></div>
 
             </div>
 
@@ -508,7 +608,9 @@ if ( !class_exists( 'XT_Framework_Plugin_Tabs' ) ) {
 
         public function show_tab( $page_content = null ) {
             $tab = parent::show_tab( $page_content );
+            // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Prefixed with the plugin's own prefix.
             do_action( $this->core->plugin_prefix( 'admin_tabs_show_tab' ), $tab, $this );
+            // phpcs:enable WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
             return $tab;
         }
 
@@ -527,4 +629,9 @@ if ( !class_exists( 'XT_Framework_Plugin_Tabs' ) ) {
 
     }
 
+    // xtfw-legacy-alias:start -- Keeps the pre-2.5.19 class name working for plugins bundling an older copy.
+    if ( !class_exists( 'XT_Framework_Plugin_Tabs', false ) ) {
+        class_alias( 'XTFW_Plugin_Tabs', 'XT_Framework_Plugin_Tabs' );
+    }
+    // xtfw-legacy-alias:end
 }

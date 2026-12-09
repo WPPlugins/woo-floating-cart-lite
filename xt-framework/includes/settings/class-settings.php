@@ -3,23 +3,37 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if(!class_exists('XT_Framework_Settings')) {
+if(!class_exists('XTFW_Settings')) {
 
     /**
      * Plugin Settings, extend admin tabs to support setting panels
      *
-     * @package    XT_Framework_Settings
+     * @package    XTFW_Settings
      * @author     XplodedThemes
      */
 
-    class XT_Framework_Settings {
+    class XTFW_Settings {
+
+        /**
+         * Plugin and framework text domains (see without_early_translations()).
+         *
+         * @var string[]
+         */
+        protected $text_domains;
+
+        /**
+         * Results computed before translations may load, dropped at "after_setup_theme".
+         *
+         * @var array|null
+         */
+        protected $early_cache;
 
         /**
          * Core class reference.
          *
          * @since    1.0.0
          * @access   private
-         * @var      XT_Framework    core    Core Class
+         * @var      XTFW_Framework    core    Core Class
          */
         private $core;
 
@@ -29,7 +43,7 @@ if(!class_exists('XT_Framework_Settings')) {
          * Initialize the class and set its properties.
          *
          * @since    1.0.0
-         * @var      XT_Framework    core    Core Class
+         * @var      XTFW_Framework    core    Core Class
          */
         public function __construct( $core ) {
 
@@ -85,11 +99,98 @@ if(!class_exists('XT_Framework_Settings')) {
          */
         public function get_setting_tabs($withValues = false) {
 
-             return $this->core->cache()->result($this->core->plugin_prefix('setting_tabs_'.(string)($withValues)), function() use($withValues) {
+             $build = function() use($withValues) {
 
+                 // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Prefixed with the plugin's own prefix.
                  return $this->sanitize_setting_tabs(apply_filters($this->core->plugin_prefix('setting_tabs'), array() ), $withValues);
-             });
+             };
 
+             // Read before translations may load: build without loading them, and don't cache
+             // the untranslated labels.
+             if ( $this->is_before_translations() ) {
+                 return $this->early_result( 'tabs_' . (string) $withValues, $build );
+             }
+
+             return $this->core->cache()->result($this->core->plugin_prefix('setting_tabs_'.(string)($withValues)), $build);
+        }
+
+        /**
+         * WordPress 6.7+ flags any translation loaded before "after_setup_theme". Plugins read
+         * settings earlier than that (in their constructors), and reading a setting builds the
+         * field definitions, whose labels are translated.
+         *
+         * @return bool
+         */
+        public function is_before_translations() {
+
+            return ! did_action( 'after_setup_theme' ) && ! doing_action( 'after_setup_theme' );
+        }
+
+        /**
+         * Memoize a result computed before translations may load. The plugin and framework
+         * text domains are temporarily no-op translations, so nothing triggers a just-in-time
+         * load. Stored values are unaffected; only labels and translated defaults come back
+         * untranslated, and this memo is dropped at "after_setup_theme" so they're resolved
+         * again, translated, afterwards.
+         *
+         * @param string   $key      Memo key.
+         * @param callable $callback Callback.
+         * @return mixed
+         */
+        protected function early_result( $key, callable $callback ) {
+
+            if ( ! is_array( $this->early_cache ) ) {
+                $this->early_cache = array();
+
+                // Untranslated results must not outlive the early phase.
+                add_action( 'after_setup_theme', function() {
+                    $this->early_cache = null;
+                }, 0 );
+            }
+
+            if ( ! array_key_exists( $key, $this->early_cache ) ) {
+                $this->early_cache[ $key ] = $this->without_early_translations( $callback );
+            }
+
+            return $this->early_cache[ $key ];
+        }
+
+        /**
+         * Run a callback with no-op translations for the plugin and framework text domains.
+         *
+         * @param callable $callback Callback.
+         * @return mixed
+         */
+        protected function without_early_translations( callable $callback ) {
+
+            global $l10n;
+
+            if ( ! is_array( $l10n ) ) {
+                $l10n = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Same global WordPress initialises lazily.
+            }
+
+            if ( ! isset( $this->text_domains ) ) {
+                $this->text_domains = array_values( array_unique( array_filter( array( $this->core->plugin_data( 'TextDomain' ), 'xt-framework' ) ) ) );
+            }
+
+            $added = array();
+
+            foreach ( $this->text_domains as $domain ) {
+                if ( ! isset( $l10n[ $domain ] ) ) {
+                    $l10n[ $domain ] = new NOOP_Translations(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Removed again below.
+                    $added[]         = $domain;
+                }
+            }
+
+            try {
+                return $callback();
+            } finally {
+                foreach ( $added as $domain ) {
+                    if ( isset( $l10n[ $domain ] ) && $l10n[ $domain ] instanceof NOOP_Translations ) {
+                        unset( $l10n[ $domain ] );
+                    }
+                }
+            }
         }
 
         /**
@@ -113,6 +214,7 @@ if(!class_exists('XT_Framework_Settings')) {
 
                 $tab['settings'] = is_callable($tab['settings']) ? $tab['settings']() : $tab['settings'];
 
+                // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Prefixed with the plugin's own prefix.
                 $tab['settings'] = apply_filters( $this->core->plugin_prefix('settings_'.$tab['id']),
                     $this->sanitize_fields($tab['settings'], $withValues),
                     $tab['settings']
@@ -251,11 +353,11 @@ if(!class_exists('XT_Framework_Settings')) {
 
         public function get_current_setting_tab_id() {
 
-            // Navigation state is read-only here; save and AJAX callers verify their nonce before using it.
-            // phpcs:ignore WordPress.Security.NonceVerification.Missing
+            // phpcs:disable WordPress.Security.NonceVerification.Missing -- Navigation state only; save and AJAX callers verify their nonce before using it.
             if ( ! empty( $_POST['tab'] ) && is_scalar( $_POST['tab'] ) ) {
                 return sanitize_key( wp_unslash( $_POST['tab'] ) );
             }
+            // phpcs:enable WordPress.Security.NonceVerification.Missing
 
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended
             return ! empty( $_GET['tab'] ) && is_scalar( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
@@ -598,9 +700,16 @@ if(!class_exists('XT_Framework_Settings')) {
 
             foreach($css_array as $element => $properties) {
 
+                $element = xtfw_sanitize_css_value( $element );
+                if ( '' === $element ) {
+                    continue;
+                }
+
                 $css .= $element.'{';
                 foreach($properties as $property => $value) {
-                     if(!empty($value)) {
+                     $property = preg_replace( '/[^a-zA-Z0-9\-]/', '', (string) $property );
+                     $value    = is_array( $value ) ? '' : xtfw_sanitize_css_value( $value );
+                     if(!empty($property) && '' !== $value) {
                         $css .= $property.':'.$value.';';
                      }
                 }
@@ -625,13 +734,14 @@ if(!class_exists('XT_Framework_Settings')) {
 
             if(!empty($css)) {
 
-                wp_add_inline_style($handle, $css);
+                wp_add_inline_style($handle, xtfw_esc_css( $css ));
             }
         }
 
         public function ajax_refresh_preview() {
 
             $this->verify_settings_request( true );
+            check_ajax_referer( $this->core->plugin_prefix( 'settings_save_verify' ) );
 
             // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified immediately above.
             $preview_id = isset( $_POST['preview'] ) && is_scalar( $_POST['preview'] ) ? sanitize_key( wp_unslash( $_POST['preview'] ) ) : '';
@@ -781,7 +891,9 @@ if(!class_exists('XT_Framework_Settings')) {
 
             $form_classes = implode(" ", $form_classes);
 
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Prefixed with the plugin's own prefix.
             do_action($this->core->plugin_prefix('settings_rendering'), $tab_id);
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Prefixed with the plugin's own prefix.
             do_action($this->core->plugin_prefix('settings_'.$tab_id.'_rendering'));
 
             $form_action = 'admin-post.php';
@@ -811,7 +923,9 @@ if(!class_exists('XT_Framework_Settings')) {
             </form>
             <?php
 
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Prefixed with the plugin's own prefix.
             do_action($this->core->plugin_prefix('settings_rendered'), $tab_id);
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Prefixed with the plugin's own prefix.
             do_action($this->core->plugin_prefix('settings_'.$tab_id.'_rendered'));
         }
 
@@ -861,6 +975,7 @@ if(!class_exists('XT_Framework_Settings')) {
             if(file_exists(XTFW_DIR_SETTINGS."/fields/".$field_filename.".php")) {
 	            include XTFW_DIR_SETTINGS."/fields/".$field_filename.".php";
             }else {
+	            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Prefixed with the plugin's own prefix.
 	            do_action( $this->core->plugin_prefix( 'settings_field_' ) . $field['type'], $field );
             }
         }
@@ -1068,7 +1183,9 @@ if(!class_exists('XT_Framework_Settings')) {
             $tab_id = $this->get_current_setting_tab_id();
             $fields = $this->get_setting_tab_fields($tab_id, false, true);
 
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Prefixed with the plugin's own prefix.
             do_action($this->core->plugin_prefix('settings_saving'), $tab_id);
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Prefixed with the plugin's own prefix.
             do_action($this->core->plugin_prefix('settings_'.$tab_id.'_saving'));
 
             // Save the settings
@@ -1078,7 +1195,9 @@ if(!class_exists('XT_Framework_Settings')) {
 
                 $this->core->plugin_notices()->add_success_message( esc_html__('Settings saved successfully!', 'xt-framework') );
 
+                // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Prefixed with the plugin's own prefix.
                 do_action($this->core->plugin_prefix('settings_saved'), $tab_id);
+                // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Prefixed with the plugin's own prefix.
                 do_action($this->core->plugin_prefix('settings_'.$tab_id.'_saved'));
 
                 $this->core->transient()->delete('settings_css_output');
@@ -1140,11 +1259,10 @@ if(!class_exists('XT_Framework_Settings')) {
          */
         public function prepare_before_save_fields( $fields) {
 
-            // Every caller verifies the settings nonce; each value is sanitized by its declared field schema below.
-            // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-            $data = ! empty( $_POST ) && is_array( $_POST ) ? wp_unslash( $_POST ) : array();
-
-            if ( empty( $data ) ) {
+            // Every caller verifies the settings nonce. Only the keys the declared fields name are read
+            // (a whitelist of the schema); each value is then sanitized by its field type below.
+            // phpcs:ignore WordPress.Security.NonceVerification.Missing
+            if ( empty( $_POST ) || ! is_array( $_POST ) ) {
                 return false;
             }
 
@@ -1165,16 +1283,18 @@ if(!class_exists('XT_Framework_Settings')) {
 
                 // Get posted value.
 
+                // phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce checked by every caller; the value is sanitized by its field type in the switch below.
                 if ( strstr( $field['name'], '[' ) ) {
                     parse_str( $field['name'], $option_name_array );
                     $option_name  = current( array_keys( $option_name_array ) );
                     $setting_name = key( $option_name_array[ $option_name ] );
-                    $raw_value    = isset( $data[ $option_name ][ $setting_name ] ) ? $data[ $option_name ][ $setting_name ] : null;
+                    $raw_value    = isset( $_POST[ $option_name ][ $setting_name ] ) ? wp_unslash( $_POST[ $option_name ][ $setting_name ] ) : null;
                 } else {
                     $option_name  = $field['name'];
                     $setting_name = '';
-                    $raw_value    = isset( $data[ $field['name'] ] ) ? $data[ $field['name'] ] : null;
+                    $raw_value    = isset( $_POST[ $field['name'] ] ) ? wp_unslash( $_POST[ $field['name'] ] ) : null;
                 }
+                // phpcs:enable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 
                 $option_type = $field['type'];
 
@@ -1249,11 +1369,17 @@ if(!class_exists('XT_Framework_Settings')) {
                         break;
                 }
 
+                // Custom field types sanitize their own values; only pass them input that has already been through wp_kses_post().
+                if ( null !== $raw_value ) {
+                    $raw_value = map_deep( $raw_value, 'wp_kses_post' );
+                }
+
                 /**
                  * Sanitize the value of an option.
                  *
                  * @since 1.0.0
                  */
+                // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Prefixed with the plugin's own prefix.
                 $value = apply_filters( $this->core->plugin_prefix('settings_sanitize_option'), $value, $field, $raw_value );
 
                 /**
@@ -1261,6 +1387,7 @@ if(!class_exists('XT_Framework_Settings')) {
                  *
                  * @since 1.0.0
                  */
+                // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Named after the plugin's own prefixed option.
                 $value = apply_filters( $this->core->plugin_prefix("settings_sanitize_option_$option_name"), $value, $field, $raw_value );
 
                 /**
@@ -1268,6 +1395,7 @@ if(!class_exists('XT_Framework_Settings')) {
                  *
                  * @since 1.0.0
                  */
+                // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Prefixed with the plugin's own prefix.
                 $value = apply_filters( $this->core->plugin_prefix("settings_sanitize_option_type_$option_type"), $value, $field, $raw_value );
 
 
@@ -1433,7 +1561,7 @@ if(!class_exists('XT_Framework_Settings')) {
 
             $cache_key = md5($option_name.(!empty($options) ? '_options' : ''));
 
-            return $this->core->cache()->result($cache_key, function() use(&$option_name, &$default, &$options) {
+            $resolve = function() use(&$option_name, &$default, &$options) {
 
                 $option_name = $this->field_prefixed_id($option_name);
 
@@ -1489,9 +1617,17 @@ if(!class_exists('XT_Framework_Settings')) {
                     $option_value = !empty($field['default']) ? $field['default'] : $default;
                 }
 
+                // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Named after the plugin's own prefixed option.
                 return apply_filters( $option_name, $option_value, $option_name );
-            });
+            };
 
+            // Before translations may load: resolve without caching, so a translated field
+            // default is resolved again (translated) once it's safe.
+            if ( $this->is_before_translations() ) {
+                return $this->early_result( 'option_' . $cache_key, $resolve );
+            }
+
+            return $this->core->cache()->result($cache_key, $resolve);
         }
 
         /**
@@ -1591,7 +1727,8 @@ if(!class_exists('XT_Framework_Settings')) {
                     'xt-jquery-select2',
                     'xt-jquery-inline-confirm'
                 ),
-                XTFW_VERSION
+                XTFW_VERSION,
+                false
             );
 
             wp_localize_script(
@@ -1610,7 +1747,7 @@ if(!class_exists('XT_Framework_Settings')) {
             $css = $this->get_settings_css_output(true);
 
             if(!empty($css)) {
-                wp_add_inline_style($handle, $css);
+                wp_add_inline_style($handle, xtfw_esc_css( $css ));
             }
 
         }
@@ -1628,4 +1765,10 @@ if(!class_exists('XT_Framework_Settings')) {
             <?php
 		}
     }
+
+    // xtfw-legacy-alias:start -- Keeps the pre-2.5.19 class name working for plugins bundling an older copy.
+    if ( ! class_exists( 'XT_Framework_Settings', false ) ) {
+    	class_alias( 'XTFW_Settings', 'XT_Framework_Settings' );
+    }
+    // xtfw-legacy-alias:end
 }

@@ -22,17 +22,15 @@ if ( ! function_exists( 'xtfw_parse_relative_date_option' ) ) {
             'years' => esc_html__('Year(s)', 'xt-framework'),
         );
 
-        $value = wp_parse_args(
-            (array)$raw_value,
-            array(
-                'number' => '',
-                'unit' => 'days',
-            )
+        $raw_value = is_array( $raw_value ) ? $raw_value : array();
+
+        // Only the two known keys are kept; anything else submitted is dropped.
+        $value = array(
+            'number' => isset( $raw_value['number'] ) && is_scalar( $raw_value['number'] ) && '' !== (string) $raw_value['number'] ? absint( $raw_value['number'] ) : '',
+            'unit'   => isset( $raw_value['unit'] ) && is_scalar( $raw_value['unit'] ) ? sanitize_key( (string) $raw_value['unit'] ) : 'days',
         );
 
-        $value['number'] = !empty($value['number']) ? absint($value['number']) : '';
-
-        if (!in_array($value['unit'], array_keys($periods), true)) {
+        if ( ! in_array( $value['unit'], array_keys( $periods ), true ) ) {
             $value['unit'] = 'days';
         }
 
@@ -123,9 +121,16 @@ if ( ! function_exists( 'xtfw_implode_html_attributes' ) ) {
 		    }
 	    }
 
-	    if ( $echo ) {
-		    // Already escaped above.
-		    echo $html_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	    if ( $echo && is_array( $attributes ) ) {
+		    // Escape each attribute as it is printed.
+		    $separator = '';
+		    foreach ( $attributes as $key => $value ) {
+			    echo esc_attr( $separator ) . esc_attr( $key );
+			    if ( ! is_null( $value ) ) {
+				    echo '="' . esc_attr( $value ) . '"';
+			    }
+			    $separator = ' ';
+		    }
 	    }
 
 	    return $html_attributes;
@@ -157,11 +162,54 @@ if ( ! function_exists( 'xtfw_html_data_to_string' ) ) {
 			}
 		}
 
-		if ( $echo ) {
-			echo $html_data; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		if ( $echo && is_array( $data ) && ! empty( $data ) ) {
+			// Escape each data attribute as it is printed.
+			foreach ( $data as $key => $value ) {
+				$data_value = ! is_array( $value ) ? $value : implode( ',', $value );
+				echo ' ' . esc_attr( "data-{$key}" ) . '="' . esc_attr( $data_value ) . '"';
+			}
+			echo ' ';
 		}
 
 		return $html_data;
+	}
+}
+
+if ( ! function_exists( 'xtfw_sanitize_css_value' ) ) {
+	/**
+	 * Sanitize a single CSS property value or selector so it cannot close the rule or the style tag.
+	 *
+	 * @param string $value Raw value.
+	 *
+	 * @return string
+	 */
+	function xtfw_sanitize_css_value( $value ) {
+
+		if ( ! is_scalar( $value ) ) {
+			return '';
+		}
+
+		$value = wp_strip_all_tags( (string) $value );
+
+		return trim( str_replace( array( '<', '{', '}', ';' ), '', $value ) );
+	}
+}
+
+if ( ! function_exists( 'xtfw_esc_css' ) ) {
+	/**
+	 * Escape a block of generated CSS before it is added to a style tag.
+	 *
+	 * @param string $css CSS.
+	 *
+	 * @return string
+	 */
+	function xtfw_esc_css( $css ) {
+
+		if ( ! is_scalar( $css ) ) {
+			return '';
+		}
+
+		return str_replace( '<', '', wp_strip_all_tags( (string) $css ) );
 	}
 }
 
@@ -198,10 +246,20 @@ if ( ! function_exists( 'xtfw_clean' ) ) {
     function xtfw_clean($var)
     {
         if (is_array($var)) {
-            return array_map('xtfw_clean', $var);
-        } else {
-            return is_scalar($var) ? sanitize_text_field($var) : $var;
+            // Keys are sanitized too (they may come from a request): integers stay, strings keep only
+            // letters, digits, "_", "-", ":" and "." (case kept, as stored option keys use it).
+            $clean = array();
+            foreach ($var as $key => $item) {
+                $key = is_int($key) ? $key : preg_replace('/[^A-Za-z0-9_\-:.]/', '', (string) $key);
+                if ('' === $key) {
+                    continue;
+                }
+                $clean[$key] = xtfw_clean($item);
+            }
+            return $clean;
         }
+
+        return is_scalar($var) ? sanitize_text_field($var) : null;
     }
 }
 

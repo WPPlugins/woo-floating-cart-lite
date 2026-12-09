@@ -3,16 +3,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! class_exists( 'XT_Framework_Ajax' )) {
+if ( ! class_exists( 'XTFW_Ajax' )) {
 
-	class XT_Framework_Ajax {
+	class XTFW_Ajax {
 
 		/**
 		 * Core class reference.
 		 *
 		 * @since    1.0.0
 		 * @access   private
-		 * @var      XT_Framework   $core    Core Class
+		 * @var      XTFW_Framework   $core    Core Class
 		 */
 		protected $core;
 
@@ -39,7 +39,7 @@ if ( ! class_exists( 'XT_Framework_Ajax' )) {
 		 *
 		 * @since    1.0.0
 		 * @access   public
-		 * @var      XT_Framework $core Core Class
+		 * @var      XTFW_Framework $core Core Class
 		 */
 		public function __construct( $core ) {
 
@@ -82,9 +82,6 @@ if ( ! class_exists( 'XT_Framework_Ajax' )) {
             if ( ! empty( $_GET['xtfw-ajax'] ) ) {
                 xtfw_maybe_define_constant( 'DOING_AJAX', true );
                 xtfw_maybe_define_constant( 'XTFW_DOING_AJAX', true );
-                if ( ! WP_DEBUG || ( WP_DEBUG && ! WP_DEBUG_DISPLAY ) ) {
-                    @ini_set( 'display_errors', 0 ); // Turn off display_errors during AJAX events to prevent malformed JSON.
-                }
                 $GLOBALS['wpdb']->hide_errors();
             }
             // phpcs:enable
@@ -95,7 +92,9 @@ if ( ! class_exists( 'XT_Framework_Ajax' )) {
 		 */
 		public function init() {
 
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Prefixed with the plugin's own prefix.
 			$this->ajax_add_events = apply_filters($this->core->plugin_prefix('ajax_add_events'), $this->ajax_add_events, $this);
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Prefixed with the plugin's own prefix.
 			$this->ajax_remove_events = apply_filters($this->core->plugin_prefix('ajax_remove_events'), $this->ajax_remove_events, $this);
 
 			// Add events
@@ -187,12 +186,17 @@ if ( ! class_exists( 'XT_Framework_Ajax' )) {
          * Get a refreshed ajax fragment
          */
         public function get_refreshed_fragments() {
-            ob_start();
 
             $data = apply_filters('xtfw_ajax_fragments', array());
 
             wp_send_json( $data );
         }
     }
+
+	// xtfw-legacy-alias:start -- Keeps the pre-2.5.19 class name working for plugins bundling an older copy.
+	if ( ! class_exists( 'XT_Framework_Ajax', false ) ) {
+		class_alias( 'XTFW_Ajax', 'XT_Framework_Ajax' );
+	}
+	// xtfw-legacy-alias:end
 
 }
